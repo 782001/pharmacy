@@ -27,14 +27,11 @@ class GetProductsByCategoryIdRemoteDataSource
       debugPrint('Headers => ${dio.options.headers.toString()}');
 
       final response = await dio.get(
-
-             "${ApiConstance.getProductsByCategoryIdEndPoint}/${parameters.categoryId}/products",
-        
+        "${ApiConstance.getProductsByCategoryIdEndPoint}/${parameters.categoryId}/products",
       );
       return GetProductsByCategoryResponseModel.fromJson(response.data);
     } on DioException catch (error) {
       if (error.response != null) {
-        // ShowToust(Text: error.response!.data["message"]);
         throw error.response!.data;
       } else {
         throw Exception("Network error occurred");

@@ -1,4 +1,134 @@
 {
+
+  "language": "اللغة",
+  "arabic": "العربية",
+  "english": "English",
+
   "login": "تسجيل الدخول",
-  "onBoardTitle2": "لنبدأ"
+  "loginSubtitle": "أدخل بياناتك للمتابعة",
+  "email": "البريد الإلكتروني",
+  "orContinueWith": "أو المتابعة عبر",
+
+  "createAccount": "إنشاء حساب",
+  "registerSubtitle": "ابدأ رحلتك الصحية معنا",
+  "stepIndicator": "الخطوة 1 من 2",
+  "fullName": "الاسم",
+  "enterFullName": "أدخل اسمك الكامل",
+
+  "cart": "سلة التسوق",
+  "currencySar": "ر.س",
+  "cashOnDelivery": "الدفع عند التوصيل",
+  "codDescription": "يمكنك الدفع للمندوب نقداً أو عبر التحويل البنكي",
+
+  "apply": "تطبيق",
+  "enterDiscountCode": "أدخل كود الخصم",
+  "orderSummary": "ملخص الطلب",
+  "productsPrice": "قيمة المنتجات",
+  "deliveryFee": "قيمة التوصيل",
+  "total": "الإجمالي",
+
+  "orderConfirmed": "تم تأكيد الطلب بنجاح! 🎉",
+  "checkout": "إتمام الطلب",
+  "continueShopping": "تابع التسوق",
+
+  "product": "منتج",
+  "noResults": "لا توجد نتائج",
+  "tryDifferentSearch": "جرب البحث بكلمات مختلفة",
+
+  "outOfStock": "نفذت الكمية",
+  "addToCart": "أضف للسلة",
+  "registered": "تم التسجيل",
+  "notifyWhenAvailable": "تنبيه عند التوفر",
+  "addedToCart": "تمت الإضافة إلى السلة",
+
+  "beautyAndCare": "الجمال والعناية",
+  "specialOffer": "عرض خاص",
+  "discountUpTo": "خصم حتى 40%",
+
+  "beautyWorld": "عالم العناية والجمال",
+  "beautyDescription": "اكتشفي جمالك مع مجموعة فاخرة من منتجات العناية بالبشرة",
+  "exploreNow": "استكشفي الآن",
+  "offerEndsIn": "ينتهي العرض خلال",
+
+  "favorites": "المفضلة",
+  "locationRiyadh": "الرياض، السعودية",
+  "shopNow": "تسوق الآن",
+  "viewAll": "عرض الكل",
+  "categories": "الفئات",
+  "flashSale": "Flash Sale",
+
+  "bestSeller": "الأكثر مبيعا",
+  "perfumeComingSoon": "قسم العطور سيتوفر قريباً",
+  "comingSoon": "قريباً",
+  "perfumeWorld": "عالم العطور الفاخرة",
+  "perfumeDescription": "اختر عطرك المميز من مجموعة راقية من العطور العالمية",
+
+  "notifications": "الإشعارات",
+  "clearAll": "مسح الكل",
+  "noNotifications": "لا توجد إشعارات",
+  "notificationsHint": "ستظهر إشعاراتك هنا",
+
+  "appTitle": "صيدليتك الإلكترونية الموثوقة",
+  "appSubtitle": "رعاية صحية في متناول يدك",
+  "pullToRefresh": "اسحب للأسفل",
+  "start": "ابدأ",
+
+  "selectLocation": "تحديد الموقع",
+  "currentLocation": "تحديد الموقع الحالي",
+  "or": "أو",
+  "enterLocationManually": "أدخل موقعك يدوياً",
+  "phoneNumber": "رقم الهاتف",
+  "saveLocation": "حفظ الموقع",
+  "enableLocationWarning": "يرجى التأكد من تشغيل خدمات الموقع أولاً",
+
+  "orderDetails": "تفاصيل الطلب",
+  "trackOrder": "تتبع الطلب",
+  "deliveryAddress": "عنوان التوصيل",
+  "products": "المنتجات",
+  "quantity": "الكمية:",
+  "subTotal": "المجموع الفرعي",
+  "finalTotal": "الإجمالي النهائي",
+  "paymentMethod": "طريقة الدفع",
+
+  "ordersHistory": "سجل الطلبات",
+  "reorder": "إعادة الطلب",
+  "viewDetails": "عرض التفاصيل",
+  "grandTotal": "المجموع الإجمالي",
+  "currencyAed": "درهم",
+
+  "noOrders": "لا توجد طلبات",
+  "ordersHint": "ستظهر طلباتك هنا",
+
+  "reviewsCount": "180 تقييم",
+  "productUnavailable": "المنتج غير متوفر حالياً",
+  "requestAvailability": "يمكنك طلب إشعار عند التوفر",
+  "reviews": "التقييمات والآراء",
+  "ratingInfo": "معدل التقييمات من المستخدمين الذين اشتروا هذا المنتج",
+  "rateAfterPurchase": "يمكنك التقييم بعد شراء المنتج",
+
+  "youMayLike": "منتجات قد تعجبك",
+  "changeEmail": "تغيير البريد الإلكتروني",
+  
+  "newEmail": "البريد الإلكتروني الجديد",
+  "verificationCodeInfo": "سيتم إرسال رمز التحقق إلى بريدك الجديد",
+  "sendVerificationCode": "إرسال رمز التحقق",
+
+  "helpAndSupport": "المساعدة والدعم",
+  "notificationPreferences": "اختر الإشعارات التي تريد تلقيها",
+  "notificationSettings": "إعدادات الإشعارات",
+
+  "privacyAndSecurity": "الخصوصية والأمان",
+  "settings": "الإعدادات",
+  "profile": "الملف الشخصي",
+
+  "logout": "تسجيل الخروج",
+  "logoutConfirmation": "هل أنت متأكد من تسجيل الخروج؟",
+  "cancel": "إلغاء",
+
+  "userGuide": "دليل الاستخدام",
+  "welcomeTitle": "مرحباً بك في فارمازول",
+  "welcomeSubtitle": "كل احتياجاتك الصحية في مكان واحد",
+
+  "browseAsGuest": "تصفح كضيف"
+
 }

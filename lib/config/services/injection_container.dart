@@ -525,4 +525,4 @@ void injectFCMToken(String? fcmToken) {
   );
 }
 
-String get tolbaFcmToken => sl<String>(instanceName: 'fcmToken');
+String get awadiFcmToken => sl<String>(instanceName: 'fcmToken');

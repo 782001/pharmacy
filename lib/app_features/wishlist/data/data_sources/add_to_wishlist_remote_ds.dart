@@ -29,15 +29,11 @@ class AddToWishlistRemoteDataSource extends AddToWishlistBaseRemoteDataSource {
         ApiConstance.addToWishlistEndPoint,
 
         //      "${ApiConstance.addToWishlistEndPoint}/${parameters.productId}",
-       
-        data: {
-          'productId': parameters.productId,
-        },
+        data: {'productId': parameters.productId},
       );
       return AddToWishlistResponseModel.fromJson(response.data);
     } on DioException catch (error) {
       if (error.response != null) {
-        // ShowToust(Text: error.response!.data["message"]);
         throw error.response!.data;
       } else {
         throw Exception("Network error occurred");

@@ -29,7 +29,6 @@ class GetComplaintsRemoteDataSource extends GetComplaintsBaseRemoteDataSource {
       return GetComplaintsResponseModel.fromJson(response.data);
     } on DioException catch (error) {
       if (error.response != null) {
-        // ShowToust(Text: error.response!.data["message"]);
         throw error.response!.data;
       } else {
         throw Exception("Network error occurred");

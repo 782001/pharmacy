@@ -26,15 +26,12 @@ class DeleteCartItemRemoteDataSource
       );
       debugPrint('Headers => ${dio.options.headers.toString()}');
 
-    
       final response = await dio.delete(
         "${ApiConstance.deleteCartItemEndPoint}/${parameters.productId}",
-        
       );
       return DeleteCartItemResponseModel.fromJson(response.data);
     } on DioException catch (error) {
       if (error.response != null) {
-        // ShowToust(Text: error.response!.data["message"]);
         throw error.response!.data;
       } else {
         throw Exception("Network error occurred");

@@ -1,3 +1,133 @@
 {
-  "login": "Login"
+  "language": "Language",
+  "arabic": "Arabic",
+  "english": "English",
+
+  "login": "Login",
+  "loginSubtitle": "Enter your details to continue",
+  "email": "Email",
+  "orContinueWith": "Or continue with",
+
+  "createAccount": "Create Account",
+  "registerSubtitle": "Start your health journey with us",
+  "stepIndicator": "Step 1 of 2",
+  "fullName": "Name",
+  "enterFullName": "Enter your full name",
+
+  "cart": "Shopping Cart",
+  "currencySar": "SAR",
+  "cashOnDelivery": "Cash on Delivery",
+  "codDescription": "You can pay the courier in cash or via bank transfer",
+
+  "apply": "Apply",
+  "enterDiscountCode": "Enter discount code",
+  "orderSummary": "Order Summary",
+  "productsPrice": "Products Price",
+  "deliveryFee": "Delivery Fee",
+  "total": "Total",
+
+  "orderConfirmed": "Order confirmed successfully! 🎉",
+  "checkout": "Checkout",
+  "continueShopping": "Continue Shopping",
+
+  "product": "Product",
+  "noResults": "No results found",
+  "tryDifferentSearch": "Try searching with different keywords",
+
+  "outOfStock": "Out of stock",
+  "addToCart": "Add to Cart",
+  "registered": "Registered successfully",
+  "notifyWhenAvailable": "Notify when available",
+  "addedToCart": "Added to cart",
+
+  "beautyAndCare": "Beauty & Care",
+  "specialOffer": "Special Offer",
+  "discountUpTo": "Up to 40% Off",
+
+  "beautyWorld": "Beauty & Care World",
+  "beautyDescription": "Discover your beauty with a premium collection of skincare products",
+  "exploreNow": "Explore Now",
+  "offerEndsIn": "Offer ends in",
+
+  "favorites": "Favorites",
+  "locationRiyadh": "Riyadh, Saudi Arabia",
+  "shopNow": "Shop Now",
+  "viewAll": "View All",
+  "categories": "Categories",
+  "flashSale": "Flash Sale",
+
+  "bestSeller": "Best Seller",
+  "perfumeComingSoon": "Perfume section coming soon",
+  "comingSoon": "Coming Soon",
+  "perfumeWorld": "Luxury Perfume World",
+  "perfumeDescription": "Choose your signature scent from an elegant selection of global perfumes",
+
+  "notifications": "Notifications",
+  "clearAll": "Clear All",
+  "noNotifications": "No notifications",
+  "notificationsHint": "Your notifications will appear here",
+
+  "appTitle": "Your Trusted Online Pharmacy",
+  "appSubtitle": "Healthcare at your fingertips",
+  "pullToRefresh": "Pull to refresh",
+  "start": "Start",
+
+  "selectLocation": "Select Location",
+  "currentLocation": "Use current location",
+  "or": "Or",
+  "enterLocationManually": "Enter location manually",
+  "phoneNumber": "Phone number",
+  "saveLocation": "Save location",
+  "enableLocationWarning": "Please make sure location services are enabled first",
+
+  "orderDetails": "Order Details",
+  "trackOrder": "Track Order",
+  "deliveryAddress": "Delivery Address",
+  "products": "Products",
+  "quantity": "Quantity:",
+  "subTotal": "Subtotal",
+  "finalTotal": "Final Total",
+  "paymentMethod": "Payment Method",
+
+  "ordersHistory": "Orders History",
+  "reorder": "Reorder",
+  "viewDetails": "View Details",
+  "grandTotal": "Grand Total",
+  "currencyAed": "AED",
+
+  "noOrders": "No orders",
+  "ordersHint": "Your orders will appear here",
+
+  "reviewsCount": "180 reviews",
+  "productUnavailable": "Product currently unavailable",
+  "requestAvailability": "You can request a notification when available",
+  "reviews": "Reviews",
+  "ratingInfo": "Average rating from users who purchased this product",
+  "rateAfterPurchase": "You can rate after purchasing the product",
+
+  "youMayLike": "You may also like",
+  "changeEmail": "Change email",
+
+  "newEmail": "New Email Address",
+  "verificationCodeInfo": "A verification code will be sent to your new email",
+  "sendVerificationCode": "Send Verification Code",
+
+  "helpAndSupport": "Help & Support",
+  "notificationPreferences": "Choose the notifications you want to receive",
+  "notificationSettings": "Notification Settings",
+
+  "privacyAndSecurity": "Privacy & Security",
+  "settings": "Settings",
+  "profile": "Profile",
+
+  "logout": "Log Out",
+  "logoutConfirmation": "Are you sure you want to log out?",
+  "cancel": "Cancel",
+
+  "userGuide": "User Guide",
+  "welcomeTitle": "Welcome to Pharmazol",
+  "welcomeSubtitle": "All your healthcare needs in one place",
+
+  "browseAsGuest": "Browse as Guest"
+
 }

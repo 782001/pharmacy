@@ -27,7 +27,7 @@ class AddToCartRemoteDataSource extends AddToCartBaseRemoteDataSource {
 
       final response = await dio.post(
         ApiConstance.addToCartEndPoint,
-       
+
         data: {
           'productId': parameters.productId,
           'quantity': parameters.quantity,
@@ -36,7 +36,6 @@ class AddToCartRemoteDataSource extends AddToCartBaseRemoteDataSource {
       return AddToCartResponseModel.fromJson(response.data);
     } on DioException catch (error) {
       if (error.response != null) {
-        // ShowToust(Text: error.response!.data["message"]);
         throw error.response!.data;
       } else {
         throw Exception("Network error occurred");
