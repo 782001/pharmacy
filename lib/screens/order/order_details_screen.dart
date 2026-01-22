@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   final Map<String, dynamic> order;
@@ -53,7 +55,7 @@ class OrderDetailScreen extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'تفاصيل الطلب',
+                    Loc.tr(AppStrings.orderDetails),
                     style: GoogleFonts.inter(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -208,7 +210,7 @@ class OrderDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'تتبع الطلب',
+            Loc.tr(AppStrings.trackOrder),
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -298,7 +300,7 @@ class OrderDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'عنوان التوصيل',
+            Loc.tr(AppStrings.deliveryAddress),
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -362,7 +364,7 @@ class OrderDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'المنتجات',
+            Loc.tr(AppStrings.products),
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -424,7 +426,7 @@ class OrderDetailScreen extends StatelessWidget {
                         Row(
                           children: [
                             Text(
-                              'ر.س $itemPrice',
+                              '${Loc.tr(AppStrings.currencySar)} $itemPrice',
                               style: GoogleFonts.inter(
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
@@ -433,7 +435,7 @@ class OrderDetailScreen extends StatelessWidget {
                             ),
                             const SizedBox(width: 15),
                             Text(
-                              'الكمية: ${item['quantity']}',
+                              '${Loc.tr(AppStrings.quantity)} ${item['quantity']}',
                               style: GoogleFonts.inter(
                                 fontSize: 11,
                                 color: Colors.grey[600],
@@ -471,7 +473,7 @@ class OrderDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'ملخص الطلب',
+            Loc.tr(AppStrings.trackOrder),
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -484,11 +486,11 @@ class OrderDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'المجموع الفرعي',
+                Loc.tr(AppStrings.orderSummary),
                 style: GoogleFonts.inter(fontSize: 13, color: Colors.grey[700]),
               ),
               Text(
-                'ر.س 74.50',
+                '${Loc.tr(AppStrings.currencySar)} 74.50',
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -503,11 +505,11 @@ class OrderDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'رسوم التوصيل',
+                Loc.tr(AppStrings.deliveryFee),
                 style: GoogleFonts.inter(fontSize: 13, color: Colors.grey[700]),
               ),
               Text(
-                'ر.س 15.00',
+                '${Loc.tr(AppStrings.currencySar)} 15.00',
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -524,7 +526,7 @@ class OrderDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'الإجمالي النهائي',
+                Loc.tr(AppStrings.total),
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -532,7 +534,7 @@ class OrderDetailScreen extends StatelessWidget {
                 ),
               ),
               Text(
-                'ر.س ${order['total']}',
+                '${Loc.tr(AppStrings.currencySar)} ${order['total']}',
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -549,7 +551,7 @@ class OrderDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'طريقة الدفع',
+                Loc.tr(AppStrings.paymentMethod),
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -557,7 +559,7 @@ class OrderDetailScreen extends StatelessWidget {
                 ),
               ),
               Text(
-                'عند التوصيل',
+                Loc.tr(AppStrings.cashOnDelivery),
                 style: GoogleFonts.inter(fontSize: 13, color: Colors.grey[700]),
               ),
             ],

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 
 class UserGuideScreen extends StatefulWidget {
   const UserGuideScreen({super.key});
@@ -171,7 +173,8 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
               ),
               const SizedBox(width: 12),
               Text(
-                'دليل الاستخدام',
+                Loc.tr(AppStrings.userGuide),
+
                 style: GoogleFonts.inter(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

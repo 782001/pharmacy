@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmacy/app_features/localization/presentation/cubit/locale_cubit.dart';
 import 'package:pharmacy/app_features/localization/presentation/widgets/language_section.dart';
-import 'package:pharmacy/config/services/injection_container.dart';
-import 'package:pharmacy/core/storage/cashhelper.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/screens/profile/help_support_screen.dart';
 import 'package:pharmacy/screens/profile/notification_settings_screen.dart';
 import 'package:pharmacy/screens/profile/privacy_security_screen.dart';
@@ -48,7 +46,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 // Settings Title
                 Text(
-                  'الإعدادات',
+                  Loc.tr(AppStrings.settings),
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -99,7 +97,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         // ),
         //const Spacer(),
         Text(
-          'الملف الشخصي',
+          Loc.tr(AppStrings.profile),
           style: GoogleFonts.inter(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -209,7 +207,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // Privacy & Security
           _buildSettingItem(
             icon: Icons.lock_outline,
-            title: 'الخصوصية والأمان',
+            title: Loc.tr(AppStrings.privacyAndSecurity),
             onTap: () {
               Navigator.push(
                 context,
@@ -224,7 +222,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // Help & Support
           _buildSettingItem(
             icon: Icons.help_outline,
-            title: 'المساعدة والدعم',
+            title: Loc.tr(AppStrings.helpAndSupport),
             onTap: () {
               Navigator.push(
                 context,
@@ -333,7 +331,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const Icon(Icons.logout, color: Color(0xFFFF5252), size: 20),
             const SizedBox(width: 10),
             Text(
-              'تسجيل الخروج',
+              Loc.tr(AppStrings.logout),
               style: GoogleFonts.inter(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
@@ -357,7 +355,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             borderRadius: BorderRadius.circular(35),
           ),
           title: Text(
-            'تسجيل الخروج',
+            Loc.tr(AppStrings.logout),
             style: GoogleFonts.inter(
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -365,7 +363,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           content: Text(
-            'هل أنت متأكد من تسجيل الخروج؟',
+            Loc.tr(AppStrings.logoutConfirmation),
             style: GoogleFonts.inter(fontSize: 16, color: Colors.grey[600]),
           ),
           actionsPadding: const EdgeInsets.symmetric(
@@ -387,7 +385,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     );
                   },
                   child: Text(
-                    'تسجيل الخروج',
+                    Loc.tr(AppStrings.logout),
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -399,7 +397,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: Text(
-                    'إلغاء',
+                    Loc.tr(AppStrings.cancel),
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,

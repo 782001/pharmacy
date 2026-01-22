@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 
 class HelpSupportScreen extends StatefulWidget {
   const HelpSupportScreen({super.key});
@@ -123,7 +125,8 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
               ),
               const SizedBox(width: 12),
               Text(
-                'المساعدة والدعم',
+                Loc.tr(AppStrings.helpAndSupport),
+
                 style: GoogleFonts.inter(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -174,7 +177,8 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
           ),
           Divider(height: 1, color: Colors.grey[100]),
           _buildContactItem(
-            title: 'البريد الإلكتروني',
+            title: Loc.tr(AppStrings.email),
+
             value: 'support@pharmazol.com',
             icon: Icons.email_outlined,
             iconColor: const Color(0xFF01C9AF),

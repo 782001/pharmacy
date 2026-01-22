@@ -1,6 +1,8 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:animate_do/animate_do.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/screens/main/main_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -79,7 +81,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         children: [
                           // Title
                           Text(
-                            'إنشاء حساب',
+                            Loc.tr(AppStrings.createAccount),
                             style: GoogleFonts.inter(
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
@@ -89,7 +91,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 8),
                           // Subtitle
                           Text(
-                            'ابدأ رحلتك الصحية معنا',
+                            Loc.tr(AppStrings.registerSubtitle),
                             textAlign: TextAlign.center,
                             style: GoogleFonts.inter(
                               fontSize: 14,
@@ -101,7 +103,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                           // Step Indicator
                           Text(
-                            'الخطوة 1 من 2',
+                            Loc.tr(AppStrings.stepIndicator),
+
                             style: GoogleFonts.inter(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -114,7 +117,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           Align(
                             alignment: Alignment.centerRight,
                             child: Text(
-                              'الاسم',
+                              Loc.tr(AppStrings.fullName),
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
@@ -133,7 +136,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               controller: _nameController,
                               textAlign: TextAlign.right,
                               decoration: InputDecoration(
-                                hintText: 'أدخل اسمك الكامل',
+                                hintText: Loc.tr(AppStrings.enterFullName),
                                 hintStyle: GoogleFonts.inter(
                                   color: Colors.grey[400],
                                   fontSize: 14,
@@ -157,7 +160,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           Align(
                             alignment: Alignment.centerRight,
                             child: Text(
-                              'البريد الإلكتروني',
+                              Loc.tr(AppStrings.email),
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
@@ -199,7 +202,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                           // "Or continue with" text
                           Text(
-                            'أو إنشاء حساب عبر',
+                            Loc.tr(AppStrings.orContinueWith),
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               color: Colors.grey[500],

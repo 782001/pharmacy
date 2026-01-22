@@ -55,10 +55,12 @@ class AppStrings {
   static String registered = "registered";
   static String notifyWhenAvailable = "notifyWhenAvailable";
   static String addedToCart = "addedToCart";
+static String enterNewEmail = "enterNewEmail";
 
   static String beautyAndCare = "beautyAndCare";
   static String specialOffer = "specialOffer";
   static String discountUpTo = "discountUpTo";
+static String enterVerificationCode = "enterVerificationCode";
 
   static String beautyWorld = "beautyWorld";
   static String beautyDescription = "beautyDescription";
@@ -70,7 +72,9 @@ class AppStrings {
   static String shopNow = "shopNow";
   static String viewAll = "viewAll";
   static String categories = "categories";
-  static String flashSale = "flashSale";
+
+  static String autoSelection = "autoSelection";
+  static String manualInput = "manualInput";
 
   static String bestSeller = "bestSeller";
   static String perfumeComingSoon = "perfumeComingSoon";
@@ -143,6 +147,8 @@ class AppStrings {
   static String userGuide = "userGuide";
   static String welcomeTitle = "welcomeTitle";
   static String welcomeSubtitle = "welcomeSubtitle";
-
+  static String discountCode = "discountCode";
+  static String emptyCartTitle = "emptyCartTitle";
+  static String emptyCartSubtitle = "emptyCartSubtitle";
   static String browseAsGuest = "browseAsGuest";
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/screens/order/order_details_screen.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
 
@@ -148,7 +150,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            'سجل الطلبات',
+            Loc.tr(AppStrings.ordersHistory),
             style: GoogleFonts.inter(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -372,7 +374,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'الكمية: ${item['quantity']}',
+                        '${Loc.tr(AppStrings.quantity)} ${item['quantity']}',
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           color: Colors.grey[500],
@@ -423,7 +425,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
-                                  'إعادة الطلب',
+                                  Loc.tr(AppStrings.reorder),
                                   style: GoogleFonts.inter(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
@@ -480,7 +482,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
-                                  'عرض التفاصيل',
+                                  Loc.tr(AppStrings.viewDetails),
                                   style: GoogleFonts.inter(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
@@ -503,7 +505,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    'المجموع الإجمالي',
+                    Loc.tr(AppStrings.total),
                     style: GoogleFonts.inter(
                       fontSize: 10,
                       color: Colors.grey[500],
@@ -513,7 +515,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   Row(
                     children: [
                       Text(
-                        'درهم',
+                        Loc.tr(AppStrings.currencySar),
                         style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
@@ -541,7 +543,10 @@ class _OrdersScreenState extends State<OrdersScreen> {
   }
 
   void _showReorderSnackbar(BuildContext context) {
-    showCustomSnackBar(context: context, message: 'تمت الإضافة للسلة');
+    showCustomSnackBar(
+      context: context,
+      message: Loc.tr(AppStrings.addedToCart),
+    );
   }
 
   Widget _buildEmptyState() {
@@ -564,7 +569,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
           ),
           const SizedBox(height: 30),
           Text(
-            'لا توجد طلبات',
+            Loc.tr(AppStrings.noOrders),
             style: GoogleFonts.inter(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -573,7 +578,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
           ),
           const SizedBox(height: 10),
           Text(
-            'ستظهر طلباتك هنا',
+            Loc.tr(AppStrings.ordersHint),
             style: GoogleFonts.inter(fontSize: 14, color: Colors.grey[600]),
           ),
         ],

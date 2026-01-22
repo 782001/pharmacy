@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import 'package:pharmacy/providers/favorites_provider.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
+import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
+import 'package:provider/provider.dart';
 
 class CategoryDetailScreen extends StatelessWidget {
   final String categoryName;
@@ -51,7 +53,7 @@ class CategoryDetailScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${products.length} منتج',
+                          '${products.length} ${Loc.tr(AppStrings.product)}',
                           style: GoogleFonts.inter(
                             fontSize: 14,
                             color: Colors.grey[500],
@@ -151,7 +153,7 @@ class CategoryDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 30),
           Text(
-            'لا توجد نتائج',
+            Loc.tr(AppStrings.noResults),
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -160,7 +162,7 @@ class CategoryDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'جرب البحث بكلمات مختلفة',
+            Loc.tr(AppStrings.tryDifferentSearch),
             style: GoogleFonts.inter(fontSize: 14, color: Colors.grey[500]),
           ),
         ],
@@ -245,7 +247,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          'نفذت الكمية',
+                          Loc.tr(AppStrings.outOfStock),
                           textAlign: TextAlign.center,
                           style: GoogleFonts.inter(
                             fontSize: 10,
@@ -272,7 +274,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                         children: [
                           Expanded(
                             child: Text(
-                              widget.product['title'] ?? 'منتج',
+                              widget.product['title'] ??   Loc.tr(AppStrings.product),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: GoogleFonts.inter(
@@ -383,7 +385,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'أضف للسلة',
+                              Loc.tr(AppStrings.addToCart),
                               style: GoogleFonts.inter(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
@@ -426,7 +428,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                isNotified ? 'تم التسجيل' : 'تنبيه عند التوفر',
+                                isNotified ? Loc.tr(AppStrings.registered) : Loc.tr(AppStrings.notifyWhenAvailable),
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -462,7 +464,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                     );
                     showCustomSnackBar(
                       context: context,
-                      message: 'تمت إضافة ${widget.product['title']} إلى السلة',
+                      message: '${Loc.tr(AppStrings.addedToCart)} ${widget.product['title']}',
                     );
                   },
                   child: Container(
@@ -492,7 +494,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'أضف للسلة',
+                          Loc.tr(AppStrings.addToCart),
                           style: GoogleFonts.inter(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,

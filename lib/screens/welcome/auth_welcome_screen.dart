@@ -1,6 +1,6 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:animate_do/animate_do.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/screens/auth/login_screen.dart';
@@ -81,7 +81,7 @@ class AuthWelcomeScreen extends StatelessWidget {
                   children: [
                     // Title
                     Text(
-                      'مرحباً بك في فارمازول',
+                      Loc.tr(AppStrings.welcomeTitle),
                       style: GoogleFonts.inter(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
@@ -93,7 +93,7 @@ class AuthWelcomeScreen extends StatelessWidget {
 
                     // Subtitle
                     Text(
-                      'كل احتياجاتك الصحية في مكان واحد',
+                      Loc.tr(AppStrings.welcomeSubtitle),
                       style: GoogleFonts.inter(
                         fontSize: 14,
                         color: Colors.grey[600],

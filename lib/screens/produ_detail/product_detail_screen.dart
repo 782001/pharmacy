@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import 'package:pharmacy/providers/favorites_provider.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
+import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
+import 'package:provider/provider.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final String title;
@@ -207,7 +209,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
             const SizedBox(width: 8),
             Text(
-              'ر.س',
+              Loc.tr(AppStrings.currencySar),
               style: GoogleFonts.inter(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -221,7 +223,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Text(
-              '180 تقييم',
+              Loc.tr(AppStrings.reviewsCount),
               style: GoogleFonts.inter(
                 fontSize: 14,
                 color: const Color(0xFF003D34),
@@ -292,7 +294,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'المنتج غير متوفر حالياً',
+                  Loc.tr(AppStrings.productUnavailable),
                   style: GoogleFonts.inter(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -302,7 +304,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'يمكنك طلب إشعار عند التوفر',
+                  Loc.tr(AppStrings.requestAvailability),
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     color: const Color(0xFFD32F2F).withOpacity(0.7),
@@ -335,7 +337,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start, // RTL Start = Right
         children: [
           Text(
-            'الكمية',
+            Loc.tr(AppStrings.quantity),
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -353,7 +355,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     CrossAxisAlignment.start, // RTL Start = Right
                 children: [
                   Text(
-                    'السعر الإجمالي',
+                    Loc.tr(AppStrings.total),
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       color: Colors.grey[600],
@@ -376,7 +378,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'ر.س',
+                        Loc.tr(AppStrings.currencySar),
                         style: GoogleFonts.inter(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -484,7 +486,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'التقييمات والآراء',
+            Loc.tr(AppStrings.reviews),
             style: GoogleFonts.inter(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -503,7 +505,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               children: [
                 Expanded(
                   child: Text(
-                    'معدل التقييمات من المستخدمين الذين اشتروا هذا المنتج',
+                    Loc.tr(AppStrings.ratingInfo),
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       color: Colors.grey[800],
@@ -536,7 +538,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '180 تقييم',
+                      Loc.tr(AppStrings.reviewsCount),
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         color: Colors.grey[400],
@@ -576,7 +578,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
             child: Center(
               child: Text(
-                'يمكنك التقييم بعد شراء المنتج',
+                Loc.tr(AppStrings.rateAfterPurchase),
                 style: GoogleFonts.inter(
                   color: const Color(0xFF003D34),
                   fontSize: 14,
@@ -669,7 +671,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'عرض الكل',
+              Loc.tr(AppStrings.viewAll),
               style: GoogleFonts.inter(
                 fontSize: 15,
                 color: const Color(0xFF01C9AF),
@@ -677,7 +679,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ),
             ),
             Text(
-              'منتجات قد تعجبك',
+              Loc.tr(AppStrings.youMayLike),
               style: GoogleFonts.inter(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -822,7 +824,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'ر.س',
+                      Loc.tr(AppStrings.currencySar),
                       style: GoogleFonts.inter(
                         fontSize: 13,
                         color: const Color(0xFF01C9AF),
@@ -892,11 +894,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   );
                   showCustomSnackBar(
                     context: context,
-                    message: 'تمت إضافة ${_currentTitle} إلى السلة',
+                    message: Loc.tr(AppStrings.addedToCart),
                   );
                 },
                 child: Text(
-                  'إضافة إلى السلة',
+                  Loc.tr(AppStrings.addToCart),
                   style: GoogleFonts.inter(
                     color: Colors.white,
                     fontSize: 18,
@@ -906,7 +908,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ),
             ] else ...[
               Text(
-                'تنبيه عند التوفر',
+                Loc.tr(AppStrings.notifyWhenAvailable),
                 style: GoogleFonts.inter(
                   color: Colors.white,
                   fontSize: 18,

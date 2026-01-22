@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 
 class LocationSelectionScreen extends StatefulWidget {
   const LocationSelectionScreen({super.key});
@@ -187,7 +189,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                   children: [
                     const SizedBox(height: 20),
                     // Section 1: Automatic Selection
-                    _buildSectionHeader('تحديد تلقائي'),
+                    _buildSectionHeader(Loc.tr(AppStrings.autoSelection)),
                     const SizedBox(height: 12),
                     _buildAutoSelectionCard(),
 
@@ -197,7 +199,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                     const SizedBox(height: 30),
 
                     // Section 2: Manual Input
-                    _buildSectionHeader('إدخال يدوي'),
+                    _buildSectionHeader(Loc.tr(AppStrings.manualInput)),
                     const SizedBox(height: 12),
                     _buildManualInputCard(),
 
@@ -236,7 +238,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         children: [
           const SizedBox(width: 45), // Placeholder for symmetry
           Text(
-            'تحديد الموقع',
+            Loc.tr(AppStrings.selectLocation),
             style: GoogleFonts.inter(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -317,7 +319,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               const Icon(Icons.near_me_outlined, color: Colors.white),
               const SizedBox(width: 12),
               Text(
-                'تحديد الموقع الحالي',
+                Loc.tr(AppStrings.selectLocation),
                 style: GoogleFonts.inter(
                   color: Colors.white,
                   fontSize: 16,
@@ -338,7 +340,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-            'أو',
+                Loc.tr(AppStrings.or),
             style: GoogleFonts.inter(color: Colors.grey[600], fontSize: 13),
           ),
         ),
@@ -385,7 +387,8 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               const Icon(Icons.location_on_outlined, color: Color(0xFF00AD98)),
               const SizedBox(width: 12),
               Text(
-                fullLocation ?? 'أدخل موقعك يدوياً',
+                fullLocation ??                 Loc.tr(AppStrings.enterLocationManually),
+
                 style: GoogleFonts.inter(
                   color: fullLocation == null
                       ? Colors.grey[300]
@@ -427,7 +430,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                   style: GoogleFonts.inter(color: Colors.red, fontSize: 14),
                 ),
                 TextSpan(
-                  text: 'رقم الهاتف',
+                  text: Loc.tr(AppStrings.phoneNumber),
                   style: GoogleFonts.inter(
                     color: const Color(0xFF003D34),
                     fontSize: 14,
@@ -505,7 +508,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         ),
         child: Center(
           child: Text(
-            'حفظ الموقع',
+              Loc.tr(AppStrings.saveLocation),
             style: GoogleFonts.inter(
               color: Colors.white,
               fontSize: 18,
@@ -536,7 +539,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text(
-            'يرجى التأكد من تشغيل خدمات الموقع أولاً',
+            Loc.tr(AppStrings.enableLocationWarning),
             style: GoogleFonts.inter(
               fontSize: 14,
               color: const Color(0xFF003D34),

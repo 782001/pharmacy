@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/screens/welcome/auth_welcome_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:animate_do/animate_do.dart';
@@ -253,7 +255,7 @@ class _LandingScreenState extends State<LandingScreen>
                     delay: const Duration(milliseconds: 800),
                     duration: const Duration(milliseconds: 800),
                     child: ShimmerText(
-                      text: 'صيدليتك الإلكترونية الموثوقة',
+                      text: Loc.tr(AppStrings.appTitle),
                       controller: _textShimmerController,
                     ),
                   ),
@@ -265,7 +267,7 @@ class _LandingScreenState extends State<LandingScreen>
                     delay: const Duration(milliseconds: 1200),
                     duration: const Duration(milliseconds: 800),
                     child: WaveText(
-                      text: 'رعاية صحية في متناول يدك',
+                      text: Loc.tr(AppStrings.appSubtitle),
                       controller: _textShimmerController,
                     ),
                   ),
@@ -289,7 +291,7 @@ class _LandingScreenState extends State<LandingScreen>
                             if (!_isDragging)
                               SlowBounceAnimation(
                                 child: Text(
-                                  'اسحب للأسفل',
+                                  Loc.tr(AppStrings.pullToRefresh),
                                   style: GoogleFonts.arefRuqaa(
                                     color: Colors.white.withOpacity(0.9),
                                     fontSize: 18,
@@ -430,7 +432,7 @@ class _LandingScreenState extends State<LandingScreen>
                             vertical: 18,
                           ),
                           child: Text(
-                            'ابدأ',
+                            Loc.tr(AppStrings.start),
                             style: GoogleFonts.arefRuqaa(
                               color: Colors.white,
                               fontSize: 40,

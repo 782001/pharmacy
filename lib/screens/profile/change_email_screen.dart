@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 
 class ChangeEmailScreen extends StatefulWidget {
   const ChangeEmailScreen({super.key});
@@ -74,7 +76,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
             ),
           ),
           Text(
-            'تغيير البريد الإلكتروني',
+            Loc.tr(AppStrings.changeEmail),
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -95,7 +97,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
           // Step 1
           _buildStepCircle(
             1,
-            'أدخل البريد الإلكتروني الجديد',
+            Loc.tr(AppStrings.enterNewEmail),
             isActive: _currentStep == 1,
           ),
           // Connector
@@ -107,7 +109,11 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
             ),
           ),
           // Step 2
-          _buildStepCircle(2, 'أدخل رمز التحقق', isActive: _currentStep == 2),
+          _buildStepCircle(
+            2,
+            Loc.tr(AppStrings.enterVerificationCode),
+            isActive: _currentStep == 2,
+          ),
         ],
       ),
     );
@@ -180,7 +186,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'البريد الإلكتروني الجديد',
+                Loc.tr(AppStrings.newEmail),
                 style: GoogleFonts.inter(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
@@ -226,7 +232,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
               const Icon(Icons.error_outline, size: 16, color: Colors.grey),
               const SizedBox(width: 8),
               Text(
-                'سيتم إرسال رمز التحقق إلى بريدك الجديد',
+                Loc.tr(AppStrings.verificationCodeInfo),
                 style: GoogleFonts.inter(fontSize: 11, color: Colors.grey[600]),
               ),
             ],
@@ -261,7 +267,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
         ),
         alignment: Alignment.center,
         child: Text(
-          'إرسال رمز التحقق',
+          Loc.tr(AppStrings.sendVerificationCode),
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.bold,

@@ -17,6 +17,9 @@
 
   "cart": "سلة التسوق",
   "currencySar": "ر.س",
+  "discountCode": "كود الخصم",
+  "emptyCartTitle": "سلتك فارغة حالياً",
+  "emptyCartSubtitle": "ابدأ التسوق واختر منتجاتك الأولى",
   "cashOnDelivery": "الدفع عند التوصيل",
   "codDescription": "يمكنك الدفع للمندوب نقداً أو عبر التحويل البنكي",
 
@@ -55,7 +58,9 @@
   "shopNow": "تسوق الآن",
   "viewAll": "عرض الكل",
   "categories": "الفئات",
-  "flashSale": "Flash Sale",
+
+  "autoSelection": "تحديد تلقائي",
+  "manualInput": "إدخال يدوي",
 
   "bestSeller": "الأكثر مبيعا",
   "perfumeComingSoon": "قسم العطور سيتوفر قريباً",
@@ -99,16 +104,18 @@
   "noOrders": "لا توجد طلبات",
   "ordersHint": "ستظهر طلباتك هنا",
 
-  "reviewsCount": "180 تقييم",
+  "reviewsCount": " تقييم",
   "productUnavailable": "المنتج غير متوفر حالياً",
   "requestAvailability": "يمكنك طلب إشعار عند التوفر",
   "reviews": "التقييمات والآراء",
   "ratingInfo": "معدل التقييمات من المستخدمين الذين اشتروا هذا المنتج",
   "rateAfterPurchase": "يمكنك التقييم بعد شراء المنتج",
-
+  "enterNewEmail": "أدخل البريد الإلكتروني الجديد"
+,
   "youMayLike": "منتجات قد تعجبك",
   "changeEmail": "تغيير البريد الإلكتروني",
-  
+    "enterVerificationCode": "أدخل رمز التحقق"
+,
   "newEmail": "البريد الإلكتروني الجديد",
   "verificationCodeInfo": "سيتم إرسال رمز التحقق إلى بريدك الجديد",
   "sendVerificationCode": "إرسال رمز التحقق",

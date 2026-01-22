@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/app_features/localization/presentation/cubit/locale_cubit.dart';
 import 'package:pharmacy/config/services/injection_container.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/storage/cashhelper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 
 class LanguageSection extends StatefulWidget {
   const LanguageSection({super.key});
@@ -52,7 +54,8 @@ class _LanguageSectionState extends State<LanguageSection> {
               ),
               const SizedBox(width: 12),
               Text(
-                'اللغة',
+                Loc.tr(AppStrings.language),
+
                 style: GoogleFonts.inter(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -104,7 +107,8 @@ class _LanguageSectionState extends State<LanguageSection> {
                             : [],
                       ),
                       child: Text(
-                        'العربية',
+                        Loc.tr(AppStrings.arabic),
+
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: _isArabic
@@ -142,7 +146,7 @@ class _LanguageSectionState extends State<LanguageSection> {
                             : [],
                       ),
                       child: Text(
-                        'English',
+                     Loc.tr(AppStrings.english),
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: !_isArabic

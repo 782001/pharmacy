@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/screens/main/main_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -78,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         // Title
                         Text(
-                          'تسجيل الدخول',
+                          Loc.tr(AppStrings.login),
                           style: GoogleFonts.inter(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
@@ -88,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: 8),
                         // Subtitle
                         Text(
-                          'أدخل بياناتك للمتابعة',
+                          Loc.tr(AppStrings.loginSubtitle),
                           textAlign: TextAlign.center,
                           style: GoogleFonts.inter(
                             fontSize: 14,
@@ -102,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: Text(
-                            'البريد الإلكتروني',
+                            Loc.tr(AppStrings.email),
                             style: GoogleFonts.inter(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
@@ -143,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         // "Or continue with" text
                         Text(
-                          'أو المتابعة عبر',
+                          Loc.tr(AppStrings.orContinueWith),
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             color: Colors.grey[500],

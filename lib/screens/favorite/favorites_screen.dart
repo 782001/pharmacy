@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmacy/screens/widgets/empty_state_widget.dart';
-import 'package:provider/provider.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/produ_detail/product_detail_screen.dart';
+import 'package:pharmacy/screens/widgets/empty_state_widget.dart';
+import 'package:provider/provider.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
@@ -20,7 +22,7 @@ class FavoritesScreen extends StatelessWidget {
           leading: Container(),
           centerTitle: true,
           title: Text(
-            'المفضلة',
+            Loc.tr(AppStrings.favorites),
             style: GoogleFonts.inter(
               color: const Color(0xFF003D34),
               fontWeight: FontWeight.bold,
@@ -213,7 +215,7 @@ class FavoritesScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    '${product['price']} ر.س',
+                    '${product['price']}  ${Loc.tr(AppStrings.currencySar)}',
                     style: GoogleFonts.inter(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../produ_detail/product_detail_screen.dart';
-import 'package:provider/provider.dart';
-import 'package:pharmacy/providers/favorites_provider.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
+import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
+import 'package:provider/provider.dart';
+
+import '../produ_detail/product_detail_screen.dart';
 
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key});
@@ -154,7 +157,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   onPressed: () => Navigator.pop(context),
                 ),
                 Text(
-                  'الجمال والعناية',
+                  Loc.tr(AppStrings.beautyAndCare),
                   style: GoogleFonts.inter(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -234,7 +237,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   child: Row(
                     children: [
                       Text(
-                        'عرض خاص',
+                        Loc.tr(AppStrings.specialOffer),
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -257,7 +260,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    'خصم حتى 40%',
+                    Loc.tr(AppStrings.discountUpTo),
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -269,7 +272,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             ),
             const SizedBox(height: 15),
             Text(
-              'عالم العناية والجمال',
+              Loc.tr(AppStrings.beautyWorld),
               style: GoogleFonts.arefRuqaa(
                 fontSize: 28, // Update to Aref Ruqaa
                 fontWeight: FontWeight.bold,
@@ -279,7 +282,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'اكتشفي جمالك مع مجموعة فاخرة من منتجات العناية بالبشرة',
+              Loc.tr(AppStrings.beautyDescription),
               style: GoogleFonts.inter(
                 fontSize: 12,
                 color: Colors.white.withOpacity(0.9),
@@ -299,7 +302,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'استكشفي الآن',
+                    Loc.tr(AppStrings.exploreNow),
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -445,7 +448,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
           Row(
             children: [
               Text(
-                'ينتهي العرض خلال',
+                Loc.tr(AppStrings.offerEndsIn),
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -745,7 +748,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '${product['oldPrice']} ر.س',
+                                  '${product['oldPrice']} ${Loc.tr(AppStrings.currencySar)}',
                                   style: GoogleFonts.inter(
                                     fontSize: 11,
                                     decoration: TextDecoration.lineThrough,
@@ -753,7 +756,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                   ),
                                 ),
                                 Text(
-                                  '${product['price']} ر.س',
+                                  '${product['price']} ${Loc.tr(AppStrings.currencySar)}',
                                   style: GoogleFonts.inter(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,

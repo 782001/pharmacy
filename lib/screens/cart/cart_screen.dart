@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/providers/cart_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
 import 'package:pharmacy/screens/widgets/empty_state_widget.dart';
 import 'package:provider/provider.dart';
-import 'package:pharmacy/providers/cart_provider.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -38,7 +40,8 @@ class CartScreen extends StatelessWidget {
           // ),
           centerTitle: true,
           title: Text(
-            'سلة التسوق',
+            Loc.tr(AppStrings.cart),
+
             style: GoogleFonts.inter(
               color: const Color(0xFF003D34),
               fontWeight: FontWeight.bold,
@@ -68,8 +71,8 @@ class CartScreen extends StatelessWidget {
                       size: 50,
                     ),
                   ),
-                  title: 'سلتك فارغة حالياً',
-                  subtitle: 'ابدأ التسوق واختر منتجاتك الأولى',
+                  title: Loc.tr(AppStrings.emptyCartTitle),
+                  subtitle: Loc.tr(AppStrings.emptyCartSubtitle),
                 ),
               );
             }
@@ -79,11 +82,11 @@ class CartScreen extends StatelessWidget {
               children: [
                 ...cartItems.map((item) => _buildCartItem(context, item, cart)),
                 const SizedBox(height: 20),
-                _buildSectionTitle('طريقة الدفع'),
+                _buildSectionTitle(Loc.tr(AppStrings.paymentMethod)),
                 const SizedBox(height: 15),
                 _buildPaymentMethod(),
                 const SizedBox(height: 30),
-                _buildSectionTitle('كود الخصم'),
+                _buildSectionTitle(Loc.tr(AppStrings.discountCode)),
                 const SizedBox(height: 15),
                 _buildDiscountCodeField(),
                 const SizedBox(height: 30),
@@ -128,7 +131,7 @@ class CartScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '${itemTotal.toStringAsFixed(2)} ر.س',
+                      '${itemTotal.toStringAsFixed(2)}${Loc.tr(AppStrings.currencySar)}',
                       style: GoogleFonts.inter(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -148,7 +151,7 @@ class CartScreen extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerRight,
                   child: Text(
-                    '${item.price.toStringAsFixed(2)} ر.س',
+                    '${item.price.toStringAsFixed(2)}${Loc.tr(AppStrings.currencySar)}',
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -290,7 +293,7 @@ class CartScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'الدفع عند التوصيل',
+                  Loc.tr(AppStrings.cashOnDelivery),
                   style: GoogleFonts.inter(
                     color: Colors.white,
                     fontSize: 16,
@@ -299,7 +302,7 @@ class CartScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'يمكنك الدفع للمندوب نقداً أو عبر التحويل البنكي',
+                  Loc.tr(AppStrings.codDescription),
                   style: GoogleFonts.inter(
                     color: Colors.white.withOpacity(0.8),
                     fontSize: 11,
@@ -334,7 +337,7 @@ class CartScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(30),
               ),
               child: Text(
-                'تطبيق',
+                Loc.tr(AppStrings.apply),
                 style: GoogleFonts.inter(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -342,11 +345,11 @@ class CartScreen extends StatelessWidget {
               ),
             ),
           ),
-          const Expanded(
+           Expanded(
             child: TextField(
               textAlign: TextAlign.right,
               decoration: InputDecoration(
-                hintText: 'أدخل كود الخصم',
+                hintText: Loc.tr(AppStrings.enterDiscountCode),
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(horizontal: 15),
               ),
@@ -382,7 +385,7 @@ class CartScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'ملخص الطلب',
+            Loc.tr(AppStrings.orderSummary),
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -391,20 +394,20 @@ class CartScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           _buildSummaryRow(
-            'قيمة المنتجات',
-            '${cart.totalAmount.toStringAsFixed(2)} ر.س',
+            Loc.tr(AppStrings.productsPrice),
+            '${cart.totalAmount.toStringAsFixed(2)} ${Loc.tr(AppStrings.currencySar)}',
           ),
           const SizedBox(height: 12),
           _buildSummaryRow(
-            'قيمة التوصيل',
-            '${deliveryFee.toStringAsFixed(2)} ر.س',
+            Loc.tr(AppStrings.deliveryFee),
+            '${deliveryFee.toStringAsFixed(2)} ${Loc.tr(AppStrings.currencySar)}',
           ),
           const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${total.toStringAsFixed(2)} ر.س',
+                '${total.toStringAsFixed(2)} ${Loc.tr(AppStrings.currencySar)}',
                 style: GoogleFonts.inter(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -412,7 +415,7 @@ class CartScreen extends StatelessWidget {
                 ),
               ),
               Text(
-                'الإجمالي',
+               Loc.tr(AppStrings.total),
                 style: GoogleFonts.inter(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -426,7 +429,7 @@ class CartScreen extends StatelessWidget {
             onTap: () {
               showCustomSnackBar(
                 context: context,
-                message: 'تم تأكيد الطلب بنجاح! 🎉',
+                message: Loc.tr(AppStrings.orderConfirmed),
               );
             },
             child: Container(
@@ -438,7 +441,7 @@ class CartScreen extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  'إتمام الطلب',
+                  Loc.tr(AppStrings.checkout),
                   style: GoogleFonts.inter(
                     color: Colors.white,
                     fontSize: 16,
@@ -453,7 +456,7 @@ class CartScreen extends StatelessWidget {
             child: TextButton(
               onPressed: () {},
               child: Text(
-                'تابع التسوق',
+                Loc.tr(AppStrings.continueShopping),
                 style: GoogleFonts.inter(
                   color: const Color(0xFF003D34),
                   fontSize: 14,

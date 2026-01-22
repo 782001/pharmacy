@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
 
 class NotificationSettingsScreen extends StatefulWidget {
   const NotificationSettingsScreen({super.key});
@@ -37,7 +39,7 @@ class _NotificationSettingsScreenState
                   child: Column(
                     children: [
                       Text(
-                        'اختر الإشعارات التي تريد تلقيها',
+                                     Loc.tr(AppStrings.notificationPreferences),
                         style: GoogleFonts.inter(
                           fontSize: 16,
                           color: Colors.grey[600],
@@ -121,7 +123,7 @@ class _NotificationSettingsScreenState
             ),
           ),
           Text(
-            'إعدادات الإشعارات',
+            Loc.tr(AppStrings.notificationSettings),
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.bold,

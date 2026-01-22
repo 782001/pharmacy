@@ -1,15 +1,18 @@
 import 'dart:async';
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmacy/screens/location_selection/location_selection_screen.dart';
-import 'package:pharmacy/screens/produ_detail/product_detail_screen.dart';
+import 'package:pharmacy/config/services/translation_helper.dart';
+import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/providers/cart_provider.dart';
+import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/category/category_detail_screen.dart';
 import 'package:pharmacy/screens/category/category_screen.dart';
+import 'package:pharmacy/screens/location_selection/location_selection_screen.dart';
+import 'package:pharmacy/screens/produ_detail/product_detail_screen.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
 import 'package:provider/provider.dart';
-import 'package:pharmacy/providers/favorites_provider.dart';
-import 'package:pharmacy/providers/cart_provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -504,7 +507,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Text(
-                          'تسوق الآن',
+                          Loc.tr(AppStrings.shopNow),
                           style: GoogleFonts.inter(
                             color: const Color(0xFF004D40),
                             fontSize: 12,
@@ -550,7 +553,7 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'عرض الكل',
+                Loc.tr(AppStrings.viewAll),
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF00AD98),
@@ -558,7 +561,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               Text(
-                'الفئات',
+                Loc.tr(AppStrings.categories),
                 style: GoogleFonts.inter(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
@@ -686,7 +689,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              'Flash Sale',
+                              Loc.tr(AppStrings.specialOffer),
                               style: GoogleFonts.inter(
                                 color: Colors.white,
                                 fontSize: 11,
@@ -707,7 +710,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Text(
-                          'خصم حتى 40%',
+                          Loc.tr(AppStrings.discountUpTo),
                           style: GoogleFonts.inter(
                             color: const Color(0xFF004D40),
                             fontSize: 11,
@@ -719,7 +722,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 15),
                   Text(
-                    'عالم العناية والجمال',
+                    Loc.tr(AppStrings.beautyWorld),
+
                     style: GoogleFonts.inter(
                       color: Colors.white,
                       fontSize: 22,
@@ -729,7 +733,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'اكتشفي جمالك مع مجموعة فاخرة من منتجات العناية بالبشرة',
+                    Loc.tr(AppStrings.beautyDescription),
                     style: GoogleFonts.inter(
                       color: Colors.white.withOpacity(0.9),
                       fontSize: 12,
@@ -765,7 +769,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            'استكشفي الآن',
+                            Loc.tr(AppStrings.shopNow),
                             style: GoogleFonts.inter(
                               color: const Color(0xFF004D40),
                               fontSize: 11,
@@ -794,7 +798,7 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'مشاهدة الكل',
+                Loc.tr(AppStrings.viewAll),
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF00AD98),
@@ -802,7 +806,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               Text(
-                'الأكثر مبيعا',
+                Loc.tr(AppStrings.bestSeller),
                 style: GoogleFonts.inter(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
@@ -920,7 +924,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         );
                         showCustomSnackBar(
                           context: context,
-                          message: 'تمت إضافة ${product['title']} إلى السلة',
+                          message:
+                              '${Loc.tr(AppStrings.addedToCart)}${product['title']}',
                         );
                       },
                       child: Container(
@@ -989,7 +994,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
-                        'ر.س',
+                        Loc.tr(AppStrings.currencySar),
+
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -1036,7 +1042,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () {
                 showCustomSnackBar(
                   context: context,
-                  message: 'قسم العطور سيتوفر قريباً',
+                  message: Loc.tr(AppStrings.perfumeComingSoon),
                   icon: Icons.info_outline,
                 );
               },
@@ -1072,7 +1078,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'قريباً',
+                      Loc.tr(AppStrings.comingSoon),
                       style: GoogleFonts.inter(
                         color: Colors.white,
                         fontSize: 13,
@@ -1098,7 +1104,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: Text(
-                      'خصم حتى 30%',
+                      Loc.tr(AppStrings.discountUpTo),
                       style: GoogleFonts.inter(
                         color: Colors.white,
                         fontSize: 13,
@@ -1108,7 +1114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'عالم العطور الفاخرة',
+                    Loc.tr(AppStrings.beautyWorld),
                     style: GoogleFonts.inter(
                       color: Colors.white,
                       fontSize: 28,
@@ -1118,7 +1124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'اختر عطرك المميز من مجموعة راقية من العطور العالمية',
+                    Loc.tr(AppStrings.perfumeDescription),
                     style: GoogleFonts.inter(
                       color: Colors.white.withOpacity(0.9),
                       fontSize: 12,
@@ -1145,7 +1151,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'قريباً',
+                          Loc.tr(AppStrings.comingSoon),
                           style: GoogleFonts.inter(
                             color: Colors.white,
                             fontSize: 14,

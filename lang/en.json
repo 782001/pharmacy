@@ -44,6 +44,8 @@
   "specialOffer": "Special Offer",
   "discountUpTo": "Up to 40% Off",
 
+  "autoSelection": "Automatic Selection",
+  "manualInput": "Manual Input",
   "beautyWorld": "Beauty & Care World",
   "beautyDescription": "Discover your beauty with a premium collection of skincare products",
   "exploreNow": "Explore Now",
@@ -54,7 +56,6 @@
   "shopNow": "Shop Now",
   "viewAll": "View All",
   "categories": "Categories",
-  "flashSale": "Flash Sale",
 
   "bestSeller": "Best Seller",
   "perfumeComingSoon": "Perfume section coming soon",
@@ -94,11 +95,13 @@
   "viewDetails": "View Details",
   "grandTotal": "Grand Total",
   "currencyAed": "AED",
-
+  "enterVerificationCode": "Enter verification code"
+,
   "noOrders": "No orders",
   "ordersHint": "Your orders will appear here",
-
-  "reviewsCount": "180 reviews",
+  "enterNewEmail": "Enter new email address"
+,
+  "reviewsCount": "reviews",
   "productUnavailable": "Product currently unavailable",
   "requestAvailability": "You can request a notification when available",
   "reviews": "Reviews",
@@ -128,6 +131,8 @@
   "welcomeTitle": "Welcome to Pharmazol",
   "welcomeSubtitle": "All your healthcare needs in one place",
 
-  "browseAsGuest": "Browse as Guest"
+  "browseAsGuest": "Browse as Guest",  "discountCode": "Discount Code",
+  "emptyCartTitle": "Your cart is currently empty",
+  "emptyCartSubtitle": "Start shopping and choose your first products"
 
 }
