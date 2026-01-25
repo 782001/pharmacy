@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 
 void showCustomSnackBar({
   required BuildContext context,
@@ -45,11 +46,7 @@ void showCustomSnackBar({
               Expanded(
                 child: Text(
                   message,
-                  style: GoogleFonts.inter(
-                    color: const Color(0xFF004D40),
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                  ),
+                 style: TextStyles.styleTealDarkBold14(),
                 ),
               ),
             ],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/produ_detail/product_detail_screen.dart';
 import 'package:pharmacy/screens/widgets/empty_state_widget.dart';
@@ -23,10 +23,7 @@ class FavoritesScreen extends StatelessWidget {
           centerTitle: true,
           title: Text(
             Loc.tr(AppStrings.favorites),
-            style: GoogleFonts.inter(
-              color: const Color(0xFF003D34),
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyles.stylePrimaryBold(),
           ),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
@@ -169,11 +166,7 @@ class FavoritesScreen extends StatelessWidget {
                     product['title'] ?? '',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF003D34),
-                    ),
+                    style: TextStyles.stylePrimaryBold13(),
                   ),
                   const SizedBox(height: 8),
                   Row(
@@ -181,11 +174,7 @@ class FavoritesScreen extends StatelessWidget {
                     children: [
                       Text(
                         product['reviews']?.toString() ?? '0',
-                        style: GoogleFonts.inter(
-                          fontSize: 11,
-                          color: Colors.grey[500],
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: TextStyles.styleGrey500Medium11(),
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -199,11 +188,7 @@ class FavoritesScreen extends StatelessWidget {
                       ),
                       Text(
                         product['rating']?.toString() ?? '0.0',
-                        style: GoogleFonts.inter(
-                          fontSize: 11,
-                          color: Colors.grey[700],
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: TextStyles.styleGrey700Bold11(),
                       ),
                       const SizedBox(width: 4),
                       const Icon(
@@ -216,11 +201,7 @@ class FavoritesScreen extends StatelessWidget {
                   SizedBox(height: 10),
                   Text(
                     '${product['price']}  ${Loc.tr(AppStrings.currencySar)}',
-                    style: GoogleFonts.inter(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF00AD98),
-                    ),
+                    style: TextStyles.styleMintGreenBold18(),
                   ),
                 ],
               ),

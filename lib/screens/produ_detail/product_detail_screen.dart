@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
 import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
@@ -188,11 +189,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       children: [
         Text(
           _currentTitle,
-          style: GoogleFonts.inter(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: const Color(0xFF003D34),
-          ),
+        style: TextStyles.stylePrimaryBold22(),
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 8),
@@ -201,20 +198,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           children: [
             Text(
               _currentPrice.toStringAsFixed(2),
-              style: GoogleFonts.inter(
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF00AD98),
-              ),
+             style: TextStyles.styleMintGreenBold32(),
             ),
             const SizedBox(width: 8),
             Text(
               Loc.tr(AppStrings.currencySar),
-              style: GoogleFonts.inter(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF00AD98),
-              ),
+             style: TextStyles.styleMintGreenBold24(),
             ),
           ],
         ),
@@ -224,11 +213,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           children: [
             Text(
               Loc.tr(AppStrings.reviewsCount),
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                color: const Color(0xFF003D34),
-                fontWeight: FontWeight.w600,
-              ),
+           style: TextStyles.stylePrimarySemiBold14(),
             ),
             const SizedBox(width: 12),
             const Icon(Icons.star, color: Color(0xFF00AD98), size: 20),
@@ -253,11 +238,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         children: [
           Text(
             'Experience deeply nourished and radiant skin with our luxurious moisturizing cream. Enriched with natural botanical extracts and hyaluronic acid, this cream provides intense hydration while improving skin texture and tone.',
-            style: GoogleFonts.inter(
-              fontSize: 15,
-              color: Colors.grey[800],
-              height: 1.8,
-            ),
+           style: TextStyles.styleGrey800Regular15(),
             textAlign: TextAlign.center,
           ),
         ],
@@ -295,20 +276,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               children: [
                 Text(
                   Loc.tr(AppStrings.productUnavailable),
-                  style: GoogleFonts.inter(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xFFD32F2F),
-                  ),
+                style: TextStyles.styleRedBold18(),
                   textAlign: TextAlign.right,
                 ),
                 const SizedBox(height: 4),
                 Text(
                   Loc.tr(AppStrings.requestAvailability),
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    color: const Color(0xFFD32F2F).withOpacity(0.7),
-                  ),
+                 style: TextStyles.styleRed70Regular12(),
                   textAlign: TextAlign.right,
                 ),
               ],
@@ -338,11 +312,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         children: [
           Text(
             Loc.tr(AppStrings.quantity),
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003D34),
-            ),
+           style: TextStyles.stylePrimaryBold16(),
           ),
           const SizedBox(height: 10),
           Row(
@@ -356,11 +326,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 children: [
                   Text(
                     Loc.tr(AppStrings.total),
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      color: Colors.grey[600],
-                      height: 1.0,
-                    ),
+                   style: TextStyles.styleGrey600Regular14(),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -370,20 +336,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     children: [
                       Text(
                         (_currentPrice * _quantity).toStringAsFixed(2),
-                        style: GoogleFonts.inter(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF003D34),
-                        ),
+                      style: TextStyles.stylePrimaryBold28(),
                       ),
                       const SizedBox(width: 6),
                       Text(
                         Loc.tr(AppStrings.currencySar),
-                        style: GoogleFonts.inter(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF003D34),
-                        ),
+                       style: TextStyles.stylePrimaryBold18(),
                       ),
                     ],
                   ),
@@ -409,11 +367,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     const SizedBox(width: 16),
                     Text(
                       '$_quantity',
-                      style: GoogleFonts.inter(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFF003D34),
-                      ),
+                     style: TextStyles.stylePrimarySemiBold24(),
                     ),
                     const SizedBox(width: 16),
                     _buildQtyBtn(Icons.remove, () {
@@ -487,11 +441,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         children: [
           Text(
             Loc.tr(AppStrings.reviews),
-            style: GoogleFonts.inter(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003D34),
-            ),
+          style: TextStyles.stylePrimaryBold20(),
             textAlign: TextAlign.right,
           ),
           const SizedBox(height: 24),
@@ -506,11 +456,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 Expanded(
                   child: Text(
                     Loc.tr(AppStrings.ratingInfo),
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      color: Colors.grey[800],
-                      height: 1.6,
-                    ),
+                   style: TextStyles.styleGrey800Regular13(),
                     textAlign: TextAlign.right,
                   ),
                 ),
@@ -519,11 +465,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   children: [
                     Text(
                       '4.7',
-                      style: GoogleFonts.inter(
-                        fontSize: 35,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF003D34),
-                      ),
+                   style: TextStyles.stylePrimaryBold35(),
                     ),
                     Row(
                       children: [
@@ -539,10 +481,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     const SizedBox(height: 6),
                     Text(
                       Loc.tr(AppStrings.reviewsCount),
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: Colors.grey[400],
-                      ),
+                     style: TextStyles.styleGrey400Regular12(),
                     ),
                   ],
                 ),
@@ -579,11 +518,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             child: Center(
               child: Text(
                 Loc.tr(AppStrings.rateAfterPurchase),
-                style: GoogleFonts.inter(
-                  color: const Color(0xFF003D34),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyles.stylePrimarySemiBold14(),
               ),
             ),
           ),
@@ -612,17 +547,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             children: [
               Text(
                 date,
-                style: GoogleFonts.inter(fontSize: 13, color: Colors.grey[400]),
+                style: TextStyles.styleGrey400Regular13(),
               ),
               Row(
                 children: [
                   Text(
                     name,
-                    style: GoogleFonts.inter(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF003D34),
-                    ),
+                    style: TextStyles.stylePrimaryBold15(),
+                  
                   ),
                   const SizedBox(width: 15),
                   CircleAvatar(
@@ -652,11 +584,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           const SizedBox(height: 16),
           Text(
             comment,
-            style: GoogleFonts.inter(
-              fontSize: 15,
-              color: Colors.grey[600],
-              height: 1.7,
-            ),
+          style: TextStyles.stylegrey600Tight15(),
             textAlign: TextAlign.right,
           ),
         ],
@@ -672,19 +600,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           children: [
             Text(
               Loc.tr(AppStrings.viewAll),
-              style: GoogleFonts.inter(
-                fontSize: 15,
-                color: const Color(0xFF01C9AF),
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyles.styleAccentGreenSimeBold15(),
             ),
             Text(
               Loc.tr(AppStrings.youMayLike),
-              style: GoogleFonts.inter(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF003D34),
-              ),
+             style: TextStyles.stylePrimaryBold20(),
               textAlign: TextAlign.right,
             ),
           ],
@@ -799,11 +719,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             const SizedBox(height: 16),
             Text(
               title,
-              style: GoogleFonts.inter(
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF003D34),
-              ),
+             style: TextStyles.stylePrimaryBold15(),
               textAlign: TextAlign.right,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -816,20 +732,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   children: [
                     Text(
                       price,
-                      style: GoogleFonts.inter(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFF01C9AF),
-                      ),
+                     style: TextStyles.styleAccentGreenSemiBold18(),
                     ),
                     const SizedBox(width: 4),
                     Text(
                       Loc.tr(AppStrings.currencySar),
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        color: const Color(0xFF01C9AF),
-                        fontWeight: FontWeight.bold,
-                      ),
+                   style: TextStyles.styleAccentGreenBold13(),
                     ),
                   ],
                 ),
@@ -837,11 +745,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   children: [
                     Text(
                       rating,
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        color: Colors.grey[600],
-                        fontWeight: FontWeight.bold,
-                      ),
+                     style: TextStyles.styleGrey600Bold14(),
                     ),
                     const SizedBox(width: 6),
                     const Icon(Icons.star, color: Color(0xFF01C9AF), size: 18),
@@ -899,21 +803,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 },
                 child: Text(
                   Loc.tr(AppStrings.addToCart),
-                  style: GoogleFonts.inter(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                 style: TextStyles.styleWhiteBold18(),
                 ),
               ),
             ] else ...[
               Text(
                 Loc.tr(AppStrings.notifyWhenAvailable),
-                style: GoogleFonts.inter(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+               style: TextStyles.styleWhiteBold18(),
               ),
               const SizedBox(width: 12),
               const Icon(

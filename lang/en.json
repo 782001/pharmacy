@@ -100,7 +100,8 @@
   "noOrders": "No orders",
   "ordersHint": "Your orders will appear here",
   "enterNewEmail": "Enter new email address"
-,
+,  "searchForMidic": "Search for medicine",
+
   "reviewsCount": "reviews",
   "productUnavailable": "Product currently unavailable",
   "requestAvailability": "You can request a notification when available",

@@ -104,7 +104,11 @@ import 'package:pharmacy/app_features/reviews/presentation/controller/reviews_cu
 import 'package:pharmacy/app_features/wishlist/data/data_sources/add_to_wishlist_remote_ds.dart';
 import 'package:pharmacy/app_features/wishlist/data/data_sources/get_wishlist_items_remote_ds.dart';
 import 'package:pharmacy/app_features/wishlist/data/data_sources/remove_from_wishlist_remote_ds.dart';
+import 'package:pharmacy/app_features/wishlist/data/repositories/add_to_wishlist_repo_impl.dart';
+import 'package:pharmacy/app_features/wishlist/data/repositories/get_wishlist_items_repo_impl.dart';
 import 'package:pharmacy/app_features/wishlist/data/repositories/remove_from_wishlist_repo_impl.dart';
+import 'package:pharmacy/app_features/wishlist/domain/repositories/add_to_wishlist_repo_base.dart';
+import 'package:pharmacy/app_features/wishlist/domain/repositories/get_wishlist_items_repo_base.dart';
 import 'package:pharmacy/app_features/wishlist/domain/repositories/remove_from_wishlist_repo_base.dart';
 import 'package:pharmacy/app_features/wishlist/domain/usecases/add_to_wishlist_usecase.dart';
 import 'package:pharmacy/app_features/wishlist/domain/usecases/get_wishlist_items_usecase.dart';
@@ -465,11 +469,11 @@ kAddToWishlistUseCase: sl()),
   );
 
   /// --------Repository--------
-  sl.registerLazySingleton<GetReviewsBaseRepository>(
-    () => GetReviewsRepository(sl()),
+  sl.registerLazySingleton<AddToWishlistBaseRepository>(
+    () => AddToWishlistRepository(sl()),
   );
-  sl.registerLazySingleton<SubmitReviewBaseRepository>(
-    () => SubmitReviewRepository(sl()),
+  sl.registerLazySingleton<GetWishlistItemsBaseRepository>(
+    () => GetWishlistItemsRepository(sl()),
   );
   sl.registerLazySingleton<RemoveFromWishlistBaseRepository>(
     () => RemoveFromWishlistRepository(sl()),

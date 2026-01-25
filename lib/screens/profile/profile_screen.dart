@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/app_features/localization/presentation/widgets/language_section.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/screens/profile/help_support_screen.dart';
 import 'package:pharmacy/screens/profile/notification_settings_screen.dart';
 import 'package:pharmacy/screens/profile/privacy_security_screen.dart';
@@ -47,11 +48,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 // Settings Title
                 Text(
                   Loc.tr(AppStrings.settings),
-                  style: GoogleFonts.inter(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.grey[600],
-                  ),
+                style: TextStyles.styleGrey600SemiBold14(),
                 ),
                 const SizedBox(height: 16),
 
@@ -98,11 +95,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         //const Spacer(),
         Text(
           Loc.tr(AppStrings.profile),
-          style: GoogleFonts.inter(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: const Color(0xFF004D40),
-          ),
+        style: TextStyles.styleTealDarkBold20(),
         ),
       ],
     );
@@ -130,19 +123,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 Text(
                   'أحمد محمد',
-                  style: GoogleFonts.inter(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xFF004D40),
-                  ),
+                 style: TextStyles.styleTealDarkBold18(),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'ahmed@example.com',
-                  style: GoogleFonts.inter(
-                    fontSize: 13,
-                    color: Colors.grey[600],
-                  ),
+                style: TextStyles.styleGrey600Regular13(),
                 ),
               ],
             ),
@@ -192,7 +178,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // Notifications
           _buildSettingItem(
             icon: Icons.notifications_none,
-            title: 'الإشعارات',
+            title: Loc.tr(AppStrings.notifications),
             onTap: () {
               Navigator.push(
                 context,
@@ -237,7 +223,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // User Guide
           _buildSettingItem(
             icon: Icons.menu_book_outlined,
-            title: 'دليل الاستخدام',
+            title: Loc.tr(AppStrings.userGuide),
             onTap: () {
               Navigator.push(
                 context,
@@ -285,11 +271,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Expanded(
               child: Text(
                 title,
-                style: GoogleFonts.inter(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF004D40),
-                ),
+               style: TextStyles.styleTealDarkSemiBold15(),
               ),
             ),
             Icon(Icons.chevron_right, color: Colors.grey[400], size: 24),
@@ -332,11 +314,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(width: 10),
             Text(
               Loc.tr(AppStrings.logout),
-              style: GoogleFonts.inter(
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFFFF5252),
-              ),
+            style: TextStyles.styleRedBold15(),
             ),
           ],
         ),
@@ -356,16 +334,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           title: Text(
             Loc.tr(AppStrings.logout),
-            style: GoogleFonts.inter(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003D34),
-            ),
+            style: TextStyles.stylePrimaryBold22(),
           ),
           content: Text(
             Loc.tr(AppStrings.logoutConfirmation),
-            style: GoogleFonts.inter(fontSize: 16, color: Colors.grey[600]),
-          ),
+style: TextStyles.styleGrey600Regular16(),          ),
           actionsPadding: const EdgeInsets.symmetric(
             horizontal: 24,
             vertical: 20,
@@ -386,11 +359,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   },
                   child: Text(
                     Loc.tr(AppStrings.logout),
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFFFF5252),
-                    ),
+                  style: TextStyles.styleRedBold14(),
                   ),
                 ),
                 const Spacer(),
@@ -398,11 +367,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   onTap: () => Navigator.pop(context),
                   child: Text(
                     Loc.tr(AppStrings.cancel),
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.grey[500],
-                    ),
+                  style: TextStyles.styleGrey500Bold14(),
                   ),
                 ),
               ],

@@ -1,8 +1,8 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/screens/main/main_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -82,22 +82,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           // Title
                           Text(
                             Loc.tr(AppStrings.createAccount),
-                            style: GoogleFonts.inter(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: const Color(0xFF003D34),
-                            ),
+                            style: TextStyles.stylePrimaryBold28(),
                           ),
                           const SizedBox(height: 8),
                           // Subtitle
                           Text(
                             Loc.tr(AppStrings.registerSubtitle),
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.inter(
-                              fontSize: 14,
-                              color: Colors.grey[600],
-                              height: 1.5,
-                            ),
+                            style: TextStyles.styleGrey600Regular14(),
                           ),
                           const SizedBox(height: 32),
 
@@ -105,11 +97,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           Text(
                             Loc.tr(AppStrings.stepIndicator),
 
-                            style: GoogleFonts.inter(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF00BFA5),
-                            ),
+                            style: TextStyles.styleTealLightSemiBold16(),
                           ),
                           const SizedBox(height: 40),
 
@@ -118,11 +106,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               Loc.tr(AppStrings.fullName),
-                              style: GoogleFonts.inter(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFF003D34),
-                              ),
+                              style: TextStyles.stylePrimaryMedium14(),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -137,9 +121,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               textAlign: TextAlign.right,
                               decoration: InputDecoration(
                                 hintText: Loc.tr(AppStrings.enterFullName),
-                                hintStyle: GoogleFonts.inter(
-                                  color: Colors.grey[400],
-                                  fontSize: 14,
+                                hintStyle: TextStyles.styleGrey400Regular14(
                                 ),
                                 suffixIcon: Icon(
                                   Icons.person_outline,
@@ -161,11 +143,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               Loc.tr(AppStrings.email),
-                              style: GoogleFonts.inter(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFF003D34),
-                              ),
+                              style: TextStyles.stylePrimaryMedium14(),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -181,9 +159,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               keyboardType: TextInputType.emailAddress,
                               decoration: InputDecoration(
                                 hintText: 'example@email.com',
-                                hintStyle: GoogleFonts.inter(
-                                  color: Colors.grey[400],
-                                  fontSize: 14,
+                                hintStyle: TextStyles.styleGrey400Regular14(
                                 ),
                                 suffixIcon: Icon(
                                   Icons.email_outlined,
@@ -203,10 +179,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           // "Or continue with" text
                           Text(
                             Loc.tr(AppStrings.orContinueWith),
-                            style: GoogleFonts.inter(
-                              fontSize: 12,
-                              color: Colors.grey[500],
-                            ),
+                            style: TextStyles.styleGrey500Regular12(),
                           ),
                           const SizedBox(height: 24),
 

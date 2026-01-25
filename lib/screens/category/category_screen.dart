@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
 import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
@@ -158,11 +159,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 ),
                 Text(
                   Loc.tr(AppStrings.beautyAndCare),
-                  style: GoogleFonts.inter(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xFF003D34),
-                  ),
+                  style: TextStyles.stylePrimaryBold22(),
                 ),
                 const SizedBox(width: 40), // Balance right side
               ],
@@ -238,11 +235,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     children: [
                       Text(
                         Loc.tr(AppStrings.specialOffer),
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
+                        style: TextStyles.styleWhiteBold12(),
                       ),
                       const SizedBox(width: 4),
                       const Icon(Icons.flash_on, color: Colors.white, size: 14),
@@ -261,11 +254,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   ),
                   child: Text(
                     Loc.tr(AppStrings.discountUpTo),
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
+                    style: TextStyles.styleWhiteBold12(),
                   ),
                 ),
               ],
@@ -273,21 +262,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
             const SizedBox(height: 15),
             Text(
               Loc.tr(AppStrings.beautyWorld),
-              style: GoogleFonts.arefRuqaa(
-                fontSize: 28, // Update to Aref Ruqaa
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                height: 1.2,
-              ),
+              style: TextStyles.styleArefRuqaaWhiteBold28(),
             ),
             const SizedBox(height: 8),
             Text(
               Loc.tr(AppStrings.beautyDescription),
-              style: GoogleFonts.inter(
-                fontSize: 12,
-                color: Colors.white.withOpacity(0.9),
-                height: 1.5,
-              ),
+              style: TextStyles.styleWhiteOpacity90Regular12(),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -303,11 +283,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 children: [
                   Text(
                     Loc.tr(AppStrings.exploreNow),
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF003D34),
-                    ),
+                    style: TextStyles.stylePrimaryBold12(),
                   ),
                   const SizedBox(width: 8),
                   const Icon(
@@ -405,13 +381,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       child: Text(
                         categories[index]['title']!,
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.arefRuqaa(
-                          // Calligraphic style
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          height: 1.2,
-                        ),
+                        style: TextStyles.styleArefRuqaaWhiteBold16(),
                       ),
                     ),
                   ),
@@ -449,11 +419,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             children: [
               Text(
                 Loc.tr(AppStrings.offerEndsIn),
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF003D34),
-                ),
+                style: TextStyles.stylePrimaryBold14(),
               ),
               const SizedBox(width: 10),
               const Icon(
@@ -496,24 +462,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
             ],
           ),
           child: Center(
-            child: Text(
-              time,
-              style: GoogleFonts.inter(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF003D34),
-              ),
-            ),
+            child: Text(time, style: TextStyles.stylePrimaryBold16()),
           ),
         ),
         const SizedBox(height: 6),
         Text(
           label,
-          style: GoogleFonts.inter(
-            fontSize: 10,
-            fontWeight: FontWeight.bold,
-            color: Colors.grey[500],
-          ),
+       style: TextStyles.styleGrey500Bold10(),
         ),
       ],
     );
@@ -616,11 +571,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           ),
                           child: Text(
                             '-${product['discount']}',
-                            style: GoogleFonts.inter(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
+                        style: TextStyles.styleWhiteBold10(),
                           ),
                         ),
                       ),
@@ -707,11 +658,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.right,
-                          style: GoogleFonts.inter(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFF003D34),
-                          ),
+                       style: TextStyles.stylePrimarySemiBold13(),
                         ),
                         const SizedBox(height: 6),
                         Row(
@@ -724,19 +671,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             const SizedBox(width: 4),
                             Text(
                               product['rating']!,
-                              style: GoogleFonts.inter(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: const Color(0xFF003D34),
-                              ),
+                          style: TextStyles.stylePrimaryBold11(),
                             ),
                             const SizedBox(width: 4),
                             Text(
                               '(${product['reviews']})',
-                              style: GoogleFonts.inter(
-                                fontSize: 10,
-                                color: Colors.grey[400],
-                              ),
+                          style: TextStyles.styleGrey400Regular10(),
                             ),
                           ],
                         ),
@@ -749,21 +689,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                               children: [
                                 Text(
                                   '${product['oldPrice']} ${Loc.tr(AppStrings.currencySar)}',
-                                  style: GoogleFonts.inter(
-                                    fontSize: 11,
-                                    decoration: TextDecoration.lineThrough,
-                                    color: Colors.grey[400],
-                                  ),
+                                style: TextStyles.styleGrey400LineThrough11(),
                                 ),
                                 Text(
                                   '${product['price']} ${Loc.tr(AppStrings.currencySar)}',
-                                  style: GoogleFonts.inter(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: const Color(
-                                      0xFF009688,
-                                    ), // Updated Teal
-                                  ),
+                                style: TextStyles.styleTealBold16(),
                                 ),
                               ],
                             ),

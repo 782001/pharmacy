@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
 import 'package:pharmacy/screens/widgets/empty_state_widget.dart';
@@ -42,11 +43,7 @@ class CartScreen extends StatelessWidget {
           title: Text(
             Loc.tr(AppStrings.cart),
 
-            style: GoogleFonts.inter(
-              color: const Color(0xFF003D34),
-              fontWeight: FontWeight.bold,
-              fontSize: 22,
-            ),
+            style: TextStyles.stylePrimaryBold22(),
           ),
         ),
         body: Consumer<CartProvider>(
@@ -132,19 +129,11 @@ class CartScreen extends StatelessWidget {
                   children: [
                     Text(
                       '${itemTotal.toStringAsFixed(2)}${Loc.tr(AppStrings.currencySar)}',
-                      style: GoogleFonts.inter(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF003D34),
-                      ),
+                      style: TextStyles.stylePrimaryBold18(),
                     ),
                     Text(
                       item.title,
-                      style: GoogleFonts.inter(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF003D34),
-                      ),
+                      style: TextStyles.stylePrimaryBold16(),
                     ),
                   ],
                 ),
@@ -152,11 +141,7 @@ class CartScreen extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: Text(
                     '${item.price.toStringAsFixed(2)}${Loc.tr(AppStrings.currencySar)}',
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF01C9AF),
-                    ),
+                  style: TextStyles.styleAccentGreenBold14(),
                   ),
                 ),
                 const SizedBox(height: 15),
@@ -223,10 +208,7 @@ class CartScreen extends StatelessWidget {
                           const SizedBox(width: 15),
                           Text(
                             '${item.quantity}',
-                            style: GoogleFonts.inter(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: TextStyles.styleBlackBold16(),
                           ),
                           const SizedBox(width: 15),
                           GestureDetector(
@@ -269,11 +251,7 @@ class CartScreen extends StatelessWidget {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: GoogleFonts.inter(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-        color: const Color(0xFF003D34),
-      ),
+    style: TextStyles.styleAccentGreenBold14(),
     );
   }
 
@@ -294,19 +272,12 @@ class CartScreen extends StatelessWidget {
               children: [
                 Text(
                   Loc.tr(AppStrings.cashOnDelivery),
-                  style: GoogleFonts.inter(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                style: TextStyles.styleWhiteBold16(),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   Loc.tr(AppStrings.codDescription),
-                  style: GoogleFonts.inter(
-                    color: Colors.white.withOpacity(0.8),
-                    fontSize: 11,
-                  ),
+                 style: TextStyles.styleWhiteOpacity80Regular11(),
                 ),
               ],
             ),
@@ -338,14 +309,11 @@ class CartScreen extends StatelessWidget {
               ),
               child: Text(
                 Loc.tr(AppStrings.apply),
-                style: GoogleFonts.inter(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
+               style: TextStyles.styleWhiteBold(),
               ),
             ),
           ),
-           Expanded(
+          Expanded(
             child: TextField(
               textAlign: TextAlign.right,
               decoration: InputDecoration(
@@ -386,11 +354,7 @@ class CartScreen extends StatelessWidget {
         children: [
           Text(
             Loc.tr(AppStrings.orderSummary),
-            style: GoogleFonts.inter(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003D34),
-            ),
+style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(height: 20),
           _buildSummaryRow(
@@ -408,19 +372,11 @@ class CartScreen extends StatelessWidget {
             children: [
               Text(
                 '${total.toStringAsFixed(2)} ${Loc.tr(AppStrings.currencySar)}',
-                style: GoogleFonts.inter(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF01C9AF),
-                ),
+               style: TextStyles.styleAccentGreenBold24(),
               ),
               Text(
-               Loc.tr(AppStrings.total),
-                style: GoogleFonts.inter(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF003D34),
-                ),
+                Loc.tr(AppStrings.total),
+               style: TextStyles.stylePrimaryBold18(),
               ),
             ],
           ),
@@ -442,11 +398,7 @@ class CartScreen extends StatelessWidget {
               child: Center(
                 child: Text(
                   Loc.tr(AppStrings.checkout),
-                  style: GoogleFonts.inter(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                 style: TextStyles.styleWhiteBold16(),
                 ),
               ),
             ),
@@ -457,11 +409,7 @@ class CartScreen extends StatelessWidget {
               onPressed: () {},
               child: Text(
                 Loc.tr(AppStrings.continueShopping),
-                style: GoogleFonts.inter(
-                  color: const Color(0xFF003D34),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+               style: TextStyles.stylePrimarySemiBold14(),
               ),
             ),
           ),
@@ -476,19 +424,11 @@ class CartScreen extends StatelessWidget {
       children: [
         Text(
           value,
-          style: GoogleFonts.inter(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-            color: const Color(0xFF003D34),
-          ),
+         style: TextStyles.stylePrimaryBold15(),
         ),
         Text(
           label,
-          style: GoogleFonts.inter(
-            fontSize: 14,
-            color: Colors.grey[600],
-            fontWeight: FontWeight.w500,
-          ),
+         style: TextStyles.styleGrey600Medium14(),
         ),
       ],
     );

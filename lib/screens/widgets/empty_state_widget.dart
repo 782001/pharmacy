@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final Widget icon;
@@ -56,22 +57,14 @@ class EmptyStateWidget extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF003D34),
-              ),
+              style: TextStyles.stylekPrimaryColorbold22(),
             ),
             const SizedBox(height: 10),
             // Subtitle
             Text(
               subtitle,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                color: Colors.grey[600],
-                height: 1.5,
-              ),
+              style: TextStyles.styleGrey600Regular14(),
             ),
             if (buttonText != null) ...[
               const SizedBox(height: 30),
@@ -90,11 +83,7 @@ class EmptyStateWidget extends StatelessWidget {
                   ),
                   child: Text(
                     buttonText!,
-                    style: GoogleFonts.inter(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
+                  style: TextStyles.styleWhiteBold16(),
                   ),
                 ),
               ),

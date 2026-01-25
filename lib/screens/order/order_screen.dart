@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/screens/order/order_details_screen.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
 
@@ -151,11 +151,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
         children: [
           Text(
             Loc.tr(AppStrings.ordersHistory),
-            style: GoogleFonts.inter(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
-            ),
+            style: TextStyles.styleTealDarkBold20(),
           ),
           // Container(
           //   width: 45,
@@ -233,15 +229,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       alignment: Alignment.center,
                       child: Text(
                         filter,
-                        style: GoogleFonts.inter(
-                          fontSize: 13,
-                          fontWeight: isActive
-                              ? FontWeight.bold
-                              : FontWeight.w600,
-                          color: isActive
-                              ? Colors.white
-                              : const Color(0xFF004D40),
-                        ),
+                        style: TextStyles.styleActiveBold13(isActive),
                       ),
                     ),
                   ),
@@ -286,11 +274,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   const SizedBox(width: 8),
                   Text(
                     order['orderId'],
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF004D40),
-                    ),
+                    style: TextStyles.styleTealDarkBold14(),
                   ),
                 ],
               ),
@@ -308,10 +292,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   children: [
                     Text(
                       order['status'],
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: order['statusColor'],
+                      style: TextStyles.styleDynamicBold12(
+                        order['statusColor'],
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -328,7 +310,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
           const SizedBox(height: 8),
           Text(
             order['date'],
-            style: GoogleFonts.inter(fontSize: 12, color: Colors.grey[400]),
+            style: TextStyles.styleGrey400Regular12(),
             textAlign: TextAlign.right,
           ),
           const SizedBox(height: 20),
@@ -365,20 +347,13 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     children: [
                       Text(
                         item['name'],
-                        style: GoogleFonts.inter(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF004D40),
-                        ),
+                        style: TextStyles.styleTealDarkSemiBold14(),
                         textAlign: TextAlign.right,
                       ),
                       const SizedBox(height: 4),
                       Text(
                         '${Loc.tr(AppStrings.quantity)} ${item['quantity']}',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          color: Colors.grey[500],
-                        ),
+                        style: TextStyles.styleGrey500Regular12(),
                         textAlign: TextAlign.right,
                       ),
                     ],
@@ -426,11 +401,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                               Flexible(
                                 child: Text(
                                   Loc.tr(AppStrings.reorder),
-                                  style: GoogleFonts.inter(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF00AD98),
-                                  ),
+                                  style: TextStyles.styleMintGreenBold11(),
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
@@ -483,11 +454,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                               Flexible(
                                 child: Text(
                                   Loc.tr(AppStrings.viewDetails),
-                                  style: GoogleFonts.inter(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
+                                  style: TextStyles.styleWhiteBold11(),
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
@@ -506,30 +473,19 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 children: [
                   Text(
                     Loc.tr(AppStrings.total),
-                    style: GoogleFonts.inter(
-                      fontSize: 10,
-                      color: Colors.grey[500],
-                    ),
+                    style: TextStyles.styleGrey500Regular10(),
                   ),
                   const SizedBox(height: 4),
                   Row(
                     children: [
                       Text(
                         Loc.tr(AppStrings.currencySar),
-                        style: GoogleFonts.inter(
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF00AD98),
-                        ),
+                        style: TextStyles.styleMintGreenBold11(),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         order['total'],
-                        style: GoogleFonts.inter(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF00AD98),
-                        ),
+                        style: TextStyles.styleMintGreenBold18(),
                       ),
                     ],
                   ),
@@ -570,16 +526,12 @@ class _OrdersScreenState extends State<OrdersScreen> {
           const SizedBox(height: 30),
           Text(
             Loc.tr(AppStrings.noOrders),
-            style: GoogleFonts.inter(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
-            ),
+            style: TextStyles.styleTealDarkBold20(),
           ),
           const SizedBox(height: 10),
           Text(
             Loc.tr(AppStrings.ordersHint),
-            style: GoogleFonts.inter(fontSize: 14, color: Colors.grey[600]),
+            style: TextStyles.styleGrey600Regular14(),
           ),
         ],
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 
 class HelpSupportScreen extends StatefulWidget {
   const HelpSupportScreen({super.key});
@@ -126,12 +127,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
               const SizedBox(width: 12),
               Text(
                 Loc.tr(AppStrings.helpAndSupport),
-
-                style: GoogleFonts.inter(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF003D34),
-                ),
+style: TextStyles.stylePrimaryBold18(),
               ),
             ],
           ),
@@ -144,11 +140,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: GoogleFonts.inter(
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-        color: Colors.grey[600],
-      ),
+     style: TextStyles.styleGrey600Medium14(),
     );
   }
 
@@ -220,19 +212,12 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      color: Colors.grey[500],
-                    ),
+                   style: TextStyles.styleGrey500Regular12(),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     value,
-                    style: GoogleFonts.inter(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF003D34),
-                    ),
+                  style: TextStyles.stylePrimaryBold15(),
                   ),
                 ],
               ),
@@ -289,11 +274,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                   const SizedBox(width: 16),
                   Text(
                     faq['question']!,
-                    style: GoogleFonts.inter(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF003D34),
-                    ),
+                  style: TextStyles.stylePrimaryBold15(),
                   ),
                   const Spacer(),
                   Icon(
@@ -316,11 +297,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                 ),
                 child: Text(
                   faq['answer']!,
-                  style: GoogleFonts.inter(
-                    fontSize: 13,
-                    color: Colors.grey[600],
-                    height: 1.6,
-                  ),
+                 style: TextStyles.styleGrey600Regular13Height16(),
                 ),
               ),
             ),

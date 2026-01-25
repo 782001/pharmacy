@@ -55,12 +55,12 @@ class AppStrings {
   static String registered = "registered";
   static String notifyWhenAvailable = "notifyWhenAvailable";
   static String addedToCart = "addedToCart";
-static String enterNewEmail = "enterNewEmail";
+  static String enterNewEmail = "enterNewEmail";
 
   static String beautyAndCare = "beautyAndCare";
   static String specialOffer = "specialOffer";
   static String discountUpTo = "discountUpTo";
-static String enterVerificationCode = "enterVerificationCode";
+  static String enterVerificationCode = "enterVerificationCode";
 
   static String beautyWorld = "beautyWorld";
   static String beautyDescription = "beautyDescription";
@@ -151,4 +151,5 @@ static String enterVerificationCode = "enterVerificationCode";
   static String emptyCartTitle = "emptyCartTitle";
   static String emptyCartSubtitle = "emptyCartSubtitle";
   static String browseAsGuest = "browseAsGuest";
+  static String searchForMidic = "searchForMidic";
 }

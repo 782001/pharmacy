@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 
 class ChangeEmailScreen extends StatefulWidget {
   const ChangeEmailScreen({super.key});
@@ -77,11 +78,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
           ),
           Text(
             Loc.tr(AppStrings.changeEmail),
-            style: GoogleFonts.inter(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003D34),
-            ),
+          style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(width: 45),
         ],
@@ -145,21 +142,13 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
           alignment: Alignment.center,
           child: Text(
             '$step',
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: isActive ? Colors.white : Colors.grey[400],
-            ),
+           style: TextStyles.styleActiveBold16(isActive),
           ),
         ),
         const SizedBox(width: 8),
         Text(
           label,
-          style: GoogleFonts.inter(
-            fontSize: 12,
-            fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
-            color: isActive ? const Color(0xFF003D34) : Colors.grey[400],
-          ),
+         style: TextStyles.styleActiveBold12(isActive),
         ),
       ],
     );
@@ -187,12 +176,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
             children: [
               Text(
                 Loc.tr(AppStrings.newEmail),
-                style: GoogleFonts.inter(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF003D34),
-                ),
-              ),
+style: TextStyles.stylePrimaryBold15(),              ),
               Container(
                 width: 40,
                 height: 40,
@@ -233,8 +217,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
               const SizedBox(width: 8),
               Text(
                 Loc.tr(AppStrings.verificationCodeInfo),
-                style: GoogleFonts.inter(fontSize: 11, color: Colors.grey[600]),
-              ),
+style: TextStyles.styleGrey600Regular11(),              ),
             ],
           ),
         ],
@@ -268,11 +251,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
         alignment: Alignment.center,
         child: Text(
           Loc.tr(AppStrings.sendVerificationCode),
-          style: GoogleFonts.inter(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+         style: TextStyles.styleWhiteBold18(),
         ),
       ),
     );

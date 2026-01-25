@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 
 class UserGuideScreen extends StatefulWidget {
   const UserGuideScreen({super.key});
@@ -175,11 +175,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
               Text(
                 Loc.tr(AppStrings.userGuide),
 
-                style: GoogleFonts.inter(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF003D34),
-                ),
+                style: TextStyles.stylePrimaryBold18(),
               ),
             ],
           ),
@@ -190,14 +186,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
   }
 
   Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: GoogleFonts.inter(
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-        color: Colors.grey[600],
-      ),
-    );
+    return Text(title, style: TextStyles.styleGrey600Regular14());
   }
 
   Widget _buildGuideItem(int index) {
@@ -250,19 +239,12 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
                       children: [
                         Text(
                           guide['title']!,
-                          style: GoogleFonts.inter(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF003D34),
-                          ),
+                          style: TextStyles.stylePrimaryBold15(),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           guide['subtitle']!,
-                          style: GoogleFonts.inter(
-                            fontSize: 11,
-                            color: Colors.grey[500],
-                          ),
+                          style: TextStyles.styleGrey500Regular11(),
                         ),
                       ],
                     ),
@@ -322,16 +304,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
             ),
           ),
           const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              text,
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                color: const Color(0xFF003D34),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
+          Expanded(child: Text(text, style: TextStyles.stylePrimaryMedium13())),
         ],
       ),
     );

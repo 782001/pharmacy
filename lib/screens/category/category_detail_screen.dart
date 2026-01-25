@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
 import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
@@ -45,20 +46,12 @@ class CategoryDetailScreen extends StatelessWidget {
                       children: [
                         Text(
                           categoryName,
-                          style: GoogleFonts.inter(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF003D34),
-                          ),
+                          style: TextStyles.stylePrimaryBold20(),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           '${products.length} ${Loc.tr(AppStrings.product)}',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            color: Colors.grey[500],
-                            fontWeight: FontWeight.w500,
-                          ),
+                          style: TextStyles.styleGrey500Medium14(),
                         ),
                       ],
                     ),
@@ -88,11 +81,8 @@ class CategoryDetailScreen extends StatelessWidget {
                   child: TextField(
                     textAlign: TextAlign.right,
                     decoration: InputDecoration(
-                      hintText: '...ابحث عن الأدوية',
-                      hintStyle: GoogleFonts.inter(
-                        color: Colors.grey[400],
-                        fontSize: 13,
-                      ),
+                      hintText: Loc.tr(AppStrings.searchForMidic),
+                      hintStyle: TextStyles.styleGrey400Regular13(),
                       suffixIcon: const Icon(Icons.search, color: Colors.grey),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(
@@ -154,16 +144,12 @@ class CategoryDetailScreen extends StatelessWidget {
           const SizedBox(height: 30),
           Text(
             Loc.tr(AppStrings.noResults),
-            style: GoogleFonts.inter(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003D34),
-            ),
+            style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(height: 10),
           Text(
             Loc.tr(AppStrings.tryDifferentSearch),
-            style: GoogleFonts.inter(fontSize: 14, color: Colors.grey[500]),
+            style: TextStyles.styleGrey500Regular14(),
           ),
         ],
       ),
@@ -249,11 +235,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                         child: Text(
                           Loc.tr(AppStrings.outOfStock),
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.inter(
-                            fontSize: 10,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: TextStyles.styleWhiteBold10(),
                         ),
                       ),
                     ),
@@ -274,14 +256,11 @@ class _ProductItemCardState extends State<ProductItemCard> {
                         children: [
                           Expanded(
                             child: Text(
-                              widget.product['title'] ??   Loc.tr(AppStrings.product),
+                              widget.product['title'] ??
+                                  Loc.tr(AppStrings.product),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.inter(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: const Color(0xFF003D34),
-                              ),
+                              style: TextStyles.styleGrey500Regular11(),
                             ),
                           ),
                           Consumer<FavoritesProvider>(
@@ -329,10 +308,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                         widget.product['subtitle'] ?? '',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.inter(
-                          fontSize: 11,
-                          color: Colors.grey[500],
-                        ),
+                        style: TextStyles.styleGrey500Regular11(),
                       ),
                       const Spacer(),
                       Row(
@@ -340,11 +316,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                         children: [
                           Text(
                             '\$${widget.product['price']?.toString() ?? '0.00'}',
-                            style: GoogleFonts.inter(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: const Color(0xFF01C9AF),
-                            ),
+                            style: TextStyles.styleAccentGreenBold22(),
                           ),
                         ],
                       ),
@@ -386,11 +358,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                             const SizedBox(width: 8),
                             Text(
                               Loc.tr(AppStrings.addToCart),
-                              style: GoogleFonts.inter(
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.grey[300],
-                              ),
+                              style: TextStyles.styleGrey300Bold12(),
                             ),
                           ],
                         ),
@@ -428,14 +396,12 @@ class _ProductItemCardState extends State<ProductItemCard> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                isNotified ? Loc.tr(AppStrings.registered) : Loc.tr(AppStrings.notifyWhenAvailable),
-                                style: GoogleFonts.inter(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  color: isNotified
-                                      ? const Color(0xFF4CAF50)
-                                      : const Color(0xFF003D34),
-                                ),
+                                isNotified
+                                    ? Loc.tr(AppStrings.registered)
+                                    : Loc.tr(AppStrings.notifyWhenAvailable),
+                                style: isNotified
+                                    ? TextStyles.styleSuccessGreenBold12()
+                                    : TextStyles.stylePrimaryBold12(),
                               ),
                               if (isNotified) ...[
                                 const SizedBox(width: 8),
@@ -464,7 +430,8 @@ class _ProductItemCardState extends State<ProductItemCard> {
                     );
                     showCustomSnackBar(
                       context: context,
-                      message: '${Loc.tr(AppStrings.addedToCart)} ${widget.product['title']}',
+                      message:
+                          '${Loc.tr(AppStrings.addedToCart)} ${widget.product['title']}',
                     );
                   },
                   child: Container(
@@ -495,11 +462,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                         const SizedBox(width: 8),
                         Text(
                           Loc.tr(AppStrings.addToCart),
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
+                          style: TextStyles.styleWhiteBold14(),
                         ),
                       ],
                     ),

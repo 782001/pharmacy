@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 
 class LocationSelectionScreen extends StatefulWidget {
   const LocationSelectionScreen({super.key});
@@ -111,14 +111,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                 alignment: Alignment.centerRight,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 30),
-                  child: Text(
-                    title,
-                    style: GoogleFonts.inter(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF003D34),
-                    ),
-                  ),
+                  child: Text(title, style: TextStyles.styleTealDarkBold20()),
                 ),
               ),
               const SizedBox(height: 20),
@@ -153,11 +146,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                           alignment: Alignment.centerRight,
                           child: Text(
                             item,
-                            style: GoogleFonts.inter(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF003D34),
-                            ),
+                            style: TextStyles.styleTealDarkSemiBold14(),
                           ),
                         ),
                       ),
@@ -239,11 +228,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
           const SizedBox(width: 45), // Placeholder for symmetry
           Text(
             Loc.tr(AppStrings.selectLocation),
-            style: GoogleFonts.inter(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003D34),
-            ),
+            style: TextStyles.styleTealDarkBold20(),
           ),
           GestureDetector(
             onTap: () => Navigator.pop(context),
@@ -271,14 +256,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
   Widget _buildSectionHeader(String title) {
     return Align(
       alignment: Alignment.centerRight,
-      child: Text(
-        title,
-        style: GoogleFonts.inter(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: const Color(0xFF003D34),
-        ),
-      ),
+      child: Text(title, style: TextStyles.styleTealDarkSemiBold14()),
     );
   }
 
@@ -320,11 +298,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               const SizedBox(width: 12),
               Text(
                 Loc.tr(AppStrings.selectLocation),
-                style: GoogleFonts.inter(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyles.styleWhiteBold16(),
               ),
             ],
           ),
@@ -340,8 +314,8 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-                Loc.tr(AppStrings.or),
-            style: GoogleFonts.inter(color: Colors.grey[600], fontSize: 13),
+            Loc.tr(AppStrings.or),
+            style: TextStyles.styleGrey600Regular13(),
           ),
         ),
         Expanded(child: Container(height: 1, color: Colors.grey[400])),
@@ -387,14 +361,10 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               const Icon(Icons.location_on_outlined, color: Color(0xFF00AD98)),
               const SizedBox(width: 12),
               Text(
-                fullLocation ??                 Loc.tr(AppStrings.enterLocationManually),
-
-                style: GoogleFonts.inter(
-                  color: fullLocation == null
-                      ? Colors.grey[300]
-                      : const Color(0xFF003D34),
-                  fontSize: 14,
-                ),
+                fullLocation ?? Loc.tr(AppStrings.enterLocationManually),
+                style: fullLocation == null
+                    ? TextStyles.styleGrey300Regular14()
+                    : TextStyles.styleTealDarkRegular14(),
               ),
               const Spacer(),
               const Icon(Icons.expand_more, color: Color(0xFF00AD98)),
@@ -425,17 +395,10 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
           RichText(
             text: TextSpan(
               children: [
-                TextSpan(
-                  text: ' *',
-                  style: GoogleFonts.inter(color: Colors.red, fontSize: 14),
-                ),
+                TextSpan(text: ' *', style: TextStyles.styleRedRegular14()),
                 TextSpan(
                   text: Loc.tr(AppStrings.phoneNumber),
-                  style: GoogleFonts.inter(
-                    color: const Color(0xFF003D34),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyles.styleTealDarkSemiBold14(),
                 ),
               ],
             ),
@@ -463,20 +426,14 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                     keyboardType: TextInputType.phone,
                     decoration: InputDecoration(
                       hintText: '9xxxxxxxx',
-                      hintStyle: GoogleFonts.inter(color: Colors.grey[300]),
+                      hintStyle: TextStyles.styleGrey300Regular14(),
                       border: InputBorder.none,
                     ),
                     textAlign: TextAlign.left,
                   ),
                 ),
                 const SizedBox(width: 12),
-                Text(
-                  '+249',
-                  style: GoogleFonts.inter(
-                    color: const Color(0xFF003D34),
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                Text('+249', style: TextStyles.styleTealDarkBold()),
               ],
             ),
           ),
@@ -508,12 +465,8 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         ),
         child: Center(
           child: Text(
-              Loc.tr(AppStrings.saveLocation),
-            style: GoogleFonts.inter(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            Loc.tr(AppStrings.saveLocation),
+            style: TextStyles.styleWhiteBold18(),
           ),
         ),
       ),
@@ -540,11 +493,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         children: [
           Text(
             Loc.tr(AppStrings.enableLocationWarning),
-            style: GoogleFonts.inter(
-              fontSize: 14,
-              color: const Color(0xFF003D34),
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyles.styleTealDarkSemiBold14(),
           ),
           const SizedBox(width: 12),
           Container(

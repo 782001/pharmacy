@@ -1,10 +1,11 @@
+import 'dart:math' as math;
+
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/screens/welcome/auth_welcome_screen.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:animate_do/animate_do.dart';
-import 'dart:math' as math;
 
 class LandingScreen extends StatefulWidget {
   const LandingScreen({super.key});
@@ -292,23 +293,8 @@ class _LandingScreenState extends State<LandingScreen>
                               SlowBounceAnimation(
                                 child: Text(
                                   Loc.tr(AppStrings.pullToRefresh),
-                                  style: GoogleFonts.arefRuqaa(
-                                    color: Colors.white.withOpacity(0.9),
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    shadows: [
-                                      const Shadow(
-                                        blurRadius: 15.0,
-                                        color: Colors.black87,
-                                        offset: Offset(0, 2),
-                                      ),
-                                      Shadow(
-                                        blurRadius: 20.0,
-                                        color: Colors.cyan.withOpacity(0.5),
-                                        offset: const Offset(0, 0),
-                                      ),
-                                    ],
-                                  ),
+                                  style:
+                                      TextStyles.styleArefRuqaaWhiteSemiBold18Glow(),
                                 ),
                               ),
                             const SizedBox(height: 10),
@@ -433,23 +419,7 @@ class _LandingScreenState extends State<LandingScreen>
                           ),
                           child: Text(
                             Loc.tr(AppStrings.start),
-                            style: GoogleFonts.arefRuqaa(
-                              color: Colors.white,
-                              fontSize: 40,
-                              fontWeight: FontWeight.bold,
-                              shadows: [
-                                const Shadow(
-                                  blurRadius: 15.0,
-                                  color: Colors.black87,
-                                  offset: Offset(0, 3),
-                                ),
-                                Shadow(
-                                  blurRadius: 25.0,
-                                  color: Colors.cyan.withOpacity(0.6),
-                                  offset: const Offset(0, 0),
-                                ),
-                              ],
-                            ),
+                            style: TextStyles.styleArefRuqaaWhiteBold40Glow(),
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -574,12 +544,7 @@ class ShimmerText extends StatelessWidget {
             },
             child: Text(
               text,
-              style: GoogleFonts.arefRuqaa(
-                color: Colors.white,
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                height: 1.5,
-              ),
+              style: TextStyles.styleArefRuqaaWhiteBold32(),
               textAlign: TextAlign.center,
             ),
           ),
@@ -605,27 +570,7 @@ class WaveText extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 40),
           child: Text(
             text,
-            style: GoogleFonts.arefRuqaa(
-              color: Colors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.w600,
-              height: 1.5,
-              shadows: [
-                const Shadow(
-                  blurRadius: 20.0,
-                  color: Colors.black87,
-                  offset: Offset(0, 3),
-                ),
-                Shadow(
-                  blurRadius: 25.0,
-                  color: Colors.cyan.withOpacity(
-                    0.3 +
-                        (math.sin(controller.value * 2 * math.pi) * 0.3).abs(),
-                  ),
-                  offset: const Offset(0, 0),
-                ),
-              ],
-            ),
+            style: TextStyles.styleArefRuqaaWhiteSemiBold24Glow(),
             textAlign: TextAlign.center,
           ),
         );

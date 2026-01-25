@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/app_features/localization/presentation/cubit/locale_cubit.dart';
 import 'package:pharmacy/config/services/injection_container.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/storage/cashhelper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 
 class LanguageSection extends StatefulWidget {
   const LanguageSection({super.key});
@@ -24,8 +24,10 @@ class _LanguageSectionState extends State<LanguageSection> {
     });
 
     if (lang == 'ar') {
+      _isArabic = true;
       BlocProvider.of<LocaleCubit>(context).toArabic();
     } else {
+      _isArabic = true;
       BlocProvider.of<LocaleCubit>(context).toEnglish();
     }
   }
@@ -56,11 +58,7 @@ class _LanguageSectionState extends State<LanguageSection> {
               Text(
                 Loc.tr(AppStrings.language),
 
-                style: GoogleFonts.inter(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF004D40),
-                ),
+                style: TextStyles.styleTealDarkSemiBold15(),
               ),
             ],
           ),
@@ -108,14 +106,9 @@ class _LanguageSectionState extends State<LanguageSection> {
                       ),
                       child: Text(
                         Loc.tr(AppStrings.arabic),
-
-                        style: GoogleFonts.inter(
-                          fontSize: 14,
-                          fontWeight: _isArabic
-                              ? FontWeight.bold
-                              : FontWeight.w500,
-                          color: _isArabic ? Colors.white : Colors.grey[600],
-                        ),
+                        style: _isArabic
+                            ? TextStyles.styleArabicWhiteBold14()
+                            : TextStyles.styleEnglishGrey600Medium14(),
                       ),
                     ),
                   ),
@@ -146,16 +139,10 @@ class _LanguageSectionState extends State<LanguageSection> {
                             : [],
                       ),
                       child: Text(
-                     Loc.tr(AppStrings.english),
-                        style: GoogleFonts.inter(
-                          fontSize: 14,
-                          fontWeight: !_isArabic
-                              ? FontWeight.bold
-                              : FontWeight.w500,
-                          color: !_isArabic
-                              ? const Color(0xFF004D40)
-                              : Colors.grey[600],
-                        ),
+                        Loc.tr(AppStrings.english),
+                        style: _isArabic
+                            ? TextStyles.styleArabicWhiteBold14()
+                            : TextStyles.styleEnglishGrey600Medium14(),
                       ),
                     ),
                   ),

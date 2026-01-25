@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
 import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/category/category_detail_screen.dart';
@@ -267,11 +267,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(width: 8),
                   Text(
                     'الرياض، السعودية',
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF004D40),
-                    ),
+                    style: TextStyles.styleTealDarkBold13(),
                   ),
                   const SizedBox(width: 8),
                   const Icon(
@@ -310,10 +306,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 textAlign: TextAlign.right,
                 decoration: InputDecoration(
                   hintText: '...ابحث بالاسم التجاري، الاسم العلمي أو الاستخدام',
-                  hintStyle: GoogleFonts.inter(
-                    color: Colors.grey[400],
-                    fontSize: 13,
-                  ),
+                  hintStyle: TextStyles.styleGrey400Regular13(),
                   prefixIcon: const Icon(Icons.search, color: Colors.grey),
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(
@@ -448,11 +441,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     child: Text(
                       item['discount']!,
-                      style: GoogleFonts.inter(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: TextStyles.styleWhiteBold14(),
                     ),
                   ),
                   Padding(
@@ -462,21 +451,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Text(
                           item['title']!,
-                          style: GoogleFonts.inter(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            height: 1.2,
-                          ),
+                          style: TextStyles.styleWhiteBold18Tight(),
                           textAlign: TextAlign.right,
                         ),
                         const SizedBox(height: 4),
                         Text(
                           item['subtitle']!,
-                          style: GoogleFonts.inter(
-                            color: Colors.white.withOpacity(0.9),
-                            fontSize: 10,
-                          ),
+                          style: TextStyles.styleWhiteOpacity90Regular10(),
                           textAlign: TextAlign.right,
                         ),
                       ],
@@ -508,11 +489,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         child: Text(
                           Loc.tr(AppStrings.shopNow),
-                          style: GoogleFonts.inter(
-                            color: const Color(0xFF004D40),
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: TextStyles.styleTealDarkBold12(),
                         ),
                       ),
                     ),
@@ -554,19 +531,11 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text(
                 Loc.tr(AppStrings.viewAll),
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  color: const Color(0xFF00AD98),
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyles.styleMintGreenSemiBold13(),
               ),
               Text(
                 Loc.tr(AppStrings.categories),
-                style: GoogleFonts.inter(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF004D40),
-                ),
+                style: TextStyles.styleTealDarkBold15(),
               ),
             ],
           ),
@@ -690,11 +659,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             const SizedBox(width: 4),
                             Text(
                               Loc.tr(AppStrings.specialOffer),
-                              style: GoogleFonts.inter(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: TextStyles.styleTealDarkBold11(),
                             ),
                           ],
                         ),
@@ -711,11 +676,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         child: Text(
                           Loc.tr(AppStrings.discountUpTo),
-                          style: GoogleFonts.inter(
-                            color: const Color(0xFF004D40),
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: TextStyles.styleTealDarkBold11(),
                         ),
                       ),
                     ],
@@ -724,20 +685,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     Loc.tr(AppStrings.beautyWorld),
 
-                    style: GoogleFonts.inter(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyles.styleWhiteBold22(),
                     textAlign: TextAlign.right,
                   ),
                   const SizedBox(height: 8),
                   Text(
                     Loc.tr(AppStrings.beautyDescription),
-                    style: GoogleFonts.inter(
-                      color: Colors.white.withOpacity(0.9),
-                      fontSize: 12,
-                    ),
+                    style: TextStyles.styleWhiteOpacity90Regular12(),
                     textAlign: TextAlign.right,
                   ),
                   const SizedBox(height: 25),
@@ -770,11 +724,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(width: 8),
                           Text(
                             Loc.tr(AppStrings.shopNow),
-                            style: GoogleFonts.inter(
-                              color: const Color(0xFF004D40),
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: TextStyles.styleTealDarkBold11(),
                           ),
                         ],
                       ),
@@ -799,19 +749,11 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text(
                 Loc.tr(AppStrings.viewAll),
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  color: const Color(0xFF00AD98),
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyles.styleMintGreenSemiBold13(),
               ),
               Text(
                 Loc.tr(AppStrings.bestSeller),
-                style: GoogleFonts.inter(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF004D40),
-                ),
+                style: TextStyles.styleTealDarkBold15(),
               ),
             ],
           ),
@@ -952,11 +894,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     product['title'],
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF004D40),
-                    ),
+                    style: TextStyles.styleTealDarkBold13(),
                     textAlign: TextAlign.right,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -967,19 +905,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(
                         '(${product['reviews']})',
-                        style: GoogleFonts.inter(
-                          fontSize: 10,
-                          color: Colors.grey[400],
-                        ),
+                        style: TextStyles.styleGrey400Regular10(),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         product['rating'],
-                        style: GoogleFonts.inter(
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.grey[700],
-                        ),
+                        style: TextStyles.styleGrey700Bold11(),
                       ),
                       const SizedBox(width: 4),
                       const Icon(
@@ -995,21 +926,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(
                         Loc.tr(AppStrings.currencySar),
-
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF00AD98),
-                        ),
+                        style: TextStyles.styleMintGreenBold12(),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         product['price'],
-                        style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF004D40),
-                        ),
+                        style: TextStyles.styleTealDarkBold16(),
                       ),
                     ],
                   ),
@@ -1079,10 +1001,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(width: 8),
                     Text(
                       Loc.tr(AppStrings.comingSoon),
-                      style: GoogleFonts.inter(
-                        color: Colors.white,
-                        fontSize: 13,
-                      ),
+                      style: TextStyles.styleWhite13(),
                     ),
                   ],
                 ),
@@ -1105,30 +1024,19 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     child: Text(
                       Loc.tr(AppStrings.discountUpTo),
-                      style: GoogleFonts.inter(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: TextStyles.styleWhiteBold13(),
                     ),
                   ),
                   const SizedBox(height: 10),
                   Text(
                     Loc.tr(AppStrings.beautyWorld),
-                    style: GoogleFonts.inter(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyles.styleWhiteBold28(),
                     textAlign: TextAlign.right,
                   ),
                   const SizedBox(height: 8),
                   Text(
                     Loc.tr(AppStrings.perfumeDescription),
-                    style: GoogleFonts.inter(
-                      color: Colors.white.withOpacity(0.9),
-                      fontSize: 12,
-                    ),
+                    style: TextStyles.styleWhiteOpacity90Regular12(),
                     textAlign: TextAlign.right,
                   ),
                   const SizedBox(height: 20),
@@ -1152,11 +1060,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(width: 8),
                         Text(
                           Loc.tr(AppStrings.comingSoon),
-                          style: GoogleFonts.inter(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: TextStyles.styleWhiteBold14(),
                         ),
                       ],
                     ),
@@ -1357,14 +1261,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Icon(icon, color: color, size: 30),
           ),
           const SizedBox(height: 10),
-          Text(
-            title,
-            style: GoogleFonts.inter(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFF004D40),
-            ),
-          ),
+          Text(title, style: TextStyles.styleTealDarkSemiBold12()),
         ],
       ),
     );
@@ -1400,13 +1297,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   size: 30,
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  'قريباً',
-                  style: GoogleFonts.inter(
-                    color: Colors.grey[400],
-                    fontSize: 10,
-                  ),
-                ),
+                Text(Loc.tr(AppStrings.comingSoon), style: TextStyles.styleGrey400Regular10()),
               ],
             ),
           ),
@@ -1419,7 +1310,7 @@ class _HomeScreenState extends State<HomeScreen> {
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Notifications',
+      barrierLabel: Loc.tr(AppStrings.notifications),
       barrierColor: Colors.black.withOpacity(0.4),
       transitionDuration: const Duration(milliseconds: 400),
       pageBuilder: (context, animation, secondaryAnimation) {
@@ -1451,12 +1342,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'الإشعارات',
-                                    style: GoogleFonts.inter(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                      color: const Color(0xFF004D40),
-                                    ),
+                                    Loc.tr(AppStrings.notifications),
+                                    style: TextStyles.styleTealDarkBold18(),
                                   ),
                                   if (_notifications.isNotEmpty) ...[
                                     const SizedBox(height: 12),
@@ -1488,12 +1375,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                           ],
                                         ),
                                         child: Text(
-                                          'مسح الكل',
-                                          style: GoogleFonts.inter(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
-                                            color: const Color(0xFF004D40),
-                                          ),
+                                          Loc.tr(AppStrings.clearAll),
+                                          style:
+                                              TextStyles.stylePrimaryBold12(),
                                         ),
                                       ),
                                     ),
@@ -1635,23 +1519,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: const Color(0xFF004D40),
-                      height: 1.4,
-                    ),
+                    style: TextStyles.styleTealDarkSemiBold14Tight(),
                     textDirection: TextDirection.rtl,
                     textAlign: TextAlign.right,
                   ),
                   const SizedBox(height: 6),
                   Text(
                     time,
-                    style: GoogleFonts.inter(
-                      fontSize: 11,
-                      color: Colors.grey[500],
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: TextStyles.styleGrey500Medium11(),
                     textDirection: TextDirection.rtl,
                     textAlign: TextAlign.right,
                   ),
@@ -1693,19 +1568,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           const SizedBox(height: 30),
-          Text(
-            'لا توجد إشعارات',
-            style: GoogleFonts.inter(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
-            ),
-          ),
+          Text(Loc.tr(AppStrings.noNotifications), style: TextStyles.styleTealDarkBold18()),
           const SizedBox(height: 10),
-          Text(
-            'ستظهر إشعاراتك هنا',
-            style: GoogleFonts.inter(fontSize: 14, color: Colors.grey[600]),
-          ),
+          Text(Loc.tr(AppStrings.notificationsHint), style: TextStyles.styleGrey600Medium14()),
           const SizedBox(height: 20),
         ],
       ),

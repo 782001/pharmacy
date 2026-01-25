@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/screens/auth/login_screen.dart';
 import 'package:pharmacy/screens/auth/register_screen.dart';
 
@@ -82,11 +83,7 @@ class AuthWelcomeScreen extends StatelessWidget {
                     // Title
                     Text(
                       Loc.tr(AppStrings.welcomeTitle),
-                      style: GoogleFonts.inter(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF003D34),
-                      ),
+                    style: TextStyles.stylePrimaryBold24(),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
@@ -94,10 +91,7 @@ class AuthWelcomeScreen extends StatelessWidget {
                     // Subtitle
                     Text(
                       Loc.tr(AppStrings.welcomeSubtitle),
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        color: Colors.grey[600],
-                      ),
+                  style: TextStyles.styleGrey600Regular14(),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 40),
@@ -137,11 +131,7 @@ class AuthWelcomeScreen extends StatelessWidget {
                         ),
                         child: Text(
                           Loc.tr(AppStrings.login),
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
+                        style: TextStyles.styleWhiteBold16(),
                         ),
                       ),
                     ),
@@ -201,12 +191,8 @@ class AuthWelcomeScreen extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          'إنشاء حساب',
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF003D34),
-                          ),
+                          Loc.tr(AppStrings.createAccount),
+                      style: TextStyles.stylePrimaryBold16(),
                         ),
                       ),
                     ),
@@ -219,13 +205,8 @@ class AuthWelcomeScreen extends StatelessWidget {
                         // Guest navigation
                       },
                       child: Text(
-                        'تصفح كضيف',
-                        style: GoogleFonts.inter(
-                          fontSize: 14,
-                          color: Colors.grey[400],
-                          decoration: TextDecoration.underline,
-                          decorationColor: Colors.grey[400],
-                        ),
+                        Loc.tr(AppStrings.browseAsGuest),
+                     style: TextStyles.styleGrey400Underline14(),
                       ),
                     ),
                     const SizedBox(height: 20),

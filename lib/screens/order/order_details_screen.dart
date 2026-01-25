@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   final Map<String, dynamic> order;
@@ -56,11 +56,7 @@ class OrderDetailScreen extends StatelessWidget {
                   ),
                   Text(
                     Loc.tr(AppStrings.orderDetails),
-                    style: GoogleFonts.inter(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF004D40),
-                    ),
+                    style: TextStyles.styleTealDarkBold18(),
                   ),
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
@@ -132,14 +128,7 @@ class OrderDetailScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Order ID on RIGHT
-          Text(
-            order['orderId'],
-            style: GoogleFonts.inter(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
-            ),
-          ),
+          Text(order['orderId'], style: TextStyles.styleTealDarkBold14()),
           // Status on LEFT
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -157,11 +146,7 @@ class OrderDetailScreen extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   order['status'],
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: order['statusColor'],
-                  ),
+                  style: TextStyles.styleDynamicBold12(order['statusColor']),
                 ),
               ],
             ),
@@ -211,11 +196,7 @@ class OrderDetailScreen extends StatelessWidget {
         children: [
           Text(
             Loc.tr(AppStrings.trackOrder),
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
-            ),
+            style: TextStyles.styleTealDarkBold16(),
           ),
           const SizedBox(height: 20),
           ...List.generate(timeline.length, (index) {
@@ -256,19 +237,12 @@ class OrderDetailScreen extends StatelessWidget {
                     children: [
                       Text(
                         item['title'],
-                        style: GoogleFonts.inter(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF004D40),
-                        ),
+                        style: TextStyles.styleTealDarkSemiBold14(),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         item['time'],
-                        style: GoogleFonts.inter(
-                          fontSize: 11,
-                          color: Colors.grey[500],
-                        ),
+                        style: TextStyles.styleGrey500Regular11(),
                       ),
                       if (!isLast) const SizedBox(height: 20),
                     ],
@@ -301,11 +275,7 @@ class OrderDetailScreen extends StatelessWidget {
         children: [
           Text(
             Loc.tr(AppStrings.deliveryAddress),
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
-            ),
+            style: TextStyles.styleTealDarkBold16(),
           ),
           const SizedBox(height: 16),
           Row(
@@ -316,11 +286,7 @@ class OrderDetailScreen extends StatelessWidget {
                   children: [
                     Text(
                       'الخرطوم، الخرطوم بحري،\nالكدرو، شارع المطار',
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: Colors.grey[600],
-                        height: 1.5,
-                      ),
+                      style: TextStyles.styleGrey600Regular12Height15(),
                     ),
                   ],
                 ),
@@ -365,11 +331,7 @@ class OrderDetailScreen extends StatelessWidget {
         children: [
           Text(
             Loc.tr(AppStrings.products),
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
-            ),
+            style: TextStyles.styleTealDarkBold16(),
           ),
           const SizedBox(height: 20),
           ...List.generate(order['items'].length, (index) {
@@ -408,38 +370,24 @@ class OrderDetailScreen extends StatelessWidget {
                       children: [
                         Text(
                           item['name'],
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFF004D40),
-                          ),
+                          style: TextStyles.styleTealDarkSemiBold14(),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           subtitle,
-                          style: GoogleFonts.inter(
-                            fontSize: 11,
-                            color: Colors.grey[500],
-                          ),
+                          style: TextStyles.styleGrey500Regular11(),
                         ),
                         const SizedBox(height: 8),
                         Row(
                           children: [
                             Text(
                               '${Loc.tr(AppStrings.currencySar)} $itemPrice',
-                              style: GoogleFonts.inter(
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
-                                color: const Color(0xFF00AD98),
-                              ),
+                              style: TextStyles.styleMintGreenBold13(),
                             ),
                             const SizedBox(width: 15),
                             Text(
                               '${Loc.tr(AppStrings.quantity)} ${item['quantity']}',
-                              style: GoogleFonts.inter(
-                                fontSize: 11,
-                                color: Colors.grey[600],
-                              ),
+                              style: TextStyles.styleGrey600Regular12Height15(),
                             ),
                           ],
                         ),
@@ -474,11 +422,7 @@ class OrderDetailScreen extends StatelessWidget {
         children: [
           Text(
             Loc.tr(AppStrings.trackOrder),
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
-            ),
+            style: TextStyles.styleTealDarkBold16(),
           ),
           const SizedBox(height: 20),
           // Subtotal
@@ -487,15 +431,11 @@ class OrderDetailScreen extends StatelessWidget {
             children: [
               Text(
                 Loc.tr(AppStrings.orderSummary),
-                style: GoogleFonts.inter(fontSize: 13, color: Colors.grey[700]),
+                style: TextStyles.styleGrey700Regular13(),
               ),
               Text(
                 '${Loc.tr(AppStrings.currencySar)} 74.50',
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF00AD98),
-                ),
+                style: TextStyles.styleMintGreenSemiBold14(),
               ),
             ],
           ),
@@ -506,15 +446,11 @@ class OrderDetailScreen extends StatelessWidget {
             children: [
               Text(
                 Loc.tr(AppStrings.deliveryFee),
-                style: GoogleFonts.inter(fontSize: 13, color: Colors.grey[700]),
+                style: TextStyles.styleGrey600Regular13(),
               ),
               Text(
                 '${Loc.tr(AppStrings.currencySar)} 15.00',
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF00AD98),
-                ),
+                style: TextStyles.styleMintGreenSemiBold14(),
               ),
             ],
           ),
@@ -527,19 +463,11 @@ class OrderDetailScreen extends StatelessWidget {
             children: [
               Text(
                 Loc.tr(AppStrings.total),
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF004D40),
-                ),
+                style: TextStyles.styleTealDarkBold14(),
               ),
               Text(
                 '${Loc.tr(AppStrings.currencySar)} ${order['total']}',
-                style: GoogleFonts.inter(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF00AD98),
-                ),
+                style: TextStyles.styleMintGreenBold20(),
               ),
             ],
           ),
@@ -552,15 +480,11 @@ class OrderDetailScreen extends StatelessWidget {
             children: [
               Text(
                 Loc.tr(AppStrings.paymentMethod),
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF004D40),
-                ),
+                style: TextStyles.styleTealDarkSemiBold13(),
               ),
               Text(
                 Loc.tr(AppStrings.cashOnDelivery),
-                style: GoogleFonts.inter(fontSize: 13, color: Colors.grey[700]),
+                style: TextStyles.styleGrey700Regular13(),
               ),
             ],
           ),

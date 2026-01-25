@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
+import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/screens/profile/change_email_screen.dart';
 
 class PrivacySecurityScreen extends StatelessWidget {
@@ -122,11 +123,7 @@ class PrivacySecurityScreen extends StatelessWidget {
           ),
           Text(
             Loc.tr(AppStrings.privacyAndSecurity),
-            style: GoogleFonts.inter(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003D34),
-            ),
+           style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(width: 45), // Balance the back button
         ],
@@ -177,20 +174,12 @@ class PrivacySecurityScreen extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.inter(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFF003D34),
-                    ),
+              style: TextStyles.stylePrimaryBold15(),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     subtitle,
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      color: Colors.grey[600],
-                      height: 1.4,
-                    ),
+                 style: TextStyles.styleGrey600Regular12Height14(),
                   ),
                 ],
               ),
