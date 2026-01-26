@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/core/utils/styles.dart';
@@ -17,32 +16,29 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        body: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 20),
-              _buildHeader(context),
-              const SizedBox(height: 40),
-              _buildStepper(),
-              const SizedBox(height: 40),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
-                    children: [
-                      _buildEmailInputCard(),
-                      const SizedBox(height: 40),
-                      _buildSendButton(),
-                    ],
-                  ),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            _buildHeader(context),
+            const SizedBox(height: 40),
+            _buildStepper(),
+            const SizedBox(height: 40),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  children: [
+                    _buildEmailInputCard(),
+                    const SizedBox(height: 40),
+                    _buildSendButton(),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -77,8 +73,8 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
             ),
           ),
           Text(
-            Loc.tr(AppStrings.changeEmail),
-          style: TextStyles.stylePrimaryBold18(),
+            Loc.tr(context, AppStrings.changeEmail),
+            style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(width: 45),
         ],
@@ -94,7 +90,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
           // Step 1
           _buildStepCircle(
             1,
-            Loc.tr(AppStrings.enterNewEmail),
+            Loc.tr(context, AppStrings.enterNewEmail),
             isActive: _currentStep == 1,
           ),
           // Connector
@@ -108,7 +104,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
           // Step 2
           _buildStepCircle(
             2,
-            Loc.tr(AppStrings.enterVerificationCode),
+            Loc.tr(context, AppStrings.enterVerificationCode),
             isActive: _currentStep == 2,
           ),
         ],
@@ -140,16 +136,10 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
                 : [],
           ),
           alignment: Alignment.center,
-          child: Text(
-            '$step',
-           style: TextStyles.styleActiveBold16(isActive),
-          ),
+          child: Text('$step', style: TextStyles.styleActiveBold16(isActive)),
         ),
         const SizedBox(width: 8),
-        Text(
-          label,
-         style: TextStyles.styleActiveBold12(isActive),
-        ),
+        Text(label, style: TextStyles.styleActiveBold12(isActive)),
       ],
     );
   }
@@ -175,8 +165,9 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                Loc.tr(AppStrings.newEmail),
-style: TextStyles.stylePrimaryBold15(),              ),
+                Loc.tr(context, AppStrings.newEmail),
+                style: TextStyles.stylePrimaryBold15(),
+              ),
               Container(
                 width: 40,
                 height: 40,
@@ -216,8 +207,13 @@ style: TextStyles.stylePrimaryBold15(),              ),
               const Icon(Icons.error_outline, size: 16, color: Colors.grey),
               const SizedBox(width: 8),
               Text(
-                Loc.tr(AppStrings.verificationCodeInfo),
-style: TextStyles.styleGrey600Regular11(),              ),
+                Loc.tr(
+                  context,
+                  
+                  AppStrings.verificationCodeInfo,
+                ),
+                style: TextStyles.styleGrey600Regular11(),
+              ),
             ],
           ),
         ],
@@ -250,8 +246,8 @@ style: TextStyles.styleGrey600Regular11(),              ),
         ),
         alignment: Alignment.center,
         child: Text(
-          Loc.tr(AppStrings.sendVerificationCode),
-         style: TextStyles.styleWhiteBold18(),
+          Loc.tr(context, AppStrings.sendVerificationCode),
+          style: TextStyles.styleWhiteBold18(),
         ),
       ),
     );

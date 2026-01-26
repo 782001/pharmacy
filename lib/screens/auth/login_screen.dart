@@ -80,13 +80,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         // Title
                         Text(
-                          Loc.tr(AppStrings.login),
+                            Loc.tr(context, AppStrings.login),
                           style: TextStyles.stylePrimaryBold28(),
                         ),
                         const SizedBox(height: 8),
                         // Subtitle
                         Text(
-                          Loc.tr(AppStrings.loginSubtitle),
+                            Loc.tr(context, AppStrings.loginSubtitle),
                           textAlign: TextAlign.center,
                           style: TextStyles.styleGrey600Regular14(),
                         ),
@@ -96,7 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: Text(
-                            Loc.tr(AppStrings.email),
+                              Loc.tr(context, AppStrings.email),
                             style: TextStyles.stylePrimaryMedium14(),
                           ),
                         ),
@@ -112,9 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             textAlign: TextAlign.right,
                             decoration: InputDecoration(
                               hintText: 'example@email.com',
-                              hintStyle: TextStyles.styleGrey400Regular14(
-                                
-                              ),
+                              hintStyle: TextStyles.styleGrey400Regular14(),
                               suffixIcon: Icon(
                                 Icons.email_outlined,
                                 color: const Color(0xFF00BFA5),
@@ -132,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         // "Or continue with" text
                         Text(
-                          Loc.tr(AppStrings.orContinueWith),
+                            Loc.tr(context, AppStrings.orContinueWith),
                           style: TextStyles.styleGrey500Regular12(),
                         ),
                         const SizedBox(height: 24),

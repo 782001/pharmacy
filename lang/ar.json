@@ -105,6 +105,9 @@
   "noOrders": "لا توجد طلبات",
   "ordersHint": "ستظهر طلباتك هنا",
 
+  "noFavoritesYet": "لا توجد مفضلات بعد",
+  "startAddingFavorites": "ابدأ بإضافة المنتجات التي تحبها"
+,
   "reviewsCount": " تقييم",
   "productUnavailable": "المنتج غير متوفر حالياً",
   "requestAvailability": "يمكنك طلب إشعار عند التوفر",

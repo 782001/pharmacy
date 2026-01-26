@@ -20,96 +20,93 @@ class CategoryDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        body: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 20),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
 
-              // ================= HEADER =================
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    InkWell(
-                      onTap: () => Navigator.pop(context),
-                      child: _circleButton(
-                        const Icon(Icons.arrow_back, color: Color(0xFF003D34)),
+            // ================= HEADER =================
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () => Navigator.pop(context),
+                    child: _circleButton(
+                      const Icon(Icons.arrow_back, color: Color(0xFF003D34)),
+                    ),
+                  ),
+
+                  Column(
+                    children: [
+                      Text(
+                        categoryName,
+                        style: TextStyles.stylePrimaryBold20(),
                       ),
-                    ),
-
-                    Column(
-                      children: [
-                        Text(
-                          categoryName,
-                          style: TextStyles.stylePrimaryBold20(),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${products.length} ${Loc.tr(AppStrings.product)}',
-                          style: TextStyles.styleGrey500Medium14(),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(width: 45),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              // ================= SEARCH =================
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                child: Container(
-                  height: 55,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 10,
+                      const SizedBox(height: 4),
+                      Text(
+                        '${products.length} ${Loc.tr(context, AppStrings.product)}',
+                        style: TextStyles.styleGrey500Medium14(),
                       ),
                     ],
                   ),
-                  child: TextField(
-                    textAlign: TextAlign.right,
-                    decoration: InputDecoration(
-                      hintText: Loc.tr(AppStrings.searchForMidic),
-                      hintStyle: TextStyles.styleGrey400Regular13(),
-                      suffixIcon: const Icon(Icons.search, color: Colors.grey),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 15,
-                      ),
+
+                  const SizedBox(width: 45),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            // ================= SEARCH =================
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Container(
+                height: 55,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(15),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.2),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+                child: TextField(
+                  textAlign: TextAlign.right,
+                  decoration: InputDecoration(
+                    hintText: Loc.tr(context, AppStrings.searchForMidic),
+                    hintStyle: TextStyles.styleGrey400Regular13(),
+                    suffixIcon: const Icon(Icons.search, color: Colors.grey),
+                    border: InputBorder.none,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 15,
                     ),
                   ),
                 ),
               ),
+            ),
 
-              const SizedBox(height: 20),
+            const SizedBox(height: 20),
 
-              // ================= CONTENT =================
-              Expanded(
-                child: products.isEmpty
-                    ? _buildEmptyState()
-                    : ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        itemCount: products.length,
-                        itemBuilder: (context, index) {
-                          return _buildProductItem(context, products[index]);
-                        },
-                      ),
-              ),
-            ],
-          ),
+            // ================= CONTENT =================
+            Expanded(
+              child: products.isEmpty
+                  ? _buildEmptyState(context)
+                  : ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      itemCount: products.length,
+                      itemBuilder: (context, index) {
+                        return _buildProductItem(context, products[index]);
+                      },
+                    ),
+            ),
+          ],
         ),
       ),
     );
@@ -121,7 +118,7 @@ class CategoryDetailScreen extends StatelessWidget {
   }
 
   // ================= EMPTY STATE =================
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -143,12 +140,12 @@ class CategoryDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 30),
           Text(
-            Loc.tr(AppStrings.noResults),
+            Loc.tr(context, AppStrings.noResults),
             style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(height: 10),
           Text(
-            Loc.tr(AppStrings.tryDifferentSearch),
+            Loc.tr(context, AppStrings.tryDifferentSearch),
             style: TextStyles.styleGrey500Regular14(),
           ),
         ],
@@ -233,7 +230,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          Loc.tr(AppStrings.outOfStock),
+                          Loc.tr(context, AppStrings.outOfStock),
                           textAlign: TextAlign.center,
                           style: TextStyles.styleWhiteBold10(),
                         ),
@@ -257,7 +254,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                           Expanded(
                             child: Text(
                               widget.product['title'] ??
-                                  Loc.tr(AppStrings.product),
+                                  Loc.tr(context, AppStrings.product),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyles.styleGrey500Regular11(),
@@ -357,7 +354,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              Loc.tr(AppStrings.addToCart),
+                              Loc.tr(context, AppStrings.addToCart),
                               style: TextStyles.styleGrey300Bold12(),
                             ),
                           ],
@@ -397,8 +394,15 @@ class _ProductItemCardState extends State<ProductItemCard> {
                               const SizedBox(width: 8),
                               Text(
                                 isNotified
-                                    ? Loc.tr(AppStrings.registered)
-                                    : Loc.tr(AppStrings.notifyWhenAvailable),
+                                    ? Loc.tr(
+                                        context,
+                                        AppStrings.registered,
+                                      )
+                                    : Loc.tr(
+                                        context,
+                                        AppStrings.notifyWhenAvailable,
+                                      ),
+                                    
                                 style: isNotified
                                     ? TextStyles.styleSuccessGreenBold12()
                                     : TextStyles.stylePrimaryBold12(),
@@ -431,7 +435,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                     showCustomSnackBar(
                       context: context,
                       message:
-                          '${Loc.tr(AppStrings.addedToCart)} ${widget.product['title']}',
+                          '${Loc.tr(context, AppStrings.addedToCart)} ${widget.product['title']}',
                     );
                   },
                   child: Container(
@@ -461,7 +465,7 @@ class _ProductItemCardState extends State<ProductItemCard> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          Loc.tr(AppStrings.addToCart),
+                          Loc.tr(context, AppStrings.addToCart),
                           style: TextStyles.styleWhiteBold14(),
                         ),
                       ],

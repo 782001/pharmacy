@@ -488,7 +488,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Text(
-                          Loc.tr(AppStrings.shopNow),
+                          Loc.tr(context, AppStrings.shopNow),
                           style: TextStyles.styleTealDarkBold12(),
                         ),
                       ),
@@ -530,11 +530,11 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                Loc.tr(AppStrings.viewAll),
+                Loc.tr(context, AppStrings.viewAll),
                 style: TextStyles.styleMintGreenSemiBold13(),
               ),
               Text(
-                Loc.tr(AppStrings.categories),
+                Loc.tr(context, AppStrings.categories),
                 style: TextStyles.styleTealDarkBold15(),
               ),
             ],
@@ -658,7 +658,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              Loc.tr(AppStrings.specialOffer),
+                              Loc.tr(context, AppStrings.specialOffer),
                               style: TextStyles.styleTealDarkBold11(),
                             ),
                           ],
@@ -675,7 +675,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Text(
-                          Loc.tr(AppStrings.discountUpTo),
+                          Loc.tr(context, AppStrings.discountUpTo),
                           style: TextStyles.styleTealDarkBold11(),
                         ),
                       ),
@@ -683,14 +683,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 15),
                   Text(
-                    Loc.tr(AppStrings.beautyWorld),
+                    Loc.tr(context, AppStrings.beautyWorld),
 
                     style: TextStyles.styleWhiteBold22(),
                     textAlign: TextAlign.right,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    Loc.tr(AppStrings.beautyDescription),
+                    Loc.tr(context, AppStrings.beautyDescription),
                     style: TextStyles.styleWhiteOpacity90Regular12(),
                     textAlign: TextAlign.right,
                   ),
@@ -723,7 +723,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            Loc.tr(AppStrings.shopNow),
+                            Loc.tr(context, AppStrings.shopNow),
                             style: TextStyles.styleTealDarkBold11(),
                           ),
                         ],
@@ -748,11 +748,11 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                Loc.tr(AppStrings.viewAll),
+                Loc.tr(context, AppStrings.viewAll),
                 style: TextStyles.styleMintGreenSemiBold13(),
               ),
               Text(
-                Loc.tr(AppStrings.bestSeller),
+                Loc.tr(context, AppStrings.bestSeller),
                 style: TextStyles.styleTealDarkBold15(),
               ),
             ],
@@ -867,7 +867,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         showCustomSnackBar(
                           context: context,
                           message:
-                              '${Loc.tr(AppStrings.addedToCart)}${product['title']}',
+                              '${Loc.tr(context, AppStrings.addedToCart)}${product['title']}',
                         );
                       },
                       child: Container(
@@ -925,7 +925,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
-                        Loc.tr(AppStrings.currencySar),
+                        Loc.tr(context, AppStrings.currencySar),
                         style: TextStyles.styleMintGreenBold12(),
                       ),
                       const SizedBox(width: 4),
@@ -964,7 +964,11 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () {
                 showCustomSnackBar(
                   context: context,
-                  message: Loc.tr(AppStrings.perfumeComingSoon),
+                  message: Loc.tr(
+                    context,
+
+                    AppStrings.perfumeComingSoon,
+                  ),
                   icon: Icons.info_outline,
                 );
               },
@@ -1000,7 +1004,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      Loc.tr(AppStrings.comingSoon),
+                      Loc.tr(context, AppStrings.comingSoon),
                       style: TextStyles.styleWhite13(),
                     ),
                   ],
@@ -1023,19 +1027,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: Text(
-                      Loc.tr(AppStrings.discountUpTo),
+                      Loc.tr(context, AppStrings.discountUpTo),
                       style: TextStyles.styleWhiteBold13(),
                     ),
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    Loc.tr(AppStrings.beautyWorld),
+                    Loc.tr(context, AppStrings.beautyWorld),
                     style: TextStyles.styleWhiteBold28(),
                     textAlign: TextAlign.right,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    Loc.tr(AppStrings.perfumeDescription),
+                    Loc.tr(context, AppStrings.perfumeDescription),
                     style: TextStyles.styleWhiteOpacity90Regular12(),
                     textAlign: TextAlign.right,
                   ),
@@ -1059,7 +1063,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          Loc.tr(AppStrings.comingSoon),
+                          Loc.tr(context, AppStrings.comingSoon),
                           style: TextStyles.styleWhiteBold14(),
                         ),
                       ],
@@ -1297,7 +1301,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   size: 30,
                 ),
                 const SizedBox(height: 4),
-                Text(Loc.tr(AppStrings.comingSoon), style: TextStyles.styleGrey400Regular10()),
+                Text(
+                  Loc.tr(context, AppStrings.comingSoon),
+                  style: TextStyles.styleGrey400Regular10(),
+                ),
               ],
             ),
           ),
@@ -1310,7 +1317,7 @@ class _HomeScreenState extends State<HomeScreen> {
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
-      barrierLabel: Loc.tr(AppStrings.notifications),
+      barrierLabel: Loc.tr(context, AppStrings.notifications),
       barrierColor: Colors.black.withOpacity(0.4),
       transitionDuration: const Duration(milliseconds: 400),
       pageBuilder: (context, animation, secondaryAnimation) {
@@ -1342,7 +1349,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    Loc.tr(AppStrings.notifications),
+                                    Loc.tr(
+                                      context,
+                                  
+                                      AppStrings.notifications,
+                                    ),
                                     style: TextStyles.styleTealDarkBold18(),
                                   ),
                                   if (_notifications.isNotEmpty) ...[
@@ -1375,7 +1386,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                           ],
                                         ),
                                         child: Text(
-                                          Loc.tr(AppStrings.clearAll),
+                                          Loc.tr(
+                                            context,
+                                           
+                                            AppStrings.clearAll,
+                                          ),
                                           style:
                                               TextStyles.stylePrimaryBold12(),
                                         ),
@@ -1568,9 +1583,15 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           const SizedBox(height: 30),
-          Text(Loc.tr(AppStrings.noNotifications), style: TextStyles.styleTealDarkBold18()),
+          Text(
+            Loc.tr(context, AppStrings.noNotifications),
+            style: TextStyles.styleTealDarkBold18(),
+          ),
           const SizedBox(height: 10),
-          Text(Loc.tr(AppStrings.notificationsHint), style: TextStyles.styleGrey600Medium14()),
+          Text(
+            Loc.tr(context, AppStrings.notificationsHint),
+            style: TextStyles.styleGrey600Medium14(),
+          ),
           const SizedBox(height: 20),
         ],
       ),

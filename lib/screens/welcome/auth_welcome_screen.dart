@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/core/utils/styles.dart';
@@ -82,16 +81,24 @@ class AuthWelcomeScreen extends StatelessWidget {
                   children: [
                     // Title
                     Text(
-                      Loc.tr(AppStrings.welcomeTitle),
-                    style: TextStyles.stylePrimaryBold24(),
+                      Loc.tr(
+                        
+                        context,
+                        AppStrings.welcomeTitle,
+                      ),
+                      style: TextStyles.stylePrimaryBold24(),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
 
                     // Subtitle
                     Text(
-                      Loc.tr(AppStrings.welcomeSubtitle),
-                  style: TextStyles.styleGrey600Regular14(),
+                      Loc.tr(
+                        
+                        context,
+                        AppStrings.welcomeSubtitle,
+                      ),
+                      style: TextStyles.styleGrey600Regular14(),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 40),
@@ -130,8 +137,8 @@ class AuthWelcomeScreen extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          Loc.tr(AppStrings.login),
-                        style: TextStyles.styleWhiteBold16(),
+                          Loc.tr(context, AppStrings.login),
+                          style: TextStyles.styleWhiteBold16(),
                         ),
                       ),
                     ),
@@ -191,8 +198,12 @@ class AuthWelcomeScreen extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          Loc.tr(AppStrings.createAccount),
-                      style: TextStyles.stylePrimaryBold16(),
+                          Loc.tr(
+                            context,
+                            
+                            AppStrings.createAccount,
+                          ),
+                          style: TextStyles.stylePrimaryBold16(),
                         ),
                       ),
                     ),
@@ -205,8 +216,12 @@ class AuthWelcomeScreen extends StatelessWidget {
                         // Guest navigation
                       },
                       child: Text(
-                        Loc.tr(AppStrings.browseAsGuest),
-                     style: TextStyles.styleGrey400Underline14(),
+                        Loc.tr(
+                          context,
+                     
+                          AppStrings.browseAsGuest,
+                        ),
+                        style: TextStyles.styleGrey400Underline14(),
                       ),
                     ),
                     const SizedBox(height: 20),

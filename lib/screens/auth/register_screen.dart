@@ -81,13 +81,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         children: [
                           // Title
                           Text(
-                            Loc.tr(AppStrings.createAccount),
+                              Loc.tr(context, AppStrings.createAccount),
                             style: TextStyles.stylePrimaryBold28(),
                           ),
                           const SizedBox(height: 8),
                           // Subtitle
                           Text(
-                            Loc.tr(AppStrings.registerSubtitle),
+                             Loc.tr(context,
+                            
+                            
+                              AppStrings.registerSubtitle,
+                            ),
                             textAlign: TextAlign.center,
                             style: TextStyles.styleGrey600Regular14(),
                           ),
@@ -95,7 +99,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                           // Step Indicator
                           Text(
-                            Loc.tr(AppStrings.stepIndicator),
+                              Loc.tr(context, AppStrings.stepIndicator),
 
                             style: TextStyles.styleTealLightSemiBold16(),
                           ),
@@ -105,7 +109,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           Align(
                             alignment: Alignment.centerRight,
                             child: Text(
-                              Loc.tr(AppStrings.fullName),
+                                Loc.tr(context, AppStrings.fullName),
                               style: TextStyles.stylePrimaryMedium14(),
                             ),
                           ),
@@ -120,9 +124,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               controller: _nameController,
                               textAlign: TextAlign.right,
                               decoration: InputDecoration(
-                                hintText: Loc.tr(AppStrings.enterFullName),
-                                hintStyle: TextStyles.styleGrey400Regular14(
+                                hintText:  Loc.tr(context,
+                               
+                                  AppStrings.enterFullName,
                                 ),
+                                hintStyle: TextStyles.styleGrey400Regular14(),
                                 suffixIcon: Icon(
                                   Icons.person_outline,
                                   color: const Color(0xFF00BFA5),
@@ -142,7 +148,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           Align(
                             alignment: Alignment.centerRight,
                             child: Text(
-                              Loc.tr(AppStrings.email),
+                                Loc.tr(context, AppStrings.email),
                               style: TextStyles.stylePrimaryMedium14(),
                             ),
                           ),
@@ -159,8 +165,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               keyboardType: TextInputType.emailAddress,
                               decoration: InputDecoration(
                                 hintText: 'example@email.com',
-                                hintStyle: TextStyles.styleGrey400Regular14(
-                                ),
+                                hintStyle: TextStyles.styleGrey400Regular14(),
                                 suffixIcon: Icon(
                                   Icons.email_outlined,
                                   color: const Color(0xFF00BFA5),
@@ -178,7 +183,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                           // "Or continue with" text
                           Text(
-                            Loc.tr(AppStrings.orContinueWith),
+                              Loc.tr(context, AppStrings.orContinueWith),
                             style: TextStyles.styleGrey500Regular12(),
                           ),
                           const SizedBox(height: 24),

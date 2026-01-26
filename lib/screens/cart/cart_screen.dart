@@ -13,86 +13,83 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
 
-          leading: Container(),
-          // leading: Padding(
-          //   padding: const EdgeInsets.all(8.0),
-          //   child: GestureDetector(
-          //     onTap: () => Navigator.pop(context),
-          //     child: Container(
-          //       decoration: const BoxDecoration(
-          //         color: Colors.white,
-          //         shape: BoxShape.circle,
-          //       ),
-          //       child: const Icon(
-          //         Icons.arrow_back,
-          //         color: Color(0xFF003D34),
-          //         size: 18,
-          //       ),
-          //     ),
-          //   ),
-          // ),
-          centerTitle: true,
-          title: Text(
-            Loc.tr(AppStrings.cart),
+        leading: Container(),
+        // leading: Padding(
+        //   padding: const EdgeInsets.all(8.0),
+        //   child: GestureDetector(
+        //     onTap: () => Navigator.pop(context),
+        //     child: Container(
+        //       decoration: const BoxDecoration(
+        //         color: Colors.white,
+        //         shape: BoxShape.circle,
+        //       ),
+        //       child: const Icon(
+        //         Icons.arrow_back,
+        //         color: Color(0xFF003D34),
+        //         size: 18,
+        //       ),
+        //     ),
+        //   ),
+        // ),
+        centerTitle: true,
+        title: Text(
+          Loc.tr(context, AppStrings.cart),
 
-            style: TextStyles.stylePrimaryBold22(),
-          ),
+          style: TextStyles.stylePrimaryBold22(),
         ),
-        body: Consumer<CartProvider>(
-          builder: (context, cart, child) {
-            final cartItems = cart.items.values.toList();
+      ),
+      body: Consumer<CartProvider>(
+        builder: (context, cart, child) {
+          final cartItems = cart.items.values.toList();
 
-            if (cartItems.isEmpty) {
-              return Center(
-                child: EmptyStateWidget(
-                  icon: Container(
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF00AD98), Color(0xFF00897B)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(35),
+          if (cartItems.isEmpty) {
+            return Center(
+              child: EmptyStateWidget(
+                icon: Container(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF00AD98), Color(0xFF00897B)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                    child: const Icon(
-                      Icons.shopping_bag_outlined,
-                      color: Colors.white,
-                      size: 50,
-                    ),
+                    borderRadius: BorderRadius.circular(35),
                   ),
-                  title: Loc.tr(AppStrings.emptyCartTitle),
-                  subtitle: Loc.tr(AppStrings.emptyCartSubtitle),
+                  child: const Icon(
+                    Icons.shopping_bag_outlined,
+                    color: Colors.white,
+                    size: 50,
+                  ),
                 ),
-              );
-            }
-
-            return ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              children: [
-                ...cartItems.map((item) => _buildCartItem(context, item, cart)),
-                const SizedBox(height: 20),
-                _buildSectionTitle(Loc.tr(AppStrings.paymentMethod)),
-                const SizedBox(height: 15),
-                _buildPaymentMethod(),
-                const SizedBox(height: 30),
-                _buildSectionTitle(Loc.tr(AppStrings.discountCode)),
-                const SizedBox(height: 15),
-                _buildDiscountCodeField(),
-                const SizedBox(height: 30),
-                _buildOrderSummary(context, cart),
-                const SizedBox(height: 120), // Bottom space
-              ],
+                title: Loc.tr(context, AppStrings.emptyCartTitle),
+                subtitle: Loc.tr(context, AppStrings.emptyCartSubtitle),
+              ),
             );
-          },
-        ),
+          }
+
+          return ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            children: [
+              ...cartItems.map((item) => _buildCartItem(context, item, cart)),
+              const SizedBox(height: 20),
+              _buildSectionTitle(Loc.tr(context, AppStrings.paymentMethod)),
+              const SizedBox(height: 15),
+              _buildPaymentMethod(context),
+              const SizedBox(height: 30),
+              _buildSectionTitle(Loc.tr(context, AppStrings.discountCode)),
+              const SizedBox(height: 15),
+              _buildDiscountCodeField(context),
+              const SizedBox(height: 30),
+              _buildOrderSummary(context, cart),
+              const SizedBox(height: 120), // Bottom space
+            ],
+          );
+        },
       ),
     );
   }
@@ -128,20 +125,17 @@ class CartScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '${itemTotal.toStringAsFixed(2)}${Loc.tr(AppStrings.currencySar)}',
+                      '${itemTotal.toStringAsFixed(2)}${Loc.tr(context, AppStrings.currencySar)}',
                       style: TextStyles.stylePrimaryBold18(),
                     ),
-                    Text(
-                      item.title,
-                      style: TextStyles.stylePrimaryBold16(),
-                    ),
+                    Text(item.title, style: TextStyles.stylePrimaryBold16()),
                   ],
                 ),
                 Align(
                   alignment: Alignment.centerRight,
                   child: Text(
-                    '${item.price.toStringAsFixed(2)}${Loc.tr(AppStrings.currencySar)}',
-                  style: TextStyles.styleAccentGreenBold14(),
+                    '${item.price.toStringAsFixed(2)}${Loc.tr(context, AppStrings.currencySar)}',
+                    style: TextStyles.styleAccentGreenBold14(),
                   ),
                 ),
                 const SizedBox(height: 15),
@@ -249,13 +243,10 @@ class CartScreen extends StatelessWidget {
   }
 
   Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-    style: TextStyles.styleAccentGreenBold14(),
-    );
+    return Text(title, style: TextStyles.styleAccentGreenBold14());
   }
 
-  Widget _buildPaymentMethod() {
+  Widget _buildPaymentMethod(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -271,13 +262,13 @@ class CartScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  Loc.tr(AppStrings.cashOnDelivery),
-                style: TextStyles.styleWhiteBold16(),
+                  Loc.tr(context, AppStrings.cashOnDelivery),
+                  style: TextStyles.styleWhiteBold16(),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  Loc.tr(AppStrings.codDescription),
-                 style: TextStyles.styleWhiteOpacity80Regular11(),
+                  Loc.tr(context, AppStrings.codDescription),
+                  style: TextStyles.styleWhiteOpacity80Regular11(),
                 ),
               ],
             ),
@@ -287,7 +278,7 @@ class CartScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDiscountCodeField() {
+  Widget _buildDiscountCodeField(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
@@ -308,8 +299,8 @@ class CartScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(30),
               ),
               child: Text(
-                Loc.tr(AppStrings.apply),
-               style: TextStyles.styleWhiteBold(),
+                Loc.tr(context, AppStrings.apply),
+                style: TextStyles.styleWhiteBold(),
               ),
             ),
           ),
@@ -317,7 +308,7 @@ class CartScreen extends StatelessWidget {
             child: TextField(
               textAlign: TextAlign.right,
               decoration: InputDecoration(
-                hintText: Loc.tr(AppStrings.enterDiscountCode),
+                hintText: Loc.tr(context, AppStrings.enterDiscountCode),
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(horizontal: 15),
               ),
@@ -353,30 +344,30 @@ class CartScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            Loc.tr(AppStrings.orderSummary),
-style: TextStyles.stylePrimaryBold18(),
+            Loc.tr(context, AppStrings.orderSummary),
+            style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(height: 20),
           _buildSummaryRow(
-            Loc.tr(AppStrings.productsPrice),
-            '${cart.totalAmount.toStringAsFixed(2)} ${Loc.tr(AppStrings.currencySar)}',
+            Loc.tr(context, AppStrings.productsPrice),
+            '${cart.totalAmount.toStringAsFixed(2)} ${Loc.tr(context, AppStrings.currencySar)}',
           ),
           const SizedBox(height: 12),
           _buildSummaryRow(
-            Loc.tr(AppStrings.deliveryFee),
-            '${deliveryFee.toStringAsFixed(2)} ${Loc.tr(AppStrings.currencySar)}',
+            Loc.tr(context, AppStrings.deliveryFee),
+            '${deliveryFee.toStringAsFixed(2)} ${Loc.tr(context, AppStrings.currencySar)}',
           ),
           const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${total.toStringAsFixed(2)} ${Loc.tr(AppStrings.currencySar)}',
-               style: TextStyles.styleAccentGreenBold24(),
+                '${total.toStringAsFixed(2)} ${Loc.tr(context, AppStrings.currencySar)}',
+                style: TextStyles.styleAccentGreenBold24(),
               ),
               Text(
-                Loc.tr(AppStrings.total),
-               style: TextStyles.stylePrimaryBold18(),
+                Loc.tr(context, AppStrings.total),
+                style: TextStyles.stylePrimaryBold18(),
               ),
             ],
           ),
@@ -385,7 +376,7 @@ style: TextStyles.stylePrimaryBold18(),
             onTap: () {
               showCustomSnackBar(
                 context: context,
-                message: Loc.tr(AppStrings.orderConfirmed),
+                message: Loc.tr(context, AppStrings.orderConfirmed),
               );
             },
             child: Container(
@@ -397,8 +388,8 @@ style: TextStyles.stylePrimaryBold18(),
               ),
               child: Center(
                 child: Text(
-                  Loc.tr(AppStrings.checkout),
-                 style: TextStyles.styleWhiteBold16(),
+                  Loc.tr(context, AppStrings.checkout),
+                  style: TextStyles.styleWhiteBold16(),
                 ),
               ),
             ),
@@ -408,8 +399,8 @@ style: TextStyles.stylePrimaryBold18(),
             child: TextButton(
               onPressed: () {},
               child: Text(
-                Loc.tr(AppStrings.continueShopping),
-               style: TextStyles.stylePrimarySemiBold14(),
+                Loc.tr(context, AppStrings.continueShopping),
+                style: TextStyles.stylePrimarySemiBold14(),
               ),
             ),
           ),
@@ -422,14 +413,8 @@ style: TextStyles.stylePrimaryBold18(),
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          value,
-         style: TextStyles.stylePrimaryBold15(),
-        ),
-        Text(
-          label,
-         style: TextStyles.styleGrey600Medium14(),
-        ),
+        Text(value, style: TextStyles.stylePrimaryBold15()),
+        Text(label, style: TextStyles.styleGrey600Medium14()),
       ],
     );
   }

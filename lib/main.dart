@@ -11,6 +11,7 @@ import 'package:pharmacy/core/network/api_constance.dart';
 import 'package:pharmacy/core/storage/cashhelper.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
 import 'package:pharmacy/providers/favorites_provider.dart';
+import 'package:pharmacy/screens/main/cubit/app_cubit.dart';
 import 'package:provider/provider.dart';
 
 import 'config/services/injection_container.dart' as di;
@@ -32,6 +33,9 @@ void main() async {
   );
   ApiConstance.userToken =
       sl<CashHelper>().getData(key: 'token') as String? ?? '';
+
+  ApiConstance.lanSelected = sl<CashHelper>().getBoolData(key: 'lanSelected');
+
   log("userToken:${ApiConstance.userToken}");
 }
 
@@ -42,7 +46,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => di.sl<LocaleCubit>()..getSavedLang()),
+        BlocProvider.value(value: sl<LocaleCubit>()..getSavedLang()),
+        BlocProvider(create: (context) => sl<AppCubit>()),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(
         buildWhen: (previousState, currentState) {

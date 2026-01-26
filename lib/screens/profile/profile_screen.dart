@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/app_features/localization/presentation/widgets/language_section.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
@@ -24,42 +23,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFB),
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.only(
-              top: 20,
-              left: 24,
-              right: 24,
-              bottom: 120, // Space for bottom nav
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header
-                _buildHeader(),
-                const SizedBox(height: 30),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(
+            top: 20,
+            left: 24,
+            right: 24,
+            bottom: 120, // Space for bottom nav
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header
+              _buildHeader(),
+              const SizedBox(height: 30),
 
-                // User Profile Card
-                _buildUserCard(),
-                const SizedBox(height: 30),
+              // User Profile Card
+              _buildUserCard(),
+              const SizedBox(height: 30),
 
-                // Settings Title
-                Text(
-                  Loc.tr(AppStrings.settings),
+              // Settings Title
+              Text(
+                Loc.tr(context, AppStrings.settings),
                 style: TextStyles.styleGrey600SemiBold14(),
-                ),
-                const SizedBox(height: 16),
+              ),
+              const SizedBox(height: 16),
 
-                // Settings Card
-                _buildSettingsCard(),
-                const SizedBox(height: 20),
+              // Settings Card
+              _buildSettingsCard(),
+              const SizedBox(height: 20),
 
-                // Logout Button
-                _buildLogoutButton(),
-              ],
-            ),
+              // Logout Button
+              _buildLogoutButton(),
+            ],
           ),
         ),
       ),
@@ -94,8 +90,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         // ),
         //const Spacer(),
         Text(
-          Loc.tr(AppStrings.profile),
-        style: TextStyles.styleTealDarkBold20(),
+          Loc.tr(context, AppStrings.profile),
+          style: TextStyles.styleTealDarkBold20(),
         ),
       ],
     );
@@ -121,14 +117,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'أحمد محمد',
-                 style: TextStyles.styleTealDarkBold18(),
-                ),
+                Text('أحمد محمد', style: TextStyles.styleTealDarkBold18()),
                 const SizedBox(height: 6),
                 Text(
                   'ahmed@example.com',
-                style: TextStyles.styleGrey600Regular13(),
+                  style: TextStyles.styleGrey600Regular13(),
                 ),
               ],
             ),
@@ -178,7 +171,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // Notifications
           _buildSettingItem(
             icon: Icons.notifications_none,
-            title: Loc.tr(AppStrings.notifications),
+            title: Loc.tr(context, AppStrings.notifications),
             onTap: () {
               Navigator.push(
                 context,
@@ -193,7 +186,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // Privacy & Security
           _buildSettingItem(
             icon: Icons.lock_outline,
-            title: Loc.tr(AppStrings.privacyAndSecurity),
+            title: Loc.tr(
+              context,
+        
+              AppStrings.privacyAndSecurity,
+            ),
             onTap: () {
               Navigator.push(
                 context,
@@ -208,7 +205,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // Help & Support
           _buildSettingItem(
             icon: Icons.help_outline,
-            title: Loc.tr(AppStrings.helpAndSupport),
+            title: Loc.tr(context, AppStrings.helpAndSupport),
             onTap: () {
               Navigator.push(
                 context,
@@ -223,7 +220,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // User Guide
           _buildSettingItem(
             icon: Icons.menu_book_outlined,
-            title: Loc.tr(AppStrings.userGuide),
+            title: Loc.tr(context, AppStrings.userGuide),
             onTap: () {
               Navigator.push(
                 context,
@@ -269,10 +266,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                title,
-               style: TextStyles.styleTealDarkSemiBold15(),
-              ),
+              child: Text(title, style: TextStyles.styleTealDarkSemiBold15()),
             ),
             Icon(Icons.chevron_right, color: Colors.grey[400], size: 24),
           ],
@@ -313,8 +307,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const Icon(Icons.logout, color: Color(0xFFFF5252), size: 20),
             const SizedBox(width: 10),
             Text(
-              Loc.tr(AppStrings.logout),
-            style: TextStyles.styleRedBold15(),
+              Loc.tr(context, AppStrings.logout),
+              style: TextStyles.styleRedBold15(),
             ),
           ],
         ),
@@ -325,55 +319,51 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _showLogoutDialog() {
     showDialog(
       context: context,
-      builder: (context) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: AlertDialog(
-          backgroundColor: const Color(0xFFEDF2F2),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(35),
-          ),
-          title: Text(
-            Loc.tr(AppStrings.logout),
-            style: TextStyles.stylePrimaryBold22(),
-          ),
-          content: Text(
-            Loc.tr(AppStrings.logoutConfirmation),
-style: TextStyles.styleGrey600Regular16(),          ),
-          actionsPadding: const EdgeInsets.symmetric(
-            horizontal: 24,
-            vertical: 20,
-          ),
-          actions: [
-            Row(
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    // Navigate to Welcome Screen and clear stack
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const AuthWelcomeScreen(),
-                      ),
-                      (route) => false,
-                    );
-                  },
-                  child: Text(
-                    Loc.tr(AppStrings.logout),
-                  style: TextStyles.styleRedBold14(),
-                  ),
-                ),
-                const Spacer(),
-                GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: Text(
-                    Loc.tr(AppStrings.cancel),
-                  style: TextStyles.styleGrey500Bold14(),
-                  ),
-                ),
-              ],
-            ),
-          ],
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFFEDF2F2),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
+        title: Text(
+          Loc.tr(context, AppStrings.logout),
+          style: TextStyles.stylePrimaryBold22(),
         ),
+        content: Text(
+          Loc.tr(context, AppStrings.logoutConfirmation),
+          style: TextStyles.styleGrey600Regular16(),
+        ),
+        actionsPadding: const EdgeInsets.symmetric(
+          horizontal: 24,
+          vertical: 20,
+        ),
+        actions: [
+          Row(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  // Navigate to Welcome Screen and clear stack
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AuthWelcomeScreen(),
+                    ),
+                    (route) => false,
+                  );
+                },
+                child: Text(
+                  Loc.tr(context, AppStrings.logout),
+                  style: TextStyles.styleRedBold14(),
+                ),
+              ),
+              const Spacer(),
+              GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Text(
+                  Loc.tr(context, AppStrings.cancel),
+                  style: TextStyles.styleGrey500Bold14(),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -256,7 +256,11 @@ class _LandingScreenState extends State<LandingScreen>
                     delay: const Duration(milliseconds: 800),
                     duration: const Duration(milliseconds: 800),
                     child: ShimmerText(
-                      text: Loc.tr(AppStrings.appTitle),
+                      text: Loc.tr(
+                        context,
+
+                        AppStrings.appTitle,
+                      ),
                       controller: _textShimmerController,
                     ),
                   ),
@@ -268,7 +272,11 @@ class _LandingScreenState extends State<LandingScreen>
                     delay: const Duration(milliseconds: 1200),
                     duration: const Duration(milliseconds: 800),
                     child: WaveText(
-                      text: Loc.tr(AppStrings.appSubtitle),
+                      text: Loc.tr(
+                        context,
+                     
+                        AppStrings.appSubtitle,
+                      ),
                       controller: _textShimmerController,
                     ),
                   ),
@@ -292,7 +300,11 @@ class _LandingScreenState extends State<LandingScreen>
                             if (!_isDragging)
                               SlowBounceAnimation(
                                 child: Text(
-                                  Loc.tr(AppStrings.pullToRefresh),
+                                  Loc.tr(
+                                    context,
+                                   
+                                    AppStrings.pullToRefresh,
+                                  ),
                                   style:
                                       TextStyles.styleArefRuqaaWhiteSemiBold18Glow(),
                                 ),
@@ -418,7 +430,7 @@ class _LandingScreenState extends State<LandingScreen>
                             vertical: 18,
                           ),
                           child: Text(
-                            Loc.tr(AppStrings.start),
+                            Loc.tr(context, AppStrings.start),
                             style: TextStyles.styleArefRuqaaWhiteBold40Glow(),
                             textAlign: TextAlign.center,
                           ),

@@ -10,102 +10,99 @@ class OrderDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Container(
-        decoration: const BoxDecoration(
-          color: Color(0xFFF8FAFB),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(40),
-            topRight: Radius.circular(40),
-          ),
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xFFF8FAFB),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(40),
+          topRight: Radius.circular(40),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 12),
-            // Handle Bar
-            Container(
-              width: 80,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(10),
-              ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 12),
+          // Handle Bar
+          Container(
+            width: 80,
+            height: 4,
+            decoration: BoxDecoration(
+              color: Colors.grey[300],
+              borderRadius: BorderRadius.circular(10),
             ),
-            const SizedBox(height: 20),
-            // Header
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // Icon on LEFT in RTL = last in Row
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE0F2F1),
-                      borderRadius: BorderRadius.circular(15),
+          ),
+          const SizedBox(height: 20),
+          // Header
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Icon on LEFT in RTL = last in Row
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE0F2F1),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: const Icon(
+                    Icons.inventory_2_outlined,
+                    color: Color(0xFF00AD98),
+                    size: 24,
+                  ),
+                ),
+                Text(
+                  Loc.tr(context, AppStrings.orderDetails),
+                  style: TextStyles.styleTealDarkBold18(),
+                ),
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    width: 45,
+                    height: 45,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
                     ),
                     child: const Icon(
-                      Icons.inventory_2_outlined,
-                      color: Color(0xFF00AD98),
+                      Icons.close,
+                      color: Color(0xFF004D40),
                       size: 24,
                     ),
                   ),
-                  Text(
-                    Loc.tr(AppStrings.orderDetails),
-                    style: TextStyles.styleTealDarkBold18(),
-                  ),
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: Container(
-                      width: 45,
-                      height: 45,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.close,
-                        color: Color(0xFF004D40),
-                        size: 24,
-                      ),
-                    ),
-                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 30),
+          // Scrollable Content
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Order ID and Status Card
+                  _buildOrderInfoCard(),
+                  const SizedBox(height: 20),
+                  // Order Tracking
+                  _buildOrderTracking(context),
+                  const SizedBox(height: 20),
+                  // Delivery Address
+                  _buildDeliveryAddress(context),
+                  const SizedBox(height: 20),
+                  // Products
+                  _buildProductsSection(context),
+                  const SizedBox(height: 20),
+                  // Order Summary
+                  _buildOrderSummary(context),
+                  const SizedBox(height: 100),
                 ],
               ),
             ),
-            const SizedBox(height: 30),
-            // Scrollable Content
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Order ID and Status Card
-                    _buildOrderInfoCard(),
-                    const SizedBox(height: 20),
-                    // Order Tracking
-                    _buildOrderTracking(),
-                    const SizedBox(height: 20),
-                    // Delivery Address
-                    _buildDeliveryAddress(),
-                    const SizedBox(height: 20),
-                    // Products
-                    _buildProductsSection(),
-                    const SizedBox(height: 20),
-                    // Order Summary
-                    _buildOrderSummary(),
-                    const SizedBox(height: 100),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -156,7 +153,7 @@ class OrderDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildOrderTracking() {
+  Widget _buildOrderTracking(BuildContext context) {
     final List<Map<String, dynamic>> timeline = [
       {
         'title': 'تم تأكيد الطلب',
@@ -195,7 +192,7 @@ class OrderDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            Loc.tr(AppStrings.trackOrder),
+            Loc.tr(context, AppStrings.trackOrder),
             style: TextStyles.styleTealDarkBold16(),
           ),
           const SizedBox(height: 20),
@@ -256,7 +253,7 @@ class OrderDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDeliveryAddress() {
+  Widget _buildDeliveryAddress(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -274,7 +271,7 @@ class OrderDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            Loc.tr(AppStrings.deliveryAddress),
+            Loc.tr(context, AppStrings.deliveryAddress),
             style: TextStyles.styleTealDarkBold16(),
           ),
           const SizedBox(height: 16),
@@ -312,7 +309,7 @@ class OrderDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProductsSection() {
+  Widget _buildProductsSection(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -330,7 +327,7 @@ class OrderDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            Loc.tr(AppStrings.products),
+            Loc.tr(context, AppStrings.products),
             style: TextStyles.styleTealDarkBold16(),
           ),
           const SizedBox(height: 20),
@@ -381,12 +378,12 @@ class OrderDetailScreen extends StatelessWidget {
                         Row(
                           children: [
                             Text(
-                              '${Loc.tr(AppStrings.currencySar)} $itemPrice',
+                              '${Loc.tr(context, AppStrings.currencySar)} $itemPrice',
                               style: TextStyles.styleMintGreenBold13(),
                             ),
                             const SizedBox(width: 15),
                             Text(
-                              '${Loc.tr(AppStrings.quantity)} ${item['quantity']}',
+                              '${Loc.tr(context, AppStrings.quantity)} ${item['quantity']}',
                               style: TextStyles.styleGrey600Regular12Height15(),
                             ),
                           ],
@@ -403,7 +400,7 @@ class OrderDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildOrderSummary() {
+  Widget _buildOrderSummary(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -421,7 +418,7 @@ class OrderDetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            Loc.tr(AppStrings.trackOrder),
+            Loc.tr(context, AppStrings.trackOrder),
             style: TextStyles.styleTealDarkBold16(),
           ),
           const SizedBox(height: 20),
@@ -430,11 +427,11 @@ class OrderDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                Loc.tr(AppStrings.orderSummary),
+                Loc.tr(context, AppStrings.orderSummary),
                 style: TextStyles.styleGrey700Regular13(),
               ),
               Text(
-                '${Loc.tr(AppStrings.currencySar)} 74.50',
+                '${Loc.tr(context, AppStrings.currencySar)} 74.50',
                 style: TextStyles.styleMintGreenSemiBold14(),
               ),
             ],
@@ -445,11 +442,11 @@ class OrderDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                Loc.tr(AppStrings.deliveryFee),
+                Loc.tr(context, AppStrings.deliveryFee),
                 style: TextStyles.styleGrey600Regular13(),
               ),
               Text(
-                '${Loc.tr(AppStrings.currencySar)} 15.00',
+                '${Loc.tr(context, AppStrings.currencySar)} 15.00',
                 style: TextStyles.styleMintGreenSemiBold14(),
               ),
             ],
@@ -462,11 +459,11 @@ class OrderDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                Loc.tr(AppStrings.total),
+                Loc.tr(context, AppStrings.total),
                 style: TextStyles.styleTealDarkBold14(),
               ),
               Text(
-                '${Loc.tr(AppStrings.currencySar)} ${order['total']}',
+                '${Loc.tr(context, AppStrings.currencySar)} ${order['total']}',
                 style: TextStyles.styleMintGreenBold20(),
               ),
             ],
@@ -479,11 +476,11 @@ class OrderDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                Loc.tr(AppStrings.paymentMethod),
+                Loc.tr(context, AppStrings.paymentMethod),
                 style: TextStyles.styleTealDarkSemiBold13(),
               ),
               Text(
-                Loc.tr(AppStrings.cashOnDelivery),
+                Loc.tr(context, AppStrings.cashOnDelivery),
                 style: TextStyles.styleGrey700Regular13(),
               ),
             ],

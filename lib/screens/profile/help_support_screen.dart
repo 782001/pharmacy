@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/core/utils/styles.dart';
@@ -49,36 +48,33 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        body: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 20),
-              _buildHeader(context),
-              const SizedBox(height: 30),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  children: [
-                    _buildSectionTitle('تواصل معنا'),
-                    const SizedBox(height: 20),
-                    _buildContactCard(),
-                    const SizedBox(height: 30),
-                    _buildSectionTitle('الأسئلة الشائعة'),
-                    const SizedBox(height: 20),
-                    ...List.generate(
-                      _faqs.length,
-                      (index) => _buildFaqItem(index),
-                    ),
-                    const SizedBox(height: 100), // Bottom space
-                  ],
-                ),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            _buildHeader(context),
+            const SizedBox(height: 30),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                children: [
+                  _buildSectionTitle('تواصل معنا'),
+                  const SizedBox(height: 20),
+                  _buildContactCard(),
+                  const SizedBox(height: 30),
+                  _buildSectionTitle('الأسئلة الشائعة'),
+                  const SizedBox(height: 20),
+                  ...List.generate(
+                    _faqs.length,
+                    (index) => _buildFaqItem(index),
+                  ),
+                  const SizedBox(height: 100), // Bottom space
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -126,8 +122,8 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
               ),
               const SizedBox(width: 12),
               Text(
-                Loc.tr(AppStrings.helpAndSupport),
-style: TextStyles.stylePrimaryBold18(),
+                Loc.tr(context, AppStrings.helpAndSupport),
+                style: TextStyles.stylePrimaryBold18(),
               ),
             ],
           ),
@@ -138,10 +134,7 @@ style: TextStyles.stylePrimaryBold18(),
   }
 
   Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-     style: TextStyles.styleGrey600Medium14(),
-    );
+    return Text(title, style: TextStyles.styleGrey600Medium14());
   }
 
   Widget _buildContactCard() {
@@ -169,7 +162,7 @@ style: TextStyles.stylePrimaryBold18(),
           ),
           Divider(height: 1, color: Colors.grey[100]),
           _buildContactItem(
-            title: Loc.tr(AppStrings.email),
+            title: Loc.tr(context, AppStrings.email),
 
             value: 'support@pharmazol.com',
             icon: Icons.email_outlined,
@@ -210,15 +203,9 @@ style: TextStyles.stylePrimaryBold18(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                   style: TextStyles.styleGrey500Regular12(),
-                  ),
+                  Text(title, style: TextStyles.styleGrey500Regular12()),
                   const SizedBox(height: 4),
-                  Text(
-                    value,
-                  style: TextStyles.stylePrimaryBold15(),
-                  ),
+                  Text(value, style: TextStyles.stylePrimaryBold15()),
                 ],
               ),
             ),
@@ -274,7 +261,7 @@ style: TextStyles.stylePrimaryBold18(),
                   const SizedBox(width: 16),
                   Text(
                     faq['question']!,
-                  style: TextStyles.stylePrimaryBold15(),
+                    style: TextStyles.stylePrimaryBold15(),
                   ),
                   const Spacer(),
                   Icon(
@@ -297,7 +284,7 @@ style: TextStyles.stylePrimaryBold18(),
                 ),
                 child: Text(
                   faq['answer']!,
-                 style: TextStyles.styleGrey600Regular13Height16(),
+                  style: TextStyles.styleGrey600Regular13Height16(),
                 ),
               ),
             ),

@@ -152,4 +152,7 @@ class AppStrings {
   static String emptyCartSubtitle = "emptyCartSubtitle";
   static String browseAsGuest = "browseAsGuest";
   static String searchForMidic = "searchForMidic";
+
+static String noFavoritesYet = "noFavoritesYet";
+static String startAddingFavorites = "startAddingFavorites";
 }

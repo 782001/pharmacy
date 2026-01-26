@@ -64,6 +64,16 @@ abstract class TextStyles {
       color: AppColors.white,
     );
   }
+  static styleArabicBlackBold14() {
+    return GoogleFonts.inter(
+      fontSize: getResponsiveFontSize(
+        sl<NavigatorService>().navigatorKey.currentContext!,
+        fontsize: 14,
+      ),
+      fontWeight: FontKind.getFontWeight(FontWeightKind.bold),
+      color: AppColors.black,
+    );
+  }
 
   static styleEnglishGrey600Medium14() {
     return GoogleFonts.inter(

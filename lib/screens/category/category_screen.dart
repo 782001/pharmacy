@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/core/utils/styles.dart';
@@ -113,77 +112,74 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(80),
-          child: Container(
-            padding: const EdgeInsets.only(
-              top: 40,
-              bottom: 10,
-              left: 20,
-              right: 20,
-            ),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  icon: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.arrow_back_rounded,
-                      size: 18,
-                      color: Color(0xFF003D34),
-                    ),
-                  ),
-                  onPressed: () => Navigator.pop(context),
-                ),
-                Text(
-                  Loc.tr(AppStrings.beautyAndCare),
-                  style: TextStyles.stylePrimaryBold22(),
-                ),
-                const SizedBox(width: 40), // Balance right side
-              ],
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(80),
+        child: Container(
+          padding: const EdgeInsets.only(
+            top: 40,
+            bottom: 10,
+            left: 20,
+            right: 20,
+          ),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(30),
+              bottomRight: Radius.circular(30),
             ),
           ),
-        ),
-        body: SingleChildScrollView(
-          child: Column(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const SizedBox(height: 20),
-              // Flash Sale Banner
-              _buildFlashSaleBanner(),
-              const SizedBox(height: 25),
-              // Categories Horizontal List
-              _buildCategoriesList(),
-              const SizedBox(height: 25),
-              // Timer/Offer Section
-              _buildTimerSection(),
-              const SizedBox(height: 25),
-              // Product Grid
-              _buildProductGrid(),
-              const SizedBox(height: 30),
+              IconButton(
+                icon: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[200],
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 10,
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.arrow_back_rounded,
+                    size: 18,
+                    color: Color(0xFF003D34),
+                  ),
+                ),
+                onPressed: () => Navigator.pop(context),
+              ),
+              Text(
+                  Loc.tr(context, AppStrings.beautyAndCare),
+                style: TextStyles.stylePrimaryBold22(),
+              ),
+              const SizedBox(width: 40), // Balance right side
             ],
           ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            // Flash Sale Banner
+            _buildFlashSaleBanner(),
+            const SizedBox(height: 25),
+            // Categories Horizontal List
+            _buildCategoriesList(),
+            const SizedBox(height: 25),
+            // Timer/Offer Section
+            _buildTimerSection(),
+            const SizedBox(height: 25),
+            // Product Grid
+            _buildProductGrid(),
+            const SizedBox(height: 30),
+          ],
         ),
       ),
     );
@@ -234,7 +230,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   child: Row(
                     children: [
                       Text(
-                        Loc.tr(AppStrings.specialOffer),
+                          Loc.tr(context, AppStrings.specialOffer),
                         style: TextStyles.styleWhiteBold12(),
                       ),
                       const SizedBox(width: 4),
@@ -253,7 +249,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    Loc.tr(AppStrings.discountUpTo),
+                      Loc.tr(context, AppStrings.discountUpTo),
                     style: TextStyles.styleWhiteBold12(),
                   ),
                 ),
@@ -261,12 +257,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
             ),
             const SizedBox(height: 15),
             Text(
-              Loc.tr(AppStrings.beautyWorld),
+                Loc.tr(context, AppStrings.beautyWorld),
               style: TextStyles.styleArefRuqaaWhiteBold28(),
             ),
             const SizedBox(height: 8),
             Text(
-              Loc.tr(AppStrings.beautyDescription),
+                Loc.tr(context, AppStrings.beautyDescription),
               style: TextStyles.styleWhiteOpacity90Regular12(),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -282,7 +278,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    Loc.tr(AppStrings.exploreNow),
+                      Loc.tr(context, AppStrings.exploreNow),
                     style: TextStyles.stylePrimaryBold12(),
                   ),
                   const SizedBox(width: 8),
@@ -418,7 +414,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
           Row(
             children: [
               Text(
-                Loc.tr(AppStrings.offerEndsIn),
+                  Loc.tr(context, AppStrings.offerEndsIn),
                 style: TextStyles.stylePrimaryBold14(),
               ),
               const SizedBox(width: 10),
@@ -466,10 +462,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
           ),
         ),
         const SizedBox(height: 6),
-        Text(
-          label,
-       style: TextStyles.styleGrey500Bold10(),
-        ),
+        Text(label, style: TextStyles.styleGrey500Bold10()),
       ],
     );
   }
@@ -571,7 +564,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           ),
                           child: Text(
                             '-${product['discount']}',
-                        style: TextStyles.styleWhiteBold10(),
+                            style: TextStyles.styleWhiteBold10(),
                           ),
                         ),
                       ),
@@ -658,7 +651,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.right,
-                       style: TextStyles.stylePrimarySemiBold13(),
+                          style: TextStyles.stylePrimarySemiBold13(),
                         ),
                         const SizedBox(height: 6),
                         Row(
@@ -671,12 +664,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             const SizedBox(width: 4),
                             Text(
                               product['rating']!,
-                          style: TextStyles.stylePrimaryBold11(),
+                              style: TextStyles.stylePrimaryBold11(),
                             ),
                             const SizedBox(width: 4),
                             Text(
                               '(${product['reviews']})',
-                          style: TextStyles.styleGrey400Regular10(),
+                              style: TextStyles.styleGrey400Regular10(),
                             ),
                           ],
                         ),
@@ -688,12 +681,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '${product['oldPrice']} ${Loc.tr(AppStrings.currencySar)}',
-                                style: TextStyles.styleGrey400LineThrough11(),
+                                  '${product['oldPrice']} ${ Loc.tr(context, AppStrings.currencySar)}',
+                                  style: TextStyles.styleGrey400LineThrough11(),
                                 ),
                                 Text(
-                                  '${product['price']} ${Loc.tr(AppStrings.currencySar)}',
-                                style: TextStyles.styleTealBold16(),
+                                  '${product['price']} ${ Loc.tr(context, AppStrings.currencySar)}',
+                                  style: TextStyles.styleTealBold16(),
                                 ),
                               ],
                             ),

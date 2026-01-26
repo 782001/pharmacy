@@ -12,67 +12,64 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          elevation: 0,
-          leading: Container(),
-          centerTitle: true,
-          title: Text(
-            Loc.tr(AppStrings.favorites),
-            style: TextStyles.stylePrimaryBold(),
-          ),
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
-          ),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: Container(),
+        centerTitle: true,
+        title: Text(
+            Loc.tr(context, AppStrings.favorites),
+          style: TextStyles.stylePrimaryBold(),
         ),
-        body: Consumer<FavoritesProvider>(
-          builder: (context, favoritesProvider, child) {
-            final favorites = favoritesProvider.favorites;
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
+        ),
+      ),
+      body: Consumer<FavoritesProvider>(
+        builder: (context, favoritesProvider, child) {
+          final favorites = favoritesProvider.favorites;
 
-            if (favorites.isEmpty) {
-              return Center(
-                child: EmptyStateWidget(
-                  icon: Container(
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFFF5252), Color(0xFFFF4081)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(35),
+          if (favorites.isEmpty) {
+            return Center(
+              child: EmptyStateWidget(
+                icon: Container(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFF5252), Color(0xFFFF4081)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                    child: const Icon(
-                      Icons.favorite_border,
-                      color: Colors.white,
-                      size: 50,
-                    ),
+                    borderRadius: BorderRadius.circular(35),
                   ),
-                  title: 'لا توجد مفضلات بعد',
-                  subtitle: 'ابدأ بإضافة المنتجات التي تحبها',
+                  child: const Icon(
+                    Icons.favorite_border,
+                    color: Colors.white,
+                    size: 50,
+                  ),
                 ),
-              );
-            }
-
-            return GridView.builder(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.65,
-                crossAxisSpacing: 15,
-                mainAxisSpacing: 15,
+                title: Loc.tr(context,AppStrings.noFavoritesYet),
+                subtitle: Loc.tr(context,AppStrings.startAddingFavorites),
               ),
-              itemCount: favorites.length,
-              itemBuilder: (context, index) {
-                final product = favorites[index];
-                return _buildFavoriteCard(context, product, favoritesProvider);
-              },
             );
-          },
-        ),
+          }
+
+          return GridView.builder(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 0.65,
+              crossAxisSpacing: 15,
+              mainAxisSpacing: 15,
+            ),
+            itemCount: favorites.length,
+            itemBuilder: (context, index) {
+              final product = favorites[index];
+              return _buildFavoriteCard(context, product, favoritesProvider);
+            },
+          );
+        },
       ),
     );
   }
@@ -200,7 +197,7 @@ class FavoritesScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    '${product['price']}  ${Loc.tr(AppStrings.currencySar)}',
+                    '${product['price']}  ${ Loc.tr(context, AppStrings.currencySar)}',
                     style: TextStyles.styleMintGreenBold18(),
                   ),
                 ],

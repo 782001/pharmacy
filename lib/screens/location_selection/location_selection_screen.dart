@@ -178,7 +178,9 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                   children: [
                     const SizedBox(height: 20),
                     // Section 1: Automatic Selection
-                    _buildSectionHeader(Loc.tr(AppStrings.autoSelection)),
+                    _buildSectionHeader(
+                      Loc.tr(context, AppStrings.autoSelection),
+                    ),
                     const SizedBox(height: 12),
                     _buildAutoSelectionCard(),
 
@@ -188,7 +190,9 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                     const SizedBox(height: 30),
 
                     // Section 2: Manual Input
-                    _buildSectionHeader(Loc.tr(AppStrings.manualInput)),
+                    _buildSectionHeader(
+                      Loc.tr(context, AppStrings.manualInput),
+                    ),
                     const SizedBox(height: 12),
                     _buildManualInputCard(),
 
@@ -227,7 +231,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         children: [
           const SizedBox(width: 45), // Placeholder for symmetry
           Text(
-            Loc.tr(AppStrings.selectLocation),
+            Loc.tr(context, AppStrings.selectLocation),
             style: TextStyles.styleTealDarkBold20(),
           ),
           GestureDetector(
@@ -297,7 +301,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               const Icon(Icons.near_me_outlined, color: Colors.white),
               const SizedBox(width: 12),
               Text(
-                Loc.tr(AppStrings.selectLocation),
+                Loc.tr(context, AppStrings.selectLocation),
                 style: TextStyles.styleWhiteBold16(),
               ),
             ],
@@ -314,7 +318,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-            Loc.tr(AppStrings.or),
+            Loc.tr(context, AppStrings.or),
             style: TextStyles.styleGrey600Regular13(),
           ),
         ),
@@ -361,7 +365,12 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               const Icon(Icons.location_on_outlined, color: Color(0xFF00AD98)),
               const SizedBox(width: 12),
               Text(
-                fullLocation ?? Loc.tr(AppStrings.enterLocationManually),
+                fullLocation ??
+                    Loc.tr(
+                      context,
+                    
+                      AppStrings.enterLocationManually,
+                    ),
                 style: fullLocation == null
                     ? TextStyles.styleGrey300Regular14()
                     : TextStyles.styleTealDarkRegular14(),
@@ -397,7 +406,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               children: [
                 TextSpan(text: ' *', style: TextStyles.styleRedRegular14()),
                 TextSpan(
-                  text: Loc.tr(AppStrings.phoneNumber),
+                  text: Loc.tr(context, AppStrings.phoneNumber),
                   style: TextStyles.styleTealDarkSemiBold14(),
                 ),
               ],
@@ -465,7 +474,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         ),
         child: Center(
           child: Text(
-            Loc.tr(AppStrings.saveLocation),
+            Loc.tr(context, AppStrings.saveLocation),
             style: TextStyles.styleWhiteBold18(),
           ),
         ),
@@ -492,7 +501,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text(
-            Loc.tr(AppStrings.enableLocationWarning),
+            Loc.tr(context, AppStrings.enableLocationWarning),
             style: TextStyles.styleTealDarkSemiBold14(),
           ),
           const SizedBox(width: 12),

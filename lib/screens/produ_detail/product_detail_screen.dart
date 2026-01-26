@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/core/utils/styles.dart';
@@ -189,7 +188,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       children: [
         Text(
           _currentTitle,
-        style: TextStyles.stylePrimaryBold22(),
+          style: TextStyles.stylePrimaryBold22(),
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 8),
@@ -198,12 +197,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           children: [
             Text(
               _currentPrice.toStringAsFixed(2),
-             style: TextStyles.styleMintGreenBold32(),
+              style: TextStyles.styleMintGreenBold32(),
             ),
             const SizedBox(width: 8),
             Text(
-              Loc.tr(AppStrings.currencySar),
-             style: TextStyles.styleMintGreenBold24(),
+              Loc.tr(context, AppStrings.currencySar),
+              style: TextStyles.styleMintGreenBold24(),
             ),
           ],
         ),
@@ -212,8 +211,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Text(
-              Loc.tr(AppStrings.reviewsCount),
-           style: TextStyles.stylePrimarySemiBold14(),
+              Loc.tr(context, AppStrings.reviewsCount),
+              style: TextStyles.stylePrimarySemiBold14(),
             ),
             const SizedBox(width: 12),
             const Icon(Icons.star, color: Color(0xFF00AD98), size: 20),
@@ -238,7 +237,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         children: [
           Text(
             'Experience deeply nourished and radiant skin with our luxurious moisturizing cream. Enriched with natural botanical extracts and hyaluronic acid, this cream provides intense hydration while improving skin texture and tone.',
-           style: TextStyles.styleGrey800Regular15(),
+            style: TextStyles.styleGrey800Regular15(),
             textAlign: TextAlign.center,
           ),
         ],
@@ -275,14 +274,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  Loc.tr(AppStrings.productUnavailable),
-                style: TextStyles.styleRedBold18(),
+                  Loc.tr(context, AppStrings.productUnavailable),
+                  style: TextStyles.styleRedBold18(),
                   textAlign: TextAlign.right,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  Loc.tr(AppStrings.requestAvailability),
-                 style: TextStyles.styleRed70Regular12(),
+                  Loc.tr(context, AppStrings.requestAvailability),
+                  style: TextStyles.styleRed70Regular12(),
                   textAlign: TextAlign.right,
                 ),
               ],
@@ -311,8 +310,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start, // RTL Start = Right
         children: [
           Text(
-            Loc.tr(AppStrings.quantity),
-           style: TextStyles.stylePrimaryBold16(),
+            Loc.tr(context, AppStrings.quantity),
+            style: TextStyles.stylePrimaryBold16(),
           ),
           const SizedBox(height: 10),
           Row(
@@ -325,8 +324,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     CrossAxisAlignment.start, // RTL Start = Right
                 children: [
                   Text(
-                    Loc.tr(AppStrings.total),
-                   style: TextStyles.styleGrey600Regular14(),
+                    Loc.tr(context, AppStrings.total),
+                    style: TextStyles.styleGrey600Regular14(),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -336,12 +335,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     children: [
                       Text(
                         (_currentPrice * _quantity).toStringAsFixed(2),
-                      style: TextStyles.stylePrimaryBold28(),
+                        style: TextStyles.stylePrimaryBold28(),
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        Loc.tr(AppStrings.currencySar),
-                       style: TextStyles.stylePrimaryBold18(),
+                        Loc.tr(context, AppStrings.currencySar),
+                        style: TextStyles.stylePrimaryBold18(),
                       ),
                     ],
                   ),
@@ -367,7 +366,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     const SizedBox(width: 16),
                     Text(
                       '$_quantity',
-                     style: TextStyles.stylePrimarySemiBold24(),
+                      style: TextStyles.stylePrimarySemiBold24(),
                     ),
                     const SizedBox(width: 16),
                     _buildQtyBtn(Icons.remove, () {
@@ -440,8 +439,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            Loc.tr(AppStrings.reviews),
-          style: TextStyles.stylePrimaryBold20(),
+            Loc.tr(context, AppStrings.reviews),
+            style: TextStyles.stylePrimaryBold20(),
             textAlign: TextAlign.right,
           ),
           const SizedBox(height: 24),
@@ -455,18 +454,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               children: [
                 Expanded(
                   child: Text(
-                    Loc.tr(AppStrings.ratingInfo),
-                   style: TextStyles.styleGrey800Regular13(),
+                    Loc.tr(context, AppStrings.ratingInfo),
+                    style: TextStyles.styleGrey800Regular13(),
                     textAlign: TextAlign.right,
                   ),
                 ),
                 const SizedBox(width: 25),
                 Column(
                   children: [
-                    Text(
-                      '4.7',
-                   style: TextStyles.stylePrimaryBold35(),
-                    ),
+                    Text('4.7', style: TextStyles.stylePrimaryBold35()),
                     Row(
                       children: [
                         ...List.generate(5, (index) {
@@ -480,8 +476,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      Loc.tr(AppStrings.reviewsCount),
-                     style: TextStyles.styleGrey400Regular12(),
+                      Loc.tr(context, AppStrings.reviewsCount),
+                      style: TextStyles.styleGrey400Regular12(),
                     ),
                   ],
                 ),
@@ -517,7 +513,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
             child: Center(
               child: Text(
-                Loc.tr(AppStrings.rateAfterPurchase),
+                Loc.tr(context, AppStrings.rateAfterPurchase),
                 style: TextStyles.stylePrimarySemiBold14(),
               ),
             ),
@@ -545,17 +541,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                date,
-                style: TextStyles.styleGrey400Regular13(),
-              ),
+              Text(date, style: TextStyles.styleGrey400Regular13()),
               Row(
                 children: [
-                  Text(
-                    name,
-                    style: TextStyles.stylePrimaryBold15(),
-                  
-                  ),
+                  Text(name, style: TextStyles.stylePrimaryBold15()),
                   const SizedBox(width: 15),
                   CircleAvatar(
                     radius: 28,
@@ -584,7 +573,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           const SizedBox(height: 16),
           Text(
             comment,
-          style: TextStyles.stylegrey600Tight15(),
+            style: TextStyles.stylegrey600Tight15(),
             textAlign: TextAlign.right,
           ),
         ],
@@ -599,12 +588,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              Loc.tr(AppStrings.viewAll),
+              Loc.tr(context, AppStrings.viewAll),
               style: TextStyles.styleAccentGreenSimeBold15(),
             ),
             Text(
-              Loc.tr(AppStrings.youMayLike),
-             style: TextStyles.stylePrimaryBold20(),
+              Loc.tr(context, AppStrings.youMayLike),
+              style: TextStyles.stylePrimaryBold20(),
               textAlign: TextAlign.right,
             ),
           ],
@@ -719,7 +708,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             const SizedBox(height: 16),
             Text(
               title,
-             style: TextStyles.stylePrimaryBold15(),
+              style: TextStyles.stylePrimaryBold15(),
               textAlign: TextAlign.right,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -730,23 +719,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               children: [
                 Row(
                   children: [
-                    Text(
-                      price,
-                     style: TextStyles.styleAccentGreenSemiBold18(),
-                    ),
+                    Text(price, style: TextStyles.styleAccentGreenSemiBold18()),
                     const SizedBox(width: 4),
                     Text(
-                      Loc.tr(AppStrings.currencySar),
-                   style: TextStyles.styleAccentGreenBold13(),
+                      Loc.tr(context, AppStrings.currencySar),
+                      style: TextStyles.styleAccentGreenBold13(),
                     ),
                   ],
                 ),
                 Row(
                   children: [
-                    Text(
-                      rating,
-                     style: TextStyles.styleGrey600Bold14(),
-                    ),
+                    Text(rating, style: TextStyles.styleGrey600Bold14()),
                     const SizedBox(width: 6),
                     const Icon(Icons.star, color: Color(0xFF01C9AF), size: 18),
                   ],
@@ -798,18 +781,18 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   );
                   showCustomSnackBar(
                     context: context,
-                    message: Loc.tr(AppStrings.addedToCart),
+                    message: Loc.tr(context, AppStrings.addedToCart),
                   );
                 },
                 child: Text(
-                  Loc.tr(AppStrings.addToCart),
-                 style: TextStyles.styleWhiteBold18(),
+                  Loc.tr(context, AppStrings.addToCart),
+                  style: TextStyles.styleWhiteBold18(),
                 ),
               ),
             ] else ...[
               Text(
-                Loc.tr(AppStrings.notifyWhenAvailable),
-               style: TextStyles.styleWhiteBold18(),
+                Loc.tr(context, AppStrings.notifyWhenAvailable),
+                style: TextStyles.styleWhiteBold18(),
               ),
               const SizedBox(width: 12),
               const Icon(

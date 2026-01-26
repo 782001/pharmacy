@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/core/utils/styles.dart';
@@ -24,69 +23,70 @@ class _NotificationSettingsScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        body: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 20),
-              _buildHeader(context),
-              const SizedBox(height: 30),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
-                    children: [
-                      Text(
-                                     Loc.tr(AppStrings.notificationPreferences),
-                        style: TextStyles.styleGrey600Regular16(),
-                        textAlign: TextAlign.center,
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            _buildHeader(context),
+            const SizedBox(height: 30),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  children: [
+                    Text(
+                      Loc.tr(
+                        context,
+                       
+                        AppStrings.notificationPreferences,
                       ),
-                      const SizedBox(height: 30),
-                      _buildNotificationItem(
-                        id: 'orders',
-                        title: 'إشعارات الطلبات',
-                        subtitle: 'تحديثات حالة الطلب والتأكيدات',
-                        icon: Icons.shopping_cart_outlined,
-                        iconBgColor: const Color(0xFFE0F2F1),
-                      ),
-                      _buildNotificationItem(
-                        id: 'offers',
-                        title: 'العروض والخصومات',
-                        subtitle: 'أحدث العروض والكوبونات الحصرية',
-                        icon: Icons.local_offer_outlined,
-                        iconBgColor: const Color(0xFFE0F7FA),
-                      ),
-                      _buildNotificationItem(
-                        id: 'availability',
-                        title: 'تنبيهات التوفر',
-                        subtitle: 'عندما تتوفر المنتجات المطلوبة',
-                        icon: Icons.notifications_none,
-                        iconBgColor: const Color(0xFFF1F8E9),
-                      ),
-                      _buildNotificationItem(
-                        id: 'delivery',
-                        title: 'تحديثات التوصيل',
-                        subtitle: 'تتبع شحنتك خطوة بخطوة',
-                        icon: Icons.local_shipping_outlined,
-                        iconBgColor: const Color(0xFFE0F2F1),
-                      ),
-                      _buildNotificationItem(
-                        id: 'newProducts',
-                        title: 'منتجات جديدة',
-                        subtitle: 'إشعارات عن المنتجات الجديدة في الصيدلية',
-                        icon: Icons.inventory_2_outlined,
-                        iconBgColor: const Color(0xFFE8F5E9),
-                        isLast: true,
-                      ),
-                    ],
-                  ),
+                      style: TextStyles.styleGrey600Regular16(),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 30),
+                    _buildNotificationItem(
+                      id: 'orders',
+                      title: 'إشعارات الطلبات',
+                      subtitle: 'تحديثات حالة الطلب والتأكيدات',
+                      icon: Icons.shopping_cart_outlined,
+                      iconBgColor: const Color(0xFFE0F2F1),
+                    ),
+                    _buildNotificationItem(
+                      id: 'offers',
+                      title: 'العروض والخصومات',
+                      subtitle: 'أحدث العروض والكوبونات الحصرية',
+                      icon: Icons.local_offer_outlined,
+                      iconBgColor: const Color(0xFFE0F7FA),
+                    ),
+                    _buildNotificationItem(
+                      id: 'availability',
+                      title: 'تنبيهات التوفر',
+                      subtitle: 'عندما تتوفر المنتجات المطلوبة',
+                      icon: Icons.notifications_none,
+                      iconBgColor: const Color(0xFFF1F8E9),
+                    ),
+                    _buildNotificationItem(
+                      id: 'delivery',
+                      title: 'تحديثات التوصيل',
+                      subtitle: 'تتبع شحنتك خطوة بخطوة',
+                      icon: Icons.local_shipping_outlined,
+                      iconBgColor: const Color(0xFFE0F2F1),
+                    ),
+                    _buildNotificationItem(
+                      id: 'newProducts',
+                      title: 'منتجات جديدة',
+                      subtitle: 'إشعارات عن المنتجات الجديدة في الصيدلية',
+                      icon: Icons.inventory_2_outlined,
+                      iconBgColor: const Color(0xFFE8F5E9),
+                      isLast: true,
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -121,8 +121,8 @@ class _NotificationSettingsScreenState
             ),
           ),
           Text(
-            Loc.tr(AppStrings.notificationSettings),
-  style: TextStyles.stylePrimaryBold18(),
+            Loc.tr(context, AppStrings.notificationSettings),
+            style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(width: 45), // Balance the back button
         ],
@@ -168,14 +168,11 @@ class _NotificationSettingsScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                 style: TextStyles.stylePrimaryBold15(),
-                ),
+                Text(title, style: TextStyles.stylePrimaryBold15()),
                 const SizedBox(height: 6),
                 Text(
                   subtitle,
-                 style: TextStyles.styleGrey600Regular12Height14(),
+                  style: TextStyles.styleGrey600Regular12Height14(),
                 ),
               ],
             ),

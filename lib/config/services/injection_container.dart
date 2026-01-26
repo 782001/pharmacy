@@ -117,14 +117,20 @@ import 'package:pharmacy/app_features/wishlist/presentation/controller/wishlist_
 import 'package:pharmacy/config/services/navigator_service.dart';
 import 'package:pharmacy/core/network/dio_factory.dart';
 import 'package:pharmacy/core/storage/cashhelper.dart';
+import 'package:pharmacy/screens/main/cubit/app_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
 
 Future<void> init() async {
+  // app
+  /// -----appCubit------
+  sl.registerLazySingleton<AppCubit>(
+    () => AppCubit(),
+  );
   // localization
   /// -----localizationCubit------
-  sl.registerFactory<LocaleCubit>(
+  sl.registerLazySingleton<LocaleCubit>(
     () => LocaleCubit(getSavedLangUseCase: sl(), changeLangUseCase: sl()),
   );
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pharmacy/config/services/translation_helper.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/core/utils/styles.dart';
@@ -10,84 +9,80 @@ class PrivacySecurityScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        body: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 20),
-              _buildHeader(context),
-              const SizedBox(height: 30),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  children: [
-                    _buildPrivacyItem(
-                      title: 'تغيير البريد الإلكتروني',
-                      subtitle:
-                          'قم بتحديث عنوان بريدك الإلكتروني المرتبط بحسابك',
-                      icon: Icons.email_outlined,
-                      iconBgColor: const Color(0xFFE3F2FD),
-                      isIconShow: true,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const ChangeEmailScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                    _buildPrivacyItem(
-                      title: 'سياسة الخصوصية',
-                      subtitle:
-                          'نحن في Pharmazol نلتزم بحماية خصوصيتك وبياناتك الشخصية وفقاً لأعلى معايير الأمان.',
-                      icon: Icons.shield_outlined,
-                      iconBgColor: const Color(0xFFF1F8E9),
-                    ),
-                    _buildPrivacyItem(
-                      title: 'استخدام البيانات',
-                      subtitle:
-                          'نستخدم بياناتك فقط لتحسين تجربتك وتقديم خدمات صيدلية موثوقة.',
-                      icon: Icons.analytics_outlined,
-                      iconBgColor: const Color(0xFFE0F7FA),
-                    ),
-                    _buildPrivacyItem(
-                      title: 'حماية الحساب',
-                      subtitle: 'حسابك محمي بتشفير متقدم ومصادقة آمنة.',
-                      icon: Icons.lock_outline,
-                      iconBgColor: const Color(0xFFE8EAF6),
-                    ),
-                    _buildPrivacyItem(
-                      title: 'معالجة البيانات',
-                      subtitle:
-                          'جميع بياناتك مشفرة ومحفوظة بأمان ولا يتم مشاركتها مع جهات خارجية.',
-                      icon: Icons.visibility_outlined,
-                      iconBgColor: const Color(0xFFE0F2F1),
-                    ),
-                    _buildPrivacyItem(
-                      title: 'نصائح الأمان',
-                      subtitle:
-                          'استخدم كلمة مرور قوية وفعل المصادقة الثنائية لحماية أفضل.',
-                      icon: Icons.vpn_key_outlined,
-                      iconBgColor: const Color(0xFFFFF3E0),
-                    ),
-                    _buildPrivacyItem(
-                      title: 'خصوصية البيانات الطبية',
-                      subtitle:
-                          'بياناتك الصحية محمية بموجب قوانين الخصوصية الطبية ولا يمكن الوصول إليها إلا بإذنك.',
-                      icon: Icons.info_outline,
-                      iconBgColor: const Color(0xFFFFEBEE),
-                      isLast: true,
-                    ),
-                    const SizedBox(height: 100), // Bottom space
-                  ],
-                ),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            _buildHeader(context),
+            const SizedBox(height: 30),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                children: [
+                  _buildPrivacyItem(
+                    title: 'تغيير البريد الإلكتروني',
+                    subtitle: 'قم بتحديث عنوان بريدك الإلكتروني المرتبط بحسابك',
+                    icon: Icons.email_outlined,
+                    iconBgColor: const Color(0xFFE3F2FD),
+                    isIconShow: true,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ChangeEmailScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  _buildPrivacyItem(
+                    title: 'سياسة الخصوصية',
+                    subtitle:
+                        'نحن في Pharmazol نلتزم بحماية خصوصيتك وبياناتك الشخصية وفقاً لأعلى معايير الأمان.',
+                    icon: Icons.shield_outlined,
+                    iconBgColor: const Color(0xFFF1F8E9),
+                  ),
+                  _buildPrivacyItem(
+                    title: 'استخدام البيانات',
+                    subtitle:
+                        'نستخدم بياناتك فقط لتحسين تجربتك وتقديم خدمات صيدلية موثوقة.',
+                    icon: Icons.analytics_outlined,
+                    iconBgColor: const Color(0xFFE0F7FA),
+                  ),
+                  _buildPrivacyItem(
+                    title: 'حماية الحساب',
+                    subtitle: 'حسابك محمي بتشفير متقدم ومصادقة آمنة.',
+                    icon: Icons.lock_outline,
+                    iconBgColor: const Color(0xFFE8EAF6),
+                  ),
+                  _buildPrivacyItem(
+                    title: 'معالجة البيانات',
+                    subtitle:
+                        'جميع بياناتك مشفرة ومحفوظة بأمان ولا يتم مشاركتها مع جهات خارجية.',
+                    icon: Icons.visibility_outlined,
+                    iconBgColor: const Color(0xFFE0F2F1),
+                  ),
+                  _buildPrivacyItem(
+                    title: 'نصائح الأمان',
+                    subtitle:
+                        'استخدم كلمة مرور قوية وفعل المصادقة الثنائية لحماية أفضل.',
+                    icon: Icons.vpn_key_outlined,
+                    iconBgColor: const Color(0xFFFFF3E0),
+                  ),
+                  _buildPrivacyItem(
+                    title: 'خصوصية البيانات الطبية',
+                    subtitle:
+                        'بياناتك الصحية محمية بموجب قوانين الخصوصية الطبية ولا يمكن الوصول إليها إلا بإذنك.',
+                    icon: Icons.info_outline,
+                    iconBgColor: const Color(0xFFFFEBEE),
+                    isLast: true,
+                  ),
+                  const SizedBox(height: 100), // Bottom space
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -122,8 +117,8 @@ class PrivacySecurityScreen extends StatelessWidget {
             ),
           ),
           Text(
-            Loc.tr(AppStrings.privacyAndSecurity),
-           style: TextStyles.stylePrimaryBold18(),
+            Loc.tr(context, AppStrings.privacyAndSecurity),
+            style: TextStyles.stylePrimaryBold18(),
           ),
           const SizedBox(width: 45), // Balance the back button
         ],
@@ -172,14 +167,11 @@ class PrivacySecurityScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-              style: TextStyles.stylePrimaryBold15(),
-                  ),
+                  Text(title, style: TextStyles.stylePrimaryBold15()),
                   const SizedBox(height: 6),
                   Text(
                     subtitle,
-                 style: TextStyles.styleGrey600Regular12Height14(),
+                    style: TextStyles.styleGrey600Regular12Height14(),
                   ),
                 ],
               ),

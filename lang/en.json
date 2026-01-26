@@ -102,6 +102,9 @@
   "enterNewEmail": "Enter new email address"
 ,  "searchForMidic": "Search for medicine",
 
+  "noFavoritesYet": "No favorites yet",
+  "startAddingFavorites": "Start adding products you love",
+
   "reviewsCount": "reviews",
   "productUnavailable": "Product currently unavailable",
   "requestAvailability": "You can request a notification when available",

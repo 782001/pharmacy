@@ -150,7 +150,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            Loc.tr(AppStrings.ordersHistory),
+            Loc.tr(context, AppStrings.ordersHistory),
             style: TextStyles.styleTealDarkBold20(),
           ),
           // Container(
@@ -352,7 +352,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        '${Loc.tr(AppStrings.quantity)} ${item['quantity']}',
+                        '${Loc.tr(context, AppStrings.quantity)} ${item['quantity']}',
                         style: TextStyles.styleGrey500Regular12(),
                         textAlign: TextAlign.right,
                       ),
@@ -400,7 +400,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
-                                  Loc.tr(AppStrings.reorder),
+                                  Loc.tr(
+                                    context,
+                                  
+                                    AppStrings.reorder,
+                                  ),
                                   style: TextStyles.styleMintGreenBold11(),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -453,7 +457,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
-                                  Loc.tr(AppStrings.viewDetails),
+                                  Loc.tr(
+                                    context,
+                                
+                                    AppStrings.viewDetails,
+                                  ),
                                   style: TextStyles.styleWhiteBold11(),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -472,14 +480,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    Loc.tr(AppStrings.total),
+                    Loc.tr(context, AppStrings.total),
                     style: TextStyles.styleGrey500Regular10(),
                   ),
                   const SizedBox(height: 4),
                   Row(
                     children: [
                       Text(
-                        Loc.tr(AppStrings.currencySar),
+                        Loc.tr(
+                          context,
+                       
+                          AppStrings.currencySar,
+                        ),
                         style: TextStyles.styleMintGreenBold11(),
                       ),
                       const SizedBox(width: 4),
@@ -501,7 +513,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
   void _showReorderSnackbar(BuildContext context) {
     showCustomSnackBar(
       context: context,
-      message: Loc.tr(AppStrings.addedToCart),
+      message: Loc.tr(context, AppStrings.addedToCart),
     );
   }
 
@@ -525,12 +537,12 @@ class _OrdersScreenState extends State<OrdersScreen> {
           ),
           const SizedBox(height: 30),
           Text(
-            Loc.tr(AppStrings.noOrders),
+            Loc.tr(context, AppStrings.noOrders),
             style: TextStyles.styleTealDarkBold20(),
           ),
           const SizedBox(height: 10),
           Text(
-            Loc.tr(AppStrings.ordersHint),
+            Loc.tr(context, AppStrings.ordersHint),
             style: TextStyles.styleGrey600Regular14(),
           ),
         ],

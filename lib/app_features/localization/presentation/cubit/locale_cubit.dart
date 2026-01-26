@@ -1,10 +1,10 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pharmacy/app_features/localization/domain/usecases/change_lang.dart';
 import 'package:pharmacy/app_features/localization/domain/usecases/get_saved_lang.dart';
 import 'package:pharmacy/core/base_usecase/base_usecase.dart';
 import 'package:pharmacy/core/utils/app_strings.dart';
-import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'locale_state.dart';
 

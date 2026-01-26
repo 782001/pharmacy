@@ -96,32 +96,29 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFB),
-        body: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 20),
-              _buildHeader(context),
-              const SizedBox(height: 30),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  children: [
-                    _buildSectionTitle('كيفية استخدام التطبيق'),
-                    const SizedBox(height: 20),
-                    ...List.generate(
-                      _guides.length,
-                      (index) => _buildGuideItem(index),
-                    ),
-                    const SizedBox(height: 100), // Bottom space
-                  ],
-                ),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            _buildHeader(context),
+            const SizedBox(height: 30),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                children: [
+                  _buildSectionTitle('كيفية استخدام التطبيق'),
+                  const SizedBox(height: 20),
+                  ...List.generate(
+                    _guides.length,
+                    (index) => _buildGuideItem(index),
+                  ),
+                  const SizedBox(height: 100), // Bottom space
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -173,7 +170,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
               ),
               const SizedBox(width: 12),
               Text(
-                Loc.tr(AppStrings.userGuide),
+                Loc.tr(context, AppStrings.userGuide),
 
                 style: TextStyles.stylePrimaryBold18(),
               ),
