@@ -37,47 +37,58 @@ class _NotificationSettingsScreenState
                 child: Column(
                   children: [
                     Text(
-                      Loc.tr(
-                        context,
-                       
-                        AppStrings.notificationPreferences,
-                      ),
+                      Loc.tr(context, AppStrings.notificationPreferences),
                       style: TextStyles.styleGrey600Regular16(),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 30),
                     _buildNotificationItem(
                       id: 'orders',
-                      title: 'إشعارات الطلبات',
-                      subtitle: 'تحديثات حالة الطلب والتأكيدات',
+                      title: Loc.tr(
+                        context,
+                        AppStrings.orderNotificationsTitle,
+                      ),
+                      subtitle: Loc.tr(
+                        context,
+                        AppStrings.orderNotificationsSubtitle,
+                      ),
                       icon: Icons.shopping_cart_outlined,
                       iconBgColor: const Color(0xFFE0F2F1),
                     ),
                     _buildNotificationItem(
                       id: 'offers',
-                      title: 'العروض والخصومات',
-                      subtitle: 'أحدث العروض والكوبونات الحصرية',
+                      title: Loc.tr(context, AppStrings.offersTitle),
+                      subtitle: Loc.tr(context, AppStrings.offersSubtitle),
                       icon: Icons.local_offer_outlined,
                       iconBgColor: const Color(0xFFE0F7FA),
                     ),
                     _buildNotificationItem(
                       id: 'availability',
-                      title: 'تنبيهات التوفر',
-                      subtitle: 'عندما تتوفر المنتجات المطلوبة',
+                      title: Loc.tr(
+                        context,
+                        AppStrings.availabilityAlertsTitle,
+                      ),
+                      subtitle: Loc.tr(
+                        context,
+                        AppStrings.availabilityAlertsSubtitle,
+                      ),
                       icon: Icons.notifications_none,
                       iconBgColor: const Color(0xFFF1F8E9),
                     ),
                     _buildNotificationItem(
                       id: 'delivery',
-                      title: 'تحديثات التوصيل',
-                      subtitle: 'تتبع شحنتك خطوة بخطوة',
+                      title: Loc.tr(context, AppStrings.deliveryUpdatesTitle),
+                      subtitle: Loc.tr(
+                        context,
+                        AppStrings.deliveryUpdatesSubtitle,
+                      ),
                       icon: Icons.local_shipping_outlined,
                       iconBgColor: const Color(0xFFE0F2F1),
                     ),
                     _buildNotificationItem(
                       id: 'newProducts',
-                      title: 'منتجات جديدة',
-                      subtitle: 'إشعارات عن المنتجات الجديدة في الصيدلية',
+                      title: Loc.tr(context, AppStrings.newProductsTitle),
+                      subtitle: Loc.tr(context, AppStrings.newProductsSubtitle),
                       icon: Icons.inventory_2_outlined,
                       iconBgColor: const Color(0xFFE8F5E9),
                       isLast: true,
@@ -114,7 +125,7 @@ class _NotificationSettingsScreenState
                 ],
               ),
               child: const Icon(
-                Icons.chevron_right, // Correct for back in RTL
+                Icons.chevron_left, // Correct for back in RTL
                 color: Color(0xFF003D34),
                 size: 24,
               ),

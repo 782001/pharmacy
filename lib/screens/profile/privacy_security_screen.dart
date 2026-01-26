@@ -110,7 +110,7 @@ class PrivacySecurityScreen extends StatelessWidget {
                 ],
               ),
               child: const Icon(
-                Icons.chevron_left,
+                Icons.chevron_right,
                 color: Color(0xFF003D34),
                 size: 24,
               ),

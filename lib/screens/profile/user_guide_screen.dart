@@ -146,7 +146,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
                 ],
               ),
               child: const Icon(
-                Icons.chevron_left,
+                Icons.chevron_right,
                 color: Color(0xFF003D34),
                 size: 24,
               ),
@@ -248,7 +248,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
                   ),
                   const SizedBox(width: 12),
                   Icon(
-                    isExpanded ? Icons.expand_less : Icons.chevron_left,
+                    isExpanded ? Icons.expand_less : Icons.chevron_right,
                     color: Colors.grey[400],
                   ),
                 ],

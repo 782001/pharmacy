@@ -101,7 +101,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                   ),
                 ],
               ),
-              child: const Icon(Icons.chevron_left, size: 24),
+              child: const Icon(Icons.chevron_right, size: 24),
             ),
           ),
           Row(

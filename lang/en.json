@@ -102,6 +102,21 @@
   "enterNewEmail": "Enter new email address"
 ,  "searchForMidic": "Search for medicine",
 
+  "orderNotificationsTitle": "Order Notifications",
+  "orderNotificationsSubtitle": "Updates on order status and confirmations",
+
+  "offersTitle": "Offers & Discounts",
+  "offersSubtitle": "Latest exclusive offers and coupons",
+
+  "availabilityAlertsTitle": "Availability Alerts",
+  "availabilityAlertsSubtitle": "When requested products become available",
+
+  "deliveryUpdatesTitle": "Delivery Updates",
+  "deliveryUpdatesSubtitle": "Track your shipment step by step",
+
+  "newProductsTitle": "New Products",
+  "newProductsSubtitle": "Notifications about new products in the pharmacy"
+,
   "noFavoritesYet": "No favorites yet",
   "startAddingFavorites": "Start adding products you love",
 

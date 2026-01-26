@@ -2,7 +2,7 @@ class ApiConstance {
   static String userToken = '';
   static bool? lanSelected;
 
-  static const String baseUrl = 'https://pharmacy.oncallwork.com/api/';
+  static const String baseUrl = 'https://pharmazool-api.onrender.com/api/v1';
   static const int connectTimeout = 30;
   static const int receiveTimeout = 30;
 

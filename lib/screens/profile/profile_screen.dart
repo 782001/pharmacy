@@ -186,11 +186,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           // Privacy & Security
           _buildSettingItem(
             icon: Icons.lock_outline,
-            title: Loc.tr(
-              context,
-        
-              AppStrings.privacyAndSecurity,
-            ),
+            title: Loc.tr(context, AppStrings.privacyAndSecurity),
             onTap: () {
               Navigator.push(
                 context,

@@ -66,7 +66,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
                 ],
               ),
               child: const Icon(
-                Icons.chevron_left, // Matching user's style in Privacy Screen
+                Icons.chevron_right, // Matching user's style in Privacy Screen
                 color: Color(0xFF003D34),
                 size: 24,
               ),
@@ -207,11 +207,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
               const Icon(Icons.error_outline, size: 16, color: Colors.grey),
               const SizedBox(width: 8),
               Text(
-                Loc.tr(
-                  context,
-                  
-                  AppStrings.verificationCodeInfo,
-                ),
+                Loc.tr(context, AppStrings.verificationCodeInfo),
                 style: TextStyles.styleGrey600Regular11(),
               ),
             ],

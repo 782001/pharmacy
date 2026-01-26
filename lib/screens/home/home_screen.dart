@@ -1535,14 +1535,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     title,
                     style: TextStyles.styleTealDarkSemiBold14Tight(),
-                    textDirection: TextDirection.rtl,
                     textAlign: TextAlign.right,
                   ),
                   const SizedBox(height: 6),
                   Text(
                     time,
                     style: TextStyles.styleGrey500Medium11(),
-                    textDirection: TextDirection.rtl,
                     textAlign: TextAlign.right,
                   ),
                 ],

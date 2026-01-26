@@ -153,6 +153,20 @@ class AppStrings {
   static String browseAsGuest = "browseAsGuest";
   static String searchForMidic = "searchForMidic";
 
-static String noFavoritesYet = "noFavoritesYet";
-static String startAddingFavorites = "startAddingFavorites";
+  static String noFavoritesYet = "noFavoritesYet";
+  static String startAddingFavorites = "startAddingFavorites";
+  static String orderNotificationsTitle = "orderNotificationsTitle";
+  static String orderNotificationsSubtitle = "orderNotificationsSubtitle";
+
+  static String offersTitle = "offersTitle";
+  static String offersSubtitle = "offersSubtitle";
+
+  static String availabilityAlertsTitle = "availabilityAlertsTitle";
+  static String availabilityAlertsSubtitle = "availabilityAlertsSubtitle";
+
+  static String deliveryUpdatesTitle = "deliveryUpdatesTitle";
+  static String deliveryUpdatesSubtitle = "deliveryUpdatesSubtitle";
+
+  static String newProductsTitle = "newProductsTitle";
+  static String newProductsSubtitle = "newProductsSubtitle";
 }

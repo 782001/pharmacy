@@ -108,6 +108,21 @@
   "noFavoritesYet": "لا توجد مفضلات بعد",
   "startAddingFavorites": "ابدأ بإضافة المنتجات التي تحبها"
 ,
+  "orderNotificationsTitle": "إشعارات الطلبات",
+  "orderNotificationsSubtitle": "تحديثات حالة الطلب والتأكيدات",
+
+  "offersTitle": "العروض والخصومات",
+  "offersSubtitle": "أحدث العروض والكوبونات الحصرية",
+
+  "availabilityAlertsTitle": "تنبيهات التوفر",
+  "availabilityAlertsSubtitle": "عندما تتوفر المنتجات المطلوبة",
+
+  "deliveryUpdatesTitle": "تحديثات التوصيل",
+  "deliveryUpdatesSubtitle": "تتبع شحنتك خطوة بخطوة",
+
+  "newProductsTitle": "منتجات جديدة",
+  "newProductsSubtitle": "إشعارات عن المنتجات الجديدة في الصيدلية"
+,
   "reviewsCount": " تقييم",
   "productUnavailable": "المنتج غير متوفر حالياً",
   "requestAvailability": "يمكنك طلب إشعار عند التوفر",
