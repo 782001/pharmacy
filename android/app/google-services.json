@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "642450921651",
+    "project_id": "pharmazool-da6ea",
+    "storage_bucket": "pharmazool-da6ea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:642450921651:android:38a6c4b7cf6c1d74abb8c6",
+        "android_client_info": {
+          "package_name": "com.pharmacy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "642450921651-lpuka199q2tvtbksugfvlbqdkrmar83j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.pharmacy",
+            "certificate_hash": "0f106e49265efb3bc5c4deff347d12e26a8fe522"
+          }
+        },
+        {
+          "client_id": "642450921651-3eb1ttotdk4c1mk319le730q1k1ksbc9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwl7LcZ32yAf92mEM9AIn-hJVHjhi3_PA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "642450921651-3eb1ttotdk4c1mk319le730q1k1ksbc9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "642450921651-gsg1l1l4ff85hjbp9be0i4nlu07ge6j8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pharmacy"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

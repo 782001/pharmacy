@@ -7,7 +7,7 @@ import 'package:pharmacy/providers/favorites_provider.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
 import 'package:provider/provider.dart';
 
-import '../produ_detail/product_detail_screen.dart';
+import '../../../../../screens/produ_detail/product_detail_screen.dart';
 
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key});

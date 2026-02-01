@@ -32,4 +32,5 @@ class ApiConstance {
   static const String getAllCategoriesEndPoint = '/public/categories';
   static const String getProductsByCategoryIdEndPoint = '/public/categories';
   static const String searchForProductByCategoryIdEndPoint = '/public/categories';
+  static const String googleLoginEndPoint = '/auth/user/google';
 }

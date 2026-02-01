@@ -1,5 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:pharmacy/app_features/auth/data/data_sources/google_login_remote_ds.dart';
+import 'package:pharmacy/app_features/auth/data/repositories/google_login_repo_impl.dart';
+import 'package:pharmacy/app_features/auth/domain/repositories/google_login_repo_base.dart';
+import 'package:pharmacy/app_features/auth/domain/usecases/google_login_usecase.dart';
+import 'package:pharmacy/app_features/auth/presentation/controller/auth_cubit/auth_cubit.dart';
 import 'package:pharmacy/app_features/cart/data/data_sources/add_to_cart_remote_ds.dart';
 import 'package:pharmacy/app_features/cart/data/data_sources/delete_cart_item_remote_ds.dart';
 import 'package:pharmacy/app_features/cart/data/data_sources/get_cart_items_remote_ds.dart';
@@ -128,6 +133,25 @@ Future<void> init() async {
   sl.registerLazySingleton<AppCubit>(
     () => AppCubit(),
   );
+
+// Auth
+  /// -----AuthCubit------
+sl.registerFactory<AuthCubit>(() => AuthCubit(
+  kGoogleLoginUseCase: sl(),
+));
+  /// --------useCases----------
+sl.registerLazySingleton<GoogleLoginUseCase>(
+  () => GoogleLoginUseCase(baseRepository: sl()),
+);
+  /// --------Repository--------
+sl.registerLazySingleton<GoogleLoginBaseRepository>(
+  () => GoogleLoginRepository(sl()),
+);
+  /// --------DataSource--------
+sl.registerLazySingleton<GoogleLoginBaseRemoteDataSource>(
+  () => GoogleLoginRemoteDataSource(),
+);
+
   // localization
   /// -----localizationCubit------
   sl.registerLazySingleton<LocaleCubit>(

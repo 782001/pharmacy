@@ -7,8 +7,8 @@ import 'package:pharmacy/core/utils/app_strings.dart';
 import 'package:pharmacy/core/utils/styles.dart';
 import 'package:pharmacy/providers/cart_provider.dart';
 import 'package:pharmacy/providers/favorites_provider.dart';
-import 'package:pharmacy/screens/category/category_detail_screen.dart';
-import 'package:pharmacy/screens/category/category_screen.dart';
+import 'package:pharmacy/app_features/categories/presentation/screens/category/category_detail_screen.dart';
+import 'package:pharmacy/app_features/categories/presentation/screens/category/category_screen.dart';
 import 'package:pharmacy/screens/location_selection/location_selection_screen.dart';
 import 'package:pharmacy/screens/produ_detail/product_detail_screen.dart';
 import 'package:pharmacy/screens/widgets/custom_snackbar.dart';
@@ -964,11 +964,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () {
                 showCustomSnackBar(
                   context: context,
-                  message: Loc.tr(
-                    context,
-
-                    AppStrings.perfumeComingSoon,
-                  ),
+                  message: Loc.tr(context, AppStrings.perfumeComingSoon),
                   icon: Icons.info_outline,
                 );
               },
@@ -1349,11 +1345,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    Loc.tr(
-                                      context,
-                                  
-                                      AppStrings.notifications,
-                                    ),
+                                    Loc.tr(context, AppStrings.notifications),
                                     style: TextStyles.styleTealDarkBold18(),
                                   ),
                                   if (_notifications.isNotEmpty) ...[
@@ -1386,11 +1378,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           ],
                                         ),
                                         child: Text(
-                                          Loc.tr(
-                                            context,
-                                           
-                                            AppStrings.clearAll,
-                                          ),
+                                          Loc.tr(context, AppStrings.clearAll),
                                           style:
                                               TextStyles.stylePrimaryBold12(),
                                         ),
